@@ -43,7 +43,7 @@
 
 | Binario | Da | Perché |
 |---|---|---|
-| `jq` (+ `lib/`) | il repository dei pacchetti Termux (`packages.termux.dev/apt`), `.deb` ufficiale | il motore parla JSON; `jq` analizza gli argomenti e costruisce le risposte. |
+| `jq` (+ `lib/`) | il repository dei pacchetti Termux (`packages.termux.dev/apt`), `.deb` ufficiale | il motore parla JSON, `jq` analizza gli argomenti e costruisce le risposte. |
 | `abx2xml` / `xml2abx` | release di [rhythmcache/android-xml-converter](https://github.com/rhythmcache/android-xml-converter) | decodifica/codifica l'XML binario di Android (ABX) per la falsificazione dell'origine dell'installazione in `packages.xml`, dove il dispositivo non ha `/system/bin/abx2xml` (pre-A12). Il convertitore del dispositivo è preferito quando presente. |
 | `vdlu/verify/<abi>/ed25519-mini` | il motore canonico di [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) | verifica la firma ed25519 sugli aggiornamenti senza flash (VDLU), senza OpenSSL. |
 

@@ -1,4 +1,4 @@
-/* Widget VDLU - traducción al español. Cárgalo ANTES de vdlu.js y pásalo en init. Las claves faltantes usan el valor en inglés (la fusión parcial está bien).
+/* Widget VDLU, traducción al español. Cárgalo ANTES de vdlu.js y pásalo en init. Las claves faltantes usan el valor en inglés (la fusión parcial está bien).
  *   <script src="i18n/es.js"></script>
  *   VDLU.init({ ..., i18n: window.VDLU_I18N_ES });
  */

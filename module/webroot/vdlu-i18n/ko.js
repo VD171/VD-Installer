@@ -1,4 +1,4 @@
-/* VDLU 위젯 - 한국어 번역. vdlu.js보다 먼저 로드하고 init에 전달하세요. 누락된 키는 영어 기본값으로 대체됩니다(부분 병합 가능).
+/* VDLU 위젯, 한국어 번역. vdlu.js보다 먼저 로드하고 init에 전달하세요. 누락된 키는 영어 기본값으로 대체됩니다(부분 병합 가능).
  *   <script src="i18n/ko.js"></script>
  *   VDLU.init({ ..., i18n: window.VDLU_I18N_KO });
  */

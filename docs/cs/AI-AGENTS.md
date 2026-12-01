@@ -48,7 +48,7 @@ Nescrapujte WebUI, použijte tuto smlouvu.
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (oddělené) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (oddělené) |
-| `progress` | base64 řetězce opid (ne JSON) | živý objekt průběhu; `done:true` po dokončení |
+| `progress` | base64 řetězce opid (ne JSON) | živý objekt průběhu, `done:true` po dokončení |
 | `cancel` | base64 řetězce opid | `{cancelled}` |
 | `verifier-status` | - | aktuální nastavení verifikátoru |
 | `list-users` | - | `{users:[{id,name}]}` |

@@ -32,7 +32,7 @@
 
 - 没有任何不透明的东西随附。每一个捆绑的二进制文件都是在**构建时从其官方 upstream** 获取的，绝不从设备中拉取，
   并且每个文件都携带一个 sha256，以便可以复现该载荷。
-- 二进制文件为**全部四种 ABI**（`arm64-v8a`、`armeabi-v7a`、`x86`、`x86_64`）捆绑；刷入安装程序会裁剪到设备的
+- 二进制文件为**全部四种 ABI**（`arm64-v8a`、`armeabi-v7a`、`x86`、`x86_64`）捆绑，刷入安装程序会裁剪到设备的
   那一种。
 - 它们独立运行：每个二进制文件的共享库闭包都随附在旁，引擎将 `LD_LIBRARY_PATH` 设置为捆绑的 `lib/`，因此不依赖
   是否安装了 Termux。
@@ -41,7 +41,7 @@
 
 | 二进制文件 | 来自 | 为何 |
 |---|---|---|
-| `jq` (+ `lib/`) | Termux 软件包仓库（`packages.termux.dev/apt`），官方 `.deb` | 引擎使用 JSON 通信；`jq` 解析参数并构建回复。 |
+| `jq` (+ `lib/`) | Termux 软件包仓库（`packages.termux.dev/apt`），官方 `.deb` | 引擎使用 JSON 通信，`jq` 解析参数并构建回复。 |
 | `abx2xml` / `xml2abx` | [rhythmcache/android-xml-converter](https://github.com/rhythmcache/android-xml-converter) 发行版 | 为 `packages.xml` 安装来源伪装解码/编码 Android 二进制 XML（ABX），用于设备缺少 `/system/bin/abx2xml` 的情况（A12 之前）。当设备自身的转换器存在时优先使用。 |
 | `vdlu/verify/<abi>/ed25519-mini` | 规范的 [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) 引擎 | 在免刷（VDLU）更新上验证 ed25519 签名，无需 OpenSSL。 |
 
@@ -59,7 +59,7 @@
 2. 从它记录的 URL 重新获取每个固定的来源。
 3. 解压并将每个文件的 sha256 与清单比对。
 
-可刷入的 zip 还在每个随附文件旁携带一个 `.sha256` 伴随文件；`customize.sh` 会在刷入时验证它们，并在任何不匹配时
+可刷入的 zip 还在每个随附文件旁携带一个 `.sha256` 伴随文件，`customize.sh` 会在刷入时验证它们，并在任何不匹配时
 （损坏或被截断的 zip）**中止**。
 
 ## 报告
@@ -70,4 +70,4 @@
 
 ---
 
-> _本文档由 Claude (Anthropic) 生成，并由 VD171 维护。欢迎修正和改进；请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。_
+> _本文档由 Claude (Anthropic) 生成，并由 VD171 维护。欢迎修正和改进，请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。_

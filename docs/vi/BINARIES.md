@@ -43,7 +43,7 @@
 
 | Tệp nhị phân | Từ | Vì sao |
 |---|---|---|
-| `jq` (+ `lib/`) | kho gói Termux (`packages.termux.dev/apt`), `.deb` chính thức | engine giao tiếp bằng JSON; `jq` phân tích đối số và dựng phản hồi. |
+| `jq` (+ `lib/`) | kho gói Termux (`packages.termux.dev/apt`), `.deb` chính thức | engine giao tiếp bằng JSON, `jq` phân tích đối số và dựng phản hồi. |
 | `abx2xml` / `xml2abx` | bản phát hành [rhythmcache/android-xml-converter](https://github.com/rhythmcache/android-xml-converter) | giải mã/mã hóa XML nhị phân của Android (ABX) cho việc giả mạo nguồn cài đặt trong `packages.xml`, nơi thiết bị thiếu `/system/bin/abx2xml` (trước A12). Trình chuyển đổi của chính thiết bị được ưu tiên khi có. |
 | `vdlu/verify/<abi>/ed25519-mini` | engine [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) chuẩn mực | xác minh chữ ký ed25519 trên các bản cập nhật không cần flash (VDLU), không dùng OpenSSL. |
 

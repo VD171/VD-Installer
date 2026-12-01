@@ -204,7 +204,7 @@ jobs:
           fi
           # Channel banner, always LAST (idempotent: strip any prior banner before re-adding).
           body="$(gh release view "${VER}" --json body -q .body | grep -vi 't.me/Priv8_VD')"
-          printf '%s\n\n📣 Join the channel for updates: @Priv8_VD https://t.me/Priv8_VD\n' "$body" | gh release edit "${VER}" --notes-file -
+          printf '%s\n\n📣 **Join the channel for updates:** @Priv8_VD https://t.me/Priv8_VD\n' "$body" | gh release edit "${VER}" --notes-file -
 
       # Fail-closed guard: if the token were ever swapped for a user PAT, the release would ship under
       # that human; this catches it in CI instead of silently.

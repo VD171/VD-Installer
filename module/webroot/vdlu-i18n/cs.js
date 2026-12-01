@@ -1,4 +1,4 @@
-/* Widget VDLU - český překlad. Načtěte před vdlu.js a předejte v init. Chybějící klíče použijí anglický výchozí (částečné sloučení je ok).
+/* Widget VDLU, český překlad. Načtěte před vdlu.js a předejte v init. Chybějící klíče použijí anglický výchozí (částečné sloučení je ok).
  *   <script src="i18n/cs.js"></script>
  *   VDLU.init({ ..., i18n: window.VDLU_I18N_CS });
  */

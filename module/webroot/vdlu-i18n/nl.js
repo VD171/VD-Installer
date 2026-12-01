@@ -1,4 +1,4 @@
-/* VDLU-widget - Nederlandse vertaling. Laad VÓÓR vdlu.js en geef door in init. Ontbrekende sleutels vallen terug op het Engelse standaard (gedeeltelijk samenvoegen is ok).
+/* VDLU-widget, Nederlandse vertaling. Laad VÓÓR vdlu.js en geef door in init. Ontbrekende sleutels vallen terug op het Engelse standaard (gedeeltelijk samenvoegen is ok).
  *   <script src="i18n/nl.js"></script>
  *   VDLU.init({ ..., i18n: window.VDLU_I18N_NL });
  */

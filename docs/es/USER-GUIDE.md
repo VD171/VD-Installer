@@ -81,7 +81,7 @@ Eliges el modo en la pestaña **Install**, VDInstaller nunca adivina.
 | Modo | Lo que proporcionas | Qué ocurre |
 |---|---|---|
 | **APK individual** | un archivo `.apk` | una sesión de instalación, una app. |
-| **Carpeta de APKs** (batch) | una carpeta de archivos `.apk` independientes | cada APK se instala por su cuenta, uno tras otro; un batch parcial informa cuáles fallaron y por qué. |
+| **Carpeta de APKs** (batch) | una carpeta de archivos `.apk` independientes | cada APK se instala por su cuenta, uno tras otro, un batch parcial informa cuáles fallaron y por qué. |
 | **Archivo split** | un `.xapk` / `.apkm` / `.apks` / `.zip` | se extrae, luego `base.apk` + los splits se instalan como una app en una sola sesión (el OBB del XAPK también se coloca, cuando existe). |
 | **Carpeta split** | una carpeta con los archivos `.apk` split sueltos de una app | los splits se instalan como una app en una sola sesión. |
 

@@ -43,7 +43,7 @@
 
 | İkili | Nereden | Neden |
 |---|---|---|
-| `jq` (+ `lib/`) | Termux paket deposu (`packages.termux.dev/apt`), resmi `.deb` | motor JSON konuşur; `jq` argümanları ayrıştırır ve yanıtlar oluşturur. |
+| `jq` (+ `lib/`) | Termux paket deposu (`packages.termux.dev/apt`), resmi `.deb` | motor JSON konuşur, `jq` argümanları ayrıştırır ve yanıtlar oluşturur. |
 | `abx2xml` / `xml2abx` | [rhythmcache/android-xml-converter](https://github.com/rhythmcache/android-xml-converter) sürümü | cihazın `/system/bin/abx2xml` dosyasına sahip olmadığı yerlerde (A12 öncesi), `packages.xml` kurulum kaynağı taklidi için Android ikili XML'ini (ABX) çözer/kodlar. Mevcut olduğunda cihazın kendi dönüştürücüsü tercih edilir. |
 | `vdlu/verify/<abi>/ed25519-mini` | kanonik [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) motoru | flashsız (VDLU) güncellemelerdeki ed25519 imzasını OpenSSL olmadan doğrular. |
 

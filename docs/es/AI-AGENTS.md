@@ -49,7 +49,7 @@ consultas. No raspes la WebUI, usa este contrato.
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (desacoplado) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (desacoplado) |
-| `progress` | base64 de la cadena opid (no JSON) | el objeto de progreso en vivo; `done:true` al terminar |
+| `progress` | base64 de la cadena opid (no JSON) | el objeto de progreso en vivo, `done:true` al terminar |
 | `cancel` | base64 de la cadena opid | `{cancelled}` |
 | `verifier-status` | - | los ajustes actuales del verificador |
 | `list-users` | - | `{users:[{id,name}]}` |

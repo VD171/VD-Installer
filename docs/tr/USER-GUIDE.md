@@ -81,7 +81,7 @@ Modu **Install** sekmesinde siz seçersiniz, VDInstaller asla tahmin etmez.
 | Mod | Siz verirsiniz | Ne olur |
 |---|---|---|
 | **Tek APK** | bir `.apk` dosyası | tek kurulum oturumu, tek uygulama. |
-| **APK klasörü** (toplu) | bağımsız `.apk` dosyalarından oluşan bir klasör | her APK kendi başına, birbiri ardına kurulur; kısmi bir toplu işlem hangilerinin başarısız olduğunu ve nedenini bildirir. |
+| **APK klasörü** (toplu) | bağımsız `.apk` dosyalarından oluşan bir klasör | her APK kendi başına, birbiri ardına kurulur, kısmi bir toplu işlem hangilerinin başarısız olduğunu ve nedenini bildirir. |
 | **Bölünmüş arşiv** | bir `.xapk` / `.apkm` / `.apks` / `.zip` | çıkarılır, ardından `base.apk` + bölümler tek bir oturumda tek uygulama olarak kurulur (varsa XAPK OBB de yerleştirilir). |
 | **Bölüm klasörü** | tek bir uygulamanın dağınık bölünmüş `.apk` dosyalarını içeren bir klasör | bölümler tek bir oturumda tek uygulama olarak kurulur. |
 

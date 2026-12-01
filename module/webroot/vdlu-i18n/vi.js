@@ -1,4 +1,4 @@
-/* Widget VDLU - bản dịch tiếng Việt. Tải TRƯỚC vdlu.js và truyền vào init. Khóa thiếu sẽ dùng mặc định tiếng Anh (gộp một phần cũng được).
+/* Widget VDLU, bản dịch tiếng Việt. Tải TRƯỚC vdlu.js và truyền vào init. Khóa thiếu sẽ dùng mặc định tiếng Anh (gộp một phần cũng được).
  *   <script src="i18n/vi.js"></script>
  *   VDLU.init({ ..., i18n: window.VDLU_I18N_VI });
  */

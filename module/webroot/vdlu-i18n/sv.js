@@ -1,4 +1,4 @@
-/* VDLU-widget - svensk översättning. Läs in FÖRE vdlu.js och skicka med i init. Saknade nycklar faller tillbaka på engelska standardvärdet (partiell sammanslagning är ok).
+/* VDLU-widget, svensk översättning. Läs in FÖRE vdlu.js och skicka med i init. Saknade nycklar faller tillbaka på engelska standardvärdet (partiell sammanslagning är ok).
  *   <script src="i18n/sv.js"></script>
  *   VDLU.init({ ..., i18n: window.VDLU_I18N_SV });
  */

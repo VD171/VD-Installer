@@ -49,7 +49,7 @@ WebUI को स्क्रैप न करें, इस अनुबंध �
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (अलग किया गया) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (अलग किया गया) |
-| `progress` | opid स्ट्रिंग का base64 (JSON नहीं) | लाइव प्रगति ऑब्जेक्ट; समाप्त होने पर `done:true` |
+| `progress` | opid स्ट्रिंग का base64 (JSON नहीं) | लाइव प्रगति ऑब्जेक्ट, समाप्त होने पर `done:true` |
 | `cancel` | opid स्ट्रिंग का base64 | `{cancelled}` |
 | `verifier-status` | - | वर्तमान वेरिफ़ायर सेटिंग्स |
 | `list-users` | - | `{users:[{id,name}]}` |

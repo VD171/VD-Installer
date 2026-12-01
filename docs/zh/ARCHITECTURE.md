@@ -28,7 +28,7 @@
 
 # 架构
 
-VDInstaller 是架设在一个 root shell 引擎之上的轻薄 WebUI。界面中没有任何部分拥有特权；每一个特权动作都是一次返回
+VDInstaller 是架设在一个 root shell 引擎之上的轻薄 WebUI。界面中没有任何部分拥有特权，每一个特权动作都是一次返回
 单个 JSON 对象的 shell 调用。
 
 ```
@@ -44,19 +44,19 @@ WebUI (webroot/)                scripts/                         Android
   引擎并解析 JSON 回复。
 - **`scripts/common.sh`**, 两个脚本都会引入的共享库：ABI/PATH 解析，`pm`/`dumpsys`/`fw` 包装器（干净的环境，
   使捆绑的 Termux 库永不遮蔽 ART 的库），JSON 与 `jq` 辅助函数，以及支持 ABX 的 `xml_edit`。
-- **`scripts/helper.sh`**, WebUI 契约：每次调用一行 JSON。短 verb（version、config、browse、scan）内联运行；
+- **`scripts/helper.sh`**, WebUI 契约：每次调用一行 JSON。短 verb（version、config、browse、scan）内联运行，
   长 verb（install、uninstall）会分离出一个 worker 并返回一个 `opid`。
 - **`scripts/worker.sh`**, 分离的安装引擎：四种安装模式、验证器开关、安装来源伪装（在安装时或对一个已经安装的应用）、将应用挂载为系统应用、恢复安装来源，以及包管理器的会话 API。它把
   进度写入一个供 WebUI 轮询的文件，并在 WebUI 被关闭后仍然存活（`setsid`，并且它会逃离应用冻结器）。
 
 ## 要点
 
-- **已是 root。** 没有"授予 su"提示，也不切换 `sucompat`；引擎以来自模块的 root 身份运行，并直接调用 `pm` /
+- **已是 root。** 没有"授予 su"提示，也不切换 `sucompat`，引擎以来自模块的 root 身份运行，并直接调用 `pm` /
   `settings`。
 - **会话安装。** 所有模式都使用 `pm install-create` / `install-write` / `install-commit`，因此分拆应用能正确
   安装，而安装来源（`-i`）在会话时设置。
 - **支持 ABX。** `packages.xml` 的发起方伪装会检查 `ABX\0` 二进制 XML 魔数，解码、编辑、重新编码、往返校验、
-  逐字节备份并原子交换；只有在每一步都通过时才会触碰活动文件。
+  逐字节备份并原子交换，只有在每一步都通过时才会触碰活动文件。
 - **uid-0 安全的安装来源。** `pm set-installer` 会拒绝 root UID，因此 installer 和 initiator 被直接写入
   `packages.xml`（支持 ABX），这是一个适用于每个用户的全局元素。把它们清空为空就是系统应用模式，设置它们就是
   Play 安装伪装。
@@ -67,17 +67,17 @@ WebUI (webroot/)                scripts/                         Android
   刷入的那一刻就能工作。
 - **免刷更新。** 内置的 **VDLU** 引擎通过只下载改动过的、按内容寻址的、ed25519 签名的文件来更新模块, 无需完整
   重刷。
-- **分离运行。** 长操作在 webview 之外运行；关闭 WebUI 从不会中断它们。
+- **分离运行。** 长操作在 webview 之外运行，关闭 WebUI 从不会中断它们。
 
 ## 兼容性保证
 
-- 设备上的 POSIX `sh`（`sh -n` 通过；除 `local` 外没有 bashism；不依赖 `awk`）。
+- 设备上的 POSIX `sh`（`sh -n` 通过，除 `local` 外没有 bashism，不依赖 `awk`）。
 - `pm` / `dumpsys` / `settings` / `cmd` 是唯一使用的框架工具，全部经由 `/system/bin`。
-- 捆绑的二进制文件（`jq`、`abx2xml`/`xml2abx`）对常规路径是可选的，并带有来源信息；当设备自身存在
+- 捆绑的二进制文件（`jq`、`abx2xml`/`xml2abx`）对常规路径是可选的，并带有来源信息，当设备自身存在
   `/system/bin/abx2xml` 时，ABX 转换器会回退使用它。
 
 <!-- doc-footer -->
 
 ---
 
-> _本文档由 Claude (Anthropic) 生成，并由 VD171 维护。欢迎修正和改进；请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。_
+> _本文档由 Claude (Anthropic) 生成，并由 VD171 维护。欢迎修正和改进，请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。_

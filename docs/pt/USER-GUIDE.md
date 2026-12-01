@@ -81,7 +81,7 @@ Você escolhe o modo na aba **Install**, o VDInstaller nunca adivinha.
 | Modo | O que você fornece | O que acontece |
 |---|---|---|
 | **Single APK** | um arquivo `.apk` | uma sessão de instalação, um app. |
-| **Folder of APKs** (lote) | uma pasta de arquivos `.apk` independentes | cada APK é instalado por conta própria, um após o outro; um lote parcial informa quais falharam e por quê. |
+| **Folder of APKs** (lote) | uma pasta de arquivos `.apk` independentes | cada APK é instalado por conta própria, um após o outro, um lote parcial informa quais falharam e por quê. |
 | **Split archive** | um `.xapk` / `.apkm` / `.apks` / `.zip` | extraído, depois `base.apk` + splits instalados como um app em uma única sessão (o OBB do XAPK também é colocado, quando presente). |
 | **Split folder** | uma pasta com os arquivos `.apk` split soltos de um app | os splits instalados como um app em uma única sessão. |
 

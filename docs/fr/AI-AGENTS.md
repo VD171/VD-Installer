@@ -49,7 +49,7 @@ interrogez. Ne scrapez pas la WebUI, utilisez ce contrat.
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (détaché) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (détaché) |
-| `progress` | base64 de la chaîne opid (pas du JSON) | l'objet de progression en direct ; `done:true` une fois terminé |
+| `progress` | base64 de la chaîne opid (pas du JSON) | l'objet de progression en direct , `done:true` une fois terminé |
 | `cancel` | base64 de la chaîne opid | `{cancelled}` |
 | `verifier-status` | - | les réglages actuels du vérificateur |
 | `list-users` | - | `{users:[{id,name}]}` |

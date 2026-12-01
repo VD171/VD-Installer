@@ -49,7 +49,7 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (отсоединённый) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (отсоединённый) |
-| `progress` | base64 строки opid (не JSON) | живой объект прогресса; `done:true` по завершении |
+| `progress` | base64 строки opid (не JSON) | живой объект прогресса, `done:true` по завершении |
 | `cancel` | base64 строки opid | `{cancelled}` |
 | `verifier-status` | - | текущие настройки верификатора |
 | `list-users` | - | `{users:[{id,name}]}` |

@@ -81,7 +81,7 @@ Bạn chọn chế độ trên thẻ **Install**, VDInstaller không bao giờ �
 | Chế độ | Bạn cung cấp | Điều gì xảy ra |
 |---|---|---|
 | **Single APK** | một tập tin `.apk` | một phiên cài đặt, một ứng dụng. |
-| **Folder of APKs** (hàng loạt) | một thư mục chứa các tập tin `.apk` độc lập | mỗi APK được cài đặt riêng, lần lượt từng cái; một lô cài đặt một phần sẽ báo cáo cái nào thất bại và vì sao. |
+| **Folder of APKs** (hàng loạt) | một thư mục chứa các tập tin `.apk` độc lập | mỗi APK được cài đặt riêng, lần lượt từng cái, một lô cài đặt một phần sẽ báo cáo cái nào thất bại và vì sao. |
 | **Split archive** | một `.xapk` / `.apkm` / `.apks` / `.zip` | được giải nén, sau đó `base.apk` + các split được cài làm một ứng dụng trong một phiên duy nhất (OBB của XAPK cũng được đặt vào, khi có). |
 | **Split folder** | một thư mục chứa các tập tin split `.apk` rời rạc của một ứng dụng | các split được cài làm một ứng dụng trong một phiên duy nhất. |
 

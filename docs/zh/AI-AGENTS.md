@@ -34,8 +34,8 @@ VDInstaller 由一个 shell 契约驱动。一个代理（像 WebUI 一样以 ro
 sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 ```
 
-并在 stdout 上读取恰好一个 JSON 对象。成功是 `{"ok":true,...}`；失败是
-`{"ok":false,"code":"ERR_...","message":"..."}`。长操作返回一个你需要轮询的 `opid`。不要抓取 WebUI；请使用
+并在 stdout 上读取恰好一个 JSON 对象。成功是 `{"ok":true,...}`，失败是
+`{"ok":false,"code":"ERR_...","message":"..."}`。长操作返回一个你需要轮询的 `opid`。不要抓取 WebUI，请使用
 这个契约。
 
 ## Verb
@@ -48,7 +48,7 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}`（type = apk \| archive） |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}`（分离） |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}`（分离） |
-| `progress` | opid 字符串的 base64（非 JSON） | 实时进度对象；完成时为 `done:true` |
+| `progress` | opid 字符串的 base64（非 JSON） | 实时进度对象，完成时为 `done:true` |
 | `cancel` | opid 字符串的 base64 | `{cancelled}` |
 | `verifier-status` | - | 当前验证器设置 |
 | `list-users` | - | `{users:[{id,name}]}` |
@@ -79,11 +79,11 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 ## 安全护栏
 
 - 验证器开关和 `packages.xml` 编辑都是可逆且经过审计的（`logs/audit.jsonl`）。
-- `install`/`uninstall` 会改变设备状态；请在调用前确认意图，就像 WebUI 所做的那样。
-- 永远不要抓取或自动化 WebUI 本身；这个契约才是受支持的接口。
+- `install`/`uninstall` 会改变设备状态，请在调用前确认意图，就像 WebUI 所做的那样。
+- 永远不要抓取或自动化 WebUI 本身，这个契约才是受支持的接口。
 
 <!-- doc-footer -->
 
 ---
 
-> _本文档由 Claude (Anthropic) 生成，并由 VD171 维护。欢迎修正和改进；请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。_
+> _本文档由 Claude (Anthropic) 生成，并由 VD171 维护。欢迎修正和改进，请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。_

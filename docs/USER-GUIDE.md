@@ -81,7 +81,7 @@ You pick the mode on the **Install** tab, VDInstaller never guesses.
 | Mode | You give | What happens |
 |---|---|---|
 | **Single APK** | a `.apk` file | one install session, one app. |
-| **Folder of APKs** (batch) | a folder of independent `.apk` files | each APK is installed on its own, one after another; a partial batch reports which failed and why. |
+| **Folder of APKs** (batch) | a folder of independent `.apk` files | each APK is installed on its own, one after another, a partial batch reports which failed and why. |
 | **Split archive** | a `.xapk` / `.apkm` / `.apks` / `.zip` | extracted, then `base.apk` + splits installed as one app in a single session (XAPK OBB is placed too, when present). |
 | **Split folder** | a folder with the loose split `.apk` files of one app | the splits installed as one app in a single session. |
 

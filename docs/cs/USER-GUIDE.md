@@ -81,7 +81,7 @@ Režim vybíráte na záložce **Install**, VDInstaller nikdy nehádá.
 | Režim | Zadáte | Co se stane |
 |---|---|---|
 | **Single APK** | soubor `.apk` | jedna instalační relace, jedna aplikace. |
-| **Folder of APKs** (dávka) | složka nezávislých souborů `.apk` | každé APK se instaluje samostatně, jedno po druhém; částečná dávka nahlásí, které selhaly a proč. |
+| **Folder of APKs** (dávka) | složka nezávislých souborů `.apk` | každé APK se instaluje samostatně, jedno po druhém, částečná dávka nahlásí, které selhaly a proč. |
 | **Split archive** | `.xapk` / `.apkm` / `.apks` / `.zip` | rozbalí se, poté se `base.apk` + splity nainstalují jako jedna aplikace v jedné relaci (XAPK OBB se umístí také, je-li přítomno). |
 | **Split folder** | složka s volnými soubory splitů `.apk` jedné aplikace | splity se nainstalují jako jedna aplikace v jedné relaci. |
 

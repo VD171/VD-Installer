@@ -1,4 +1,4 @@
-/* VDLU widget - Türkçe çeviri. vdlu.js'den ÖNCE yükleyin ve init içinde geçirin. Eksik anahtarlar İngilizce varsayılana döner (kısmi birleştirme olur).
+/* VDLU widget, Türkçe çeviri. vdlu.js'den ÖNCE yükleyin ve init içinde geçirin. Eksik anahtarlar İngilizce varsayılana döner (kısmi birleştirme olur).
  *   <script src="i18n/tr.js"></script>
  *   VDLU.init({ ..., i18n: window.VDLU_I18N_TR });
  */

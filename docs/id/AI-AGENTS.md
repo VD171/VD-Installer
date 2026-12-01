@@ -49,7 +49,7 @@ Jangan scrape WebUI, gunakan kontrak ini.
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (terpisah) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (terpisah) |
-| `progress` | base64 dari string opid (bukan JSON) | objek progres langsung; `done:true` saat selesai |
+| `progress` | base64 dari string opid (bukan JSON) | objek progres langsung, `done:true` saat selesai |
 | `cancel` | base64 dari string opid | `{cancelled}` |
 | `verifier-status` | - | pengaturan verifikator saat ini |
 | `list-users` | - | `{users:[{id,name}]}` |

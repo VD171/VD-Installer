@@ -49,7 +49,7 @@ Scrape de WebUI niet, gebruik dit contract.
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (losgekoppeld) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (losgekoppeld) |
-| `progress` | base64 van de opid-string (geen JSON) | het live voortgangsobject; `done:true` wanneer klaar |
+| `progress` | base64 van de opid-string (geen JSON) | het live voortgangsobject, `done:true` wanneer klaar |
 | `cancel` | base64 van de opid-string | `{cancelled}` |
 | `verifier-status` | - | de huidige verifier-instellingen |
 | `list-users` | - | `{users:[{id,name}]}` |

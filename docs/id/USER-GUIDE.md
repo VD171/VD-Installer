@@ -81,7 +81,7 @@ Anda memilih mode di tab **Install**, VDInstaller tidak pernah menebak.
 | Mode | Yang Anda berikan | Yang terjadi |
 |---|---|---|
 | **APK tunggal** | sebuah berkas `.apk` | satu sesi pemasangan, satu aplikasi. |
-| **Folder APK** (batch) | sebuah folder berisi berkas `.apk` yang mandiri | tiap APK dipasang sendiri-sendiri, satu demi satu; batch yang sebagian melaporkan mana yang gagal dan mengapa. |
+| **Folder APK** (batch) | sebuah folder berisi berkas `.apk` yang mandiri | tiap APK dipasang sendiri-sendiri, satu demi satu, batch yang sebagian melaporkan mana yang gagal dan mengapa. |
 | **Arsip split** | sebuah `.xapk` / `.apkm` / `.apks` / `.zip` | diekstrak, lalu `base.apk` + split dipasang sebagai satu aplikasi dalam satu sesi (OBB dari XAPK juga ditempatkan, bila ada). |
 | **Folder split** | sebuah folder berisi berkas `.apk` split lepas dari satu aplikasi | split dipasang sebagai satu aplikasi dalam satu sesi. |
 

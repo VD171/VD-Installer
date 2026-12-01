@@ -1,4 +1,4 @@
-/* Widget VDLU - traduction française. À charger AVANT vdlu.js et à passer dans init. Les clés manquantes utilisent la valeur anglaise par défaut (fusion partielle acceptée).
+/* Widget VDLU, traduction française. À charger AVANT vdlu.js et à passer dans init. Les clés manquantes utilisent la valeur anglaise par défaut (fusion partielle acceptée).
  *   <script src="i18n/fr.js"></script>
  *   VDLU.init({ ..., i18n: window.VDLU_I18N_FR });
  */

@@ -81,7 +81,7 @@ Tryb wybierasz na karcie **Install**, VDInstaller nigdy nie zgaduje.
 | Tryb | Co podajesz | Co się dzieje |
 |---|---|---|
 | **Single APK** | plik `.apk` | jedna sesja instalacji, jedna aplikacja. |
-| **Folder of APKs** (wsadowo) | folder niezależnych plików `.apk` | każdy APK jest instalowany osobno, jeden po drugim; częściowo udana partia zgłasza, które się nie powiodły i dlaczego. |
+| **Folder of APKs** (wsadowo) | folder niezależnych plików `.apk` | każdy APK jest instalowany osobno, jeden po drugim, częściowo udana partia zgłasza, które się nie powiodły i dlaczego. |
 | **Split archive** | plik `.xapk` / `.apkm` / `.apks` / `.zip` | wypakowany, następnie `base.apk` + splity instalowane jako jedna aplikacja w jednej sesji (OBB z XAPK też jest umieszczane, jeśli obecne). |
 | **Split folder** | folder z luźnymi plikami `.apk` splitów jednej aplikacji | splity instalowane jako jedna aplikacja w jednej sesji. |
 

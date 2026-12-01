@@ -41,7 +41,7 @@
 
 | ไบนารี | จาก | เพราะเหตุใด |
 |---|---|---|
-| `jq` (+ `lib/`) | คลังแพ็กเกจ Termux (`packages.termux.dev/apt`), `.deb` อย่างเป็นทางการ | เอนจินพูด JSON; `jq` แยกวิเคราะห์อาร์กิวเมนต์และสร้างคำตอบ |
+| `jq` (+ `lib/`) | คลังแพ็กเกจ Termux (`packages.termux.dev/apt`), `.deb` อย่างเป็นทางการ | เอนจินพูด JSON, `jq` แยกวิเคราะห์อาร์กิวเมนต์และสร้างคำตอบ |
 | `abx2xml` / `xml2abx` | release ของ [rhythmcache/android-xml-converter](https://github.com/rhythmcache/android-xml-converter) | ถอด/เข้ารหัส binary XML ของ Android (ABX) สำหรับการปลอมแหล่งติดตั้งใน `packages.xml` ในที่ที่อุปกรณ์ขาด `/system/bin/abx2xml` (ก่อน A12) ตัวแปลงของอุปกรณ์เองจะถูกเลือกใช้ก่อนเมื่อมี |
 | `vdlu/verify/<abi>/ed25519-mini` | เอนจิน [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) ตามหลักการ | ตรวจสอบลายเซ็น ed25519 บนการอัปเดตแบบไม่ต้องแฟลช (VDLU) โดยไม่ต้องใช้ OpenSSL |
 

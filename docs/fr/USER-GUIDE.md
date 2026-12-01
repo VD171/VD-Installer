@@ -82,7 +82,7 @@ Vous choisissez le mode dans l'onglet **Install**, VDInstaller ne devine jamais.
 | Mode | Ce que vous fournissez | Ce qui se passe |
 |---|---|---|
 | **APK unique** | un fichier `.apk` | une session d'installation, une appli. |
-| **Dossier d'APK** (batch) | un dossier de fichiers `.apk` indépendants | chaque APK est installé seul, l'un après l'autre ; un batch partiel indique lesquels ont échoué et pourquoi. |
+| **Dossier d'APK** (batch) | un dossier de fichiers `.apk` indépendants | chaque APK est installé seul, l'un après l'autre , un batch partiel indique lesquels ont échoué et pourquoi. |
 | **Archive split** | un `.xapk` / `.apkm` / `.apks` / `.zip` | extrait, puis `base.apk` + les splits installés comme une appli en une seule session (l'OBB du XAPK est aussi placé, lorsqu'il est présent). |
 | **Dossier split** | un dossier avec les fichiers `.apk` split épars d'une appli | les splits installés comme une appli en une seule session. |
 

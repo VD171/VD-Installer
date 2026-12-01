@@ -41,7 +41,7 @@
 
 | Binárka | Odkud | Proč |
 |---|---|---|
-| `jq` (+ `lib/`) | z repozitáře balíčků Termux (`packages.termux.dev/apt`), oficiální `.deb` | engine mluví JSON; `jq` parsuje argumenty a staví odpovědi. |
+| `jq` (+ `lib/`) | z repozitáře balíčků Termux (`packages.termux.dev/apt`), oficiální `.deb` | engine mluví JSON, `jq` parsuje argumenty a staví odpovědi. |
 | `abx2xml` / `xml2abx` | z release [rhythmcache/android-xml-converter](https://github.com/rhythmcache/android-xml-converter) | dekóduje/kóduje binární XML Androidu (ABX) pro podvrh zdroje instalace v `packages.xml` tam, kde zařízení postrádá `/system/bin/abx2xml` (před A12). Vlastní konvertor zařízení má přednost, je-li přítomen. |
 | `vdlu/verify/<abi>/ed25519-mini` | z kanonického enginu [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) | ověřuje podpis ed25519 u flashless (VDLU) aktualizací, bez OpenSSL. |
 

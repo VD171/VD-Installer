@@ -1,26 +1,28 @@
 #!/system/bin/sh
 # ======================================================================
-#  VD-Kit  ::  flash-time .sha256 integrity gate  (STANDARDS 8)
+#  VD INSTALLER  ::  frictionless root sideload installer
+#  Install sideload APKs as root (single/batch/split), no friction: KernelSU/APatch/Magisk WebUI.
 #
 #  Copyright (C) 2026  VD171
-#  SPDX-License-Identifier: Apache-2.0
+#  SPDX-License-Identifier: AGPL-3.0-or-later
 #
-#  Licensed under the Apache License, Version 2.0; you may obtain a copy at
-#  http://www.apache.org/licenses/LICENSE-2.0
+#  Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+#  modified version, even as a service, and you MUST offer its source.
 #
 #  Site           : https://vd171.ru
 #  Site           : https://vd.priv8.ru
-#  Source         : https://github.com/VD171/VD-Kit
+#  Source         : https://github.com/VD171/VD-Installer
 #  GitHub         : @VD171 https://github.com/VD171
 #  XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+#  XDA thread     : https://xdaforums.com/t/VD-Installer.4809504/
 #  Telegram       : @VD_Priv8 https://t.me/VD_Priv8
 #  Channel        : @Priv8_VD https://t.me/Priv8_VD
 #  Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
 #  E-mail         : vd.priv8@pm.me
 # ======================================================================
 #
-#  Vendored BYTE-IDENTICAL into each module (keeps this kit banner, VD-Kit-Source
-#  form; see tooling/vendor-parity.sh). Source it from customize.sh AFTER the payload is
+#  Vendored into each module (the banner Source is the host module's repo; see
+#  tooling/vendor-parity.sh). Source it from customize.sh AFTER the payload is
 #  unpacked at $MODPATH:
 #      . "$MODPATH/.vd/sha256-gate.sh"
 #  Owner decision (19/11): ABORT the flash if any shipped file does not match

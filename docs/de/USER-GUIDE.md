@@ -82,7 +82,7 @@ Den Modus wählst du im Tab **Install**, VDInstaller rät nie.
 | Modus | Du gibst an | Was passiert |
 |---|---|---|
 | **Single APK** | eine `.apk`-Datei | eine Installationssitzung, eine App. |
-| **Folder of APKs** (Batch) | ein Ordner mit unabhängigen `.apk`-Dateien | jede APK wird für sich installiert, eine nach der anderen; ein unvollständiger Batch meldet, welche fehlgeschlagen sind und warum. |
+| **Folder of APKs** (Batch) | ein Ordner mit unabhängigen `.apk`-Dateien | jede APK wird für sich installiert, eine nach der anderen, ein unvollständiger Batch meldet, welche fehlgeschlagen sind und warum. |
 | **Split archive** | ein `.xapk` / `.apkm` / `.apks` / `.zip` | wird entpackt, dann werden `base.apk` + Splits als eine App in einer einzigen Sitzung installiert (XAPK-OBB wird ebenfalls platziert, wenn vorhanden). |
 | **Split folder** | ein Ordner mit den losen Split-`.apk`-Dateien einer App | die Splits werden als eine App in einer einzigen Sitzung installiert. |
 

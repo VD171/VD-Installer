@@ -1,4 +1,4 @@
-/* VDLU 小部件 - 简体中文翻译。在 vdlu.js 之前加载并在 init 中传入。缺失的键回退到英文默认值（部分合并没问题）。
+/* VDLU 小部件, 简体中文翻译。在 vdlu.js 之前加载并在 init 中传入。缺失的键回退到英文默认值（部分合并没问题）。
  *   <script src="i18n/zh.js"></script>
  *   VDLU.init({ ..., i18n: window.VDLU_I18N_ZH });
  */

@@ -49,7 +49,7 @@ abfragst. Scrape nicht die WebUI, nutze diesen Vertrag.
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (abgekoppelt) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (abgekoppelt) |
-| `progress` | base64 des opid-Strings (nicht JSON) | das Live-Fortschrittsobjekt; `done:true` wenn abgeschlossen |
+| `progress` | base64 des opid-Strings (nicht JSON) | das Live-Fortschrittsobjekt, `done:true` wenn abgeschlossen |
 | `cancel` | base64 des opid-Strings | `{cancelled}` |
 | `verifier-status` | - | die aktuellen Verifizierer-Einstellungen |
 | `list-users` | - | `{users:[{id,name}]}` |

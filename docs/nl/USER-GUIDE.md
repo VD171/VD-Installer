@@ -81,7 +81,7 @@ Je kiest de modus op het tabblad **Install**, VDInstaller gokt nooit.
 | Modus | Jij geeft | Wat er gebeurt |
 |---|---|---|
 | **Single APK** | een `.apk`-bestand | een installatiesessie, een app. |
-| **Folder of APKs** (batch) | een map met onafhankelijke `.apk`-bestanden | elke APK wordt afzonderlijk geinstalleerd, de een na de ander; een gedeeltelijke batch meldt welke faalden en waarom. |
+| **Folder of APKs** (batch) | een map met onafhankelijke `.apk`-bestanden | elke APK wordt afzonderlijk geinstalleerd, de een na de ander, een gedeeltelijke batch meldt welke faalden en waarom. |
 | **Split archive** | een `.xapk` / `.apkm` / `.apks` / `.zip` | uitgepakt, dan worden `base.apk` + splits als een app in een enkele sessie geinstalleerd (XAPK OBB wordt ook geplaatst, indien aanwezig). |
 | **Split folder** | een map met de losse split-`.apk`-bestanden van een app | de splits worden als een app in een enkele sessie geinstalleerd. |
 

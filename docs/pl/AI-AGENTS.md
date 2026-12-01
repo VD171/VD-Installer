@@ -49,7 +49,7 @@ zeskrobuj WebUI, używaj tego kontraktu.
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (odłączone) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (odłączone) |
-| `progress` | base64 ciągu opid (nie JSON) | obiekt postępu na żywo; `done:true` po zakończeniu |
+| `progress` | base64 ciągu opid (nie JSON) | obiekt postępu na żywo, `done:true` po zakończeniu |
 | `cancel` | base64 ciągu opid | `{cancelled}` |
 | `verifier-status` | - | bieżące ustawienia weryfikatora |
 | `list-users` | - | `{users:[{id,name}]}` |

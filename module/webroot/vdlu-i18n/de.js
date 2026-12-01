@@ -1,4 +1,4 @@
-/* VDLU-Widget - deutsche Übersetzung. Vor vdlu.js einbinden und in init übergeben. Fehlende Schlüssel nutzen den englischen Standard (teilweises Zusammenführen ist ok).
+/* VDLU-Widget, deutsche Übersetzung. Vor vdlu.js einbinden und in init übergeben. Fehlende Schlüssel nutzen den englischen Standard (teilweises Zusammenführen ist ok).
  *   <script src="i18n/de.js"></script>
  *   VDLU.init({ ..., i18n: window.VDLU_I18N_DE });
  */

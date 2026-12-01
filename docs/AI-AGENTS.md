@@ -48,7 +48,7 @@ scrape the WebUI, use this contract.
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (detached) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (detached) |
-| `progress` | base64 of the opid string (not JSON) | the live progress object; `done:true` when finished |
+| `progress` | base64 of the opid string (not JSON) | the live progress object, `done:true` when finished |
 | `cancel` | base64 of the opid string | `{cancelled}` |
 | `verifier-status` | - | the current verifier settings |
 | `list-users` | - | `{users:[{id,name}]}` |

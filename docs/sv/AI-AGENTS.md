@@ -48,7 +48,7 @@ pollar. Skrapa inte WebUI, använd det här kontraktet.
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (frikopplad) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (frikopplad) |
-| `progress` | base64 av opid-strängen (inte JSON) | det live förloppsobjektet; `done:true` när klart |
+| `progress` | base64 av opid-strängen (inte JSON) | det live förloppsobjektet, `done:true` när klart |
 | `cancel` | base64 av opid-strängen | `{cancelled}` |
 | `verifier-status` | - | de aktuella verifierarinställningarna |
 | `list-users` | - | `{users:[{id,name}]}` |

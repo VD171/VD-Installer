@@ -43,7 +43,7 @@
 
 | बाइनरी | किससे | क्यों |
 |---|---|---|
-| `jq` (+ `lib/`) | Termux पैकेज रिपॉज़िटरी (`packages.termux.dev/apt`), आधिकारिक `.deb` | इंजन JSON बोलता है; `jq` आर्ग्युमेंट पार्स करता है और उत्तर बनाता है। |
+| `jq` (+ `lib/`) | Termux पैकेज रिपॉज़िटरी (`packages.termux.dev/apt`), आधिकारिक `.deb` | इंजन JSON बोलता है, `jq` आर्ग्युमेंट पार्स करता है और उत्तर बनाता है। |
 | `abx2xml` / `xml2abx` | [rhythmcache/android-xml-converter](https://github.com/rhythmcache/android-xml-converter) रिलीज़ | `packages.xml` इंस्टॉल-स्रोत स्पूफ़ के लिए Android बाइनरी XML (ABX) को डिकोड/एनकोड करता है, जहाँ डिवाइस में `/system/bin/abx2xml` नहीं है (A12 से पहले)। मौजूद होने पर डिवाइस का अपना कनवर्टर प्राथमिकता पाता है। |
 | `vdlu/verify/<abi>/ed25519-mini` | कैनोनिकल [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) इंजन | OpenSSL के बिना, फ़्लैशलेस (VDLU) अपडेट पर ed25519 हस्ताक्षर सत्यापित करता है। |
 

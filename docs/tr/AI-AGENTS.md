@@ -49,7 +49,7 @@ döndürür. WebUI'yi kazımayın, bu sözleşmeyi kullanın.
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (ayrılmış) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (ayrılmış) |
-| `progress` | opid dizesinin base64'ü (JSON değil) | canlı ilerleme nesnesi; bitince `done:true` |
+| `progress` | opid dizesinin base64'ü (JSON değil) | canlı ilerleme nesnesi, bitince `done:true` |
 | `cancel` | opid dizesinin base64'ü | `{cancelled}` |
 | `verifier-status` | - | mevcut doğrulayıcı ayarları |
 | `list-users` | - | `{users:[{id,name}]}` |

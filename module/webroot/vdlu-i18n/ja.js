@@ -1,4 +1,4 @@
-/* VDLU ウィジェット - 日本語訳。vdlu.js より前に読み込み、init に渡します。欠落したキーは英語の既定値になります（部分マージ可）。
+/* VDLU ウィジェット, 日本語訳。vdlu.js より前に読み込み、init に渡します。欠落したキーは英語の既定値になります（部分マージ可）。
  *   <script src="i18n/ja.js"></script>
  *   VDLU.init({ ..., i18n: window.VDLU_I18N_JA });
  */

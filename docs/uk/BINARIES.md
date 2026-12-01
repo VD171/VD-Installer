@@ -42,7 +42,7 @@
 
 | Бінарник | Звідки | Навіщо |
 |---|---|---|
-| `jq` (+ `lib/`) | репозиторій пакетів Termux (`packages.termux.dev/apt`), офіційний `.deb` | рушій спілкується JSON; `jq` розбирає аргументи й будує відповіді. |
+| `jq` (+ `lib/`) | репозиторій пакетів Termux (`packages.termux.dev/apt`), офіційний `.deb` | рушій спілкується JSON, `jq` розбирає аргументи й будує відповіді. |
 | `abx2xml` / `xml2abx` | реліз [rhythmcache/android-xml-converter](https://github.com/rhythmcache/android-xml-converter) | декодувати/кодувати двійковий XML Android (ABX) для підробки джерела встановлення в `packages.xml`, коли на пристрої немає `/system/bin/abx2xml` (до A12). Власний конвертер пристрою має пріоритет, коли він присутній. |
 | `vdlu/verify/<abi>/ed25519-mini` | канонічний рушій [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) | перевірити підпис ed25519 на оновленнях без прошивання (VDLU), без OpenSSL. |
 

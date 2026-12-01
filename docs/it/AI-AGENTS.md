@@ -49,7 +49,7 @@ Non fare scraping della WebUI, usa questo contratto.
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (distaccato) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (distaccato) |
-| `progress` | base64 della stringa opid (non JSON) | l'oggetto di avanzamento dal vivo; `done:true` al termine |
+| `progress` | base64 della stringa opid (non JSON) | l'oggetto di avanzamento dal vivo, `done:true` al termine |
 | `cancel` | base64 della stringa opid | `{cancelled}` |
 | `verifier-status` | - | le impostazioni correnti del verificatore |
 | `list-users` | - | `{users:[{id,name}]}` |

@@ -43,7 +43,7 @@
 
 | Binär | Från | Varför |
 |---|---|---|
-| `jq` (+ `lib/`) | Termux-paketförrådet (`packages.termux.dev/apt`), officiell `.deb` | motorn talar JSON; `jq` tolkar argument och bygger svar. |
+| `jq` (+ `lib/`) | Termux-paketförrådet (`packages.termux.dev/apt`), officiell `.deb` | motorn talar JSON, `jq` tolkar argument och bygger svar. |
 | `abx2xml` / `xml2abx` | release från [rhythmcache/android-xml-converter](https://github.com/rhythmcache/android-xml-converter) | avkoda/koda Androids binära XML (ABX) för installationskälleförfalskningen i `packages.xml`, där enheten saknar `/system/bin/abx2xml` (före A12). Enhetens egen konverterare föredras när den finns. |
 | `vdlu/verify/<abi>/ed25519-mini` | den kanoniska [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)-motorn | verifiera ed25519-signaturen på flashlösa (VDLU) uppdateringar, utan OpenSSL. |
 

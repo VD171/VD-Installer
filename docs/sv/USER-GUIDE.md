@@ -81,7 +81,7 @@ Du väljer läget på fliken **Install**, VDInstaller gissar aldrig.
 | Läge | Du anger | Vad som händer |
 |---|---|---|
 | **Enskild APK** | en `.apk`-fil | en installationssession, en app. |
-| **Mapp med APK-filer** (batch) | en mapp med fristående `.apk`-filer | varje APK installeras för sig, en efter en; en delvis batch rapporterar vilka som misslyckades och varför. |
+| **Mapp med APK-filer** (batch) | en mapp med fristående `.apk`-filer | varje APK installeras för sig, en efter en, en delvis batch rapporterar vilka som misslyckades och varför. |
 | **Delat arkiv** | en `.xapk` / `.apkm` / `.apks` / `.zip` | packas upp, sedan installeras `base.apk` + delar som en app i en enda session (XAPK OBB placeras också, om den finns). |
 | **Delmapp** | en mapp med de lösa delade `.apk`-filerna för en app | delarna installeras som en app i en enda session. |
 

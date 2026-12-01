@@ -1,27 +1,24 @@
 #!/bin/sh
 # ======================================================================
-#  VD-Kit  ::  verify-live-feed.sh
-#  Assert the LIVE, device-facing VDLU feed head advanced to the just-released
-#  versionCode (STANDARDS 7).
+#  VD INSTALLER  ::  frictionless root sideload installer
+#  Install sideload APKs as root (single/batch/split), no friction: KernelSU/APatch/Magisk WebUI.
 #
 #  Copyright (C) 2026  VD171
-#  SPDX-License-Identifier: Apache-2.0
+#  SPDX-License-Identifier: AGPL-3.0-or-later
 #
-#  Licensed under the Apache License, Version 2.0; you may obtain a copy at
-#  http://www.apache.org/licenses/LICENSE-2.0
+#  Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+#  modified version, even as a service, and you MUST offer its source.
 #
 #  Site           : https://vd171.ru
 #  Site           : https://vd.priv8.ru
-#  Source         : https://github.com/VD171/{REPO}
+#  Source         : https://github.com/VD171/VD-Installer
 #  GitHub         : @VD171 https://github.com/VD171
 #  XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
-#  XDA thread     : {XDA_THREAD}
+#  XDA thread     : https://xdaforums.com/t/VD-Installer.4809504/
 #  Telegram       : @VD_Priv8 https://t.me/VD_Priv8
 #  Channel        : @Priv8_VD https://t.me/Priv8_VD
 #  Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
 #  E-mail         : vd.priv8@pm.me
-#  Vendored from VD-Kit; the host module fills the contact chain and keeps
-#  its own license and product banner.
 # ======================================================================
 #
 # verify-live-feed <feed-name> <expected_versionCode>, run at the END of a VDLU release ritual, AFTER

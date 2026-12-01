@@ -49,7 +49,7 @@ và đọc đúng một đối tượng JSON trên stdout. Thành công là `{"o
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (tách rời) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (tách rời) |
-| `progress` | base64 của chuỗi opid (không phải JSON) | đối tượng tiến trình trực tiếp; `done:true` khi hoàn tất |
+| `progress` | base64 của chuỗi opid (không phải JSON) | đối tượng tiến trình trực tiếp, `done:true` khi hoàn tất |
 | `cancel` | base64 của chuỗi opid | `{cancelled}` |
 | `verifier-status` | - | thiết lập trình xác minh hiện tại |
 | `list-users` | - | `{users:[{id,name}]}` |

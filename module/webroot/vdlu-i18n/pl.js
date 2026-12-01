@@ -1,4 +1,4 @@
-/* Widget VDLU - polskie tłumaczenie. Wczytaj PRZED vdlu.js i przekaż w init. Brakujące klucze używają angielskiego domyślnego (częściowe scalenie jest ok).
+/* Widget VDLU, polskie tłumaczenie. Wczytaj PRZED vdlu.js i przekaż w init. Brakujące klucze używają angielskiego domyślnego (częściowe scalenie jest ok).
  *   <script src="i18n/pl.js"></script>
  *   VDLU.init({ ..., i18n: window.VDLU_I18N_PL });
  */

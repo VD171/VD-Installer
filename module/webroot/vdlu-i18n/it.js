@@ -1,4 +1,4 @@
-/* Widget VDLU - traduzione italiana. Carica PRIMA di vdlu.js e passa in init. Le chiavi mancanti usano il valore inglese predefinito (unione parziale ok).
+/* Widget VDLU, traduzione italiana. Carica PRIMA di vdlu.js e passa in init. Le chiavi mancanti usano il valore inglese predefinito (unione parziale ok).
  *   <script src="i18n/it.js"></script>
  *   VDLU.init({ ..., i18n: window.VDLU_I18N_IT });
  */

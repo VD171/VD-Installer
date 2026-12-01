@@ -42,7 +42,7 @@
 
 | Biner | Dari | Mengapa |
 |---|---|---|
-| `jq` (+ `lib/`) | repositori paket Termux (`packages.termux.dev/apt`), `.deb` resmi | mesin berbicara JSON; `jq` mengurai argumen dan menyusun balasan. |
+| `jq` (+ `lib/`) | repositori paket Termux (`packages.termux.dev/apt`), `.deb` resmi | mesin berbicara JSON, `jq` mengurai argumen dan menyusun balasan. |
 | `abx2xml` / `xml2abx` | rilis [rhythmcache/android-xml-converter](https://github.com/rhythmcache/android-xml-converter) | mendekode/mengenkode XML biner Android (ABX) untuk pemalsuan sumber pemasangan di `packages.xml`, ketika perangkat tidak punya `/system/bin/abx2xml` (pra-A12). Konverter milik perangkat lebih diutamakan bila ada. |
 | `vdlu/verify/<abi>/ed25519-mini` | mesin kanonik [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) | memverifikasi tanda tangan ed25519 pada pembaruan tanpa flash (VDLU), tanpa OpenSSL. |
 

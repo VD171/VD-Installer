@@ -48,7 +48,7 @@ WebUI, ใช้สัญญานี้
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
 | `install` | `{mode, path \| dir, ...options}` | `{opid}` (แยกตัว) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (แยกตัว) |
-| `progress` | base64 ของสตริง opid (ไม่ใช่ JSON) | ออบเจกต์ความคืบหน้าแบบสด; `done:true` เมื่อเสร็จ |
+| `progress` | base64 ของสตริง opid (ไม่ใช่ JSON) | ออบเจกต์ความคืบหน้าแบบสด, `done:true` เมื่อเสร็จ |
 | `cancel` | base64 ของสตริง opid | `{cancelled}` |
 | `verifier-status` | - | การตั้งค่าตัวตรวจสอบปัจจุบัน |
 | `list-users` | - | `{users:[{id,name}]}` |

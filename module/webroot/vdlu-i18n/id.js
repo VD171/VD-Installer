@@ -1,4 +1,4 @@
-/* Widget VDLU - terjemahan Indonesia. Muat SEBELUM vdlu.js dan teruskan di init. Kunci yang hilang memakai default bahasa Inggris (penggabungan sebagian tidak masalah).
+/* Widget VDLU, terjemahan Indonesia. Muat SEBELUM vdlu.js dan teruskan di init. Kunci yang hilang memakai default bahasa Inggris (penggabungan sebagian tidak masalah).
  *   <script src="i18n/id.js"></script>
  *   VDLU.init({ ..., i18n: window.VDLU_I18N_ID });
  */

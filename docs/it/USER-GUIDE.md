@@ -82,7 +82,7 @@ Scegli la modalità nella scheda **Installa**, VDInstaller non indovina mai.
 | Modalità | Cosa fornisci | Cosa succede |
 |---|---|---|
 | **APK singolo** | un file `.apk` | una sessione di installazione, una app. |
-| **Cartella di APK** (batch) | una cartella di file `.apk` indipendenti | ogni APK viene installato per conto suo, uno dopo l'altro; un batch parziale riferisce quali hanno fallito e perché. |
+| **Cartella di APK** (batch) | una cartella di file `.apk` indipendenti | ogni APK viene installato per conto suo, uno dopo l'altro, un batch parziale riferisce quali hanno fallito e perché. |
 | **Archivio diviso** | un `.xapk` / `.apkm` / `.apks` / `.zip` | estratto, poi `base.apk` + split installati come un'unica app in una singola sessione (viene collocato anche l'OBB dell'XAPK, quando presente). |
 | **Cartella di split** | una cartella con i file `.apk` di split sciolti di una stessa app | gli split vengono installati come un'unica app in una singola sessione. |
 

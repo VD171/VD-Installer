@@ -72,23 +72,23 @@ VDInstaller 是一个用于 KernelSU / APatch / Magisk 的 **WebUI 模块**，�
 
 ## 5. 安装 APK
 
-你在 **Install** 标签页上选择模式；VDInstaller 从不猜测。
+你在 **Install** 标签页上选择模式，VDInstaller 从不猜测。
 
 | 模式 | 你提供 | 发生什么 |
 |---|---|---|
 | **Single APK** | 一个 `.apk` 文件 | 一个安装会话，一个应用。 |
-| **Folder of APKs**（批量） | 一个装有独立 `.apk` 文件的文件夹 | 每个 APK 各自单独安装，一个接一个；部分批量会报告哪些失败以及原因。 |
+| **Folder of APKs**（批量） | 一个装有独立 `.apk` 文件的文件夹 | 每个 APK 各自单独安装，一个接一个，部分批量会报告哪些失败以及原因。 |
 | **Split archive** | 一个 `.xapk` / `.apkm` / `.apks` / `.zip` | 先解压，然后 `base.apk` + 各分拆在单个会话中作为一个应用安装（存在 XAPK OBB 时也会一并放置）。 |
 | **Split folder** | 一个装有某个应用散放分拆 `.apk` 文件的文件夹 | 各分拆在单个会话中作为一个应用安装。 |
 
-"分拆"应用是指一个被划分为基础包加上按密度 / 按 ABI / 按语言的配置 APK 的 APK；它们必须在一个会话中**一起**安装，
+"分拆"应用是指一个被划分为基础包加上按密度 / 按 ABI / 按语言的配置 APK 的 APK，它们必须在一个会话中**一起**安装，
 而 Split 模式会替你完成这件事。
 
 ### 5.1 Browse 对话框
 
 **Browse** 打开一个文件选择器，它在某个路径下列出文件夹和可安装的文件：
 
-- 点按一个**文件夹**进入其中；**Up** 回到上一级。
+- 点按一个**文件夹**进入其中，**Up** 回到上一级。
 - 在文件模式（Single APK / Split archive）中，点按一个**文件**来选中它。
 - 在文件夹模式（Folder of APKs / Split folder）中，进入该文件夹并点按 **Use this folder**。
 
@@ -96,7 +96,7 @@ VDInstaller 是一个用于 KernelSU / APatch / Magisk 的 **WebUI 模块**，�
 
 ### 5.2 进度、取消、恢复
 
-安装以**分离的 root 进程**运行。进度卡片显示当前阶段；**Cancel** 可停止它。如果你在安装途中关闭 WebUI，安装会继续
+安装以**分离的 root 进程**运行。进度卡片显示当前阶段，**Cancel** 可停止它。如果你在安装途中关闭 WebUI，安装会继续
 进行，当你重新打开时界面会按操作 id 重新接上。
 
 ## 6. 选项
@@ -147,7 +147,7 @@ Android 2026 的 Developer Verification 会在已认证设备上阻止安装来�
 ### 6.5 保持隐藏
 
 为了隐身，考虑用 HMA-OSS 隐藏你的 root 管理器和敏感应用。VDInstaller **绝不触碰你的 HMA-OSS 设置**, 这个提示
-只是一个提醒；更改由你自己在 HMA-OSS 中进行。
+只是一个提醒，更改由你自己在 HMA-OSS 中进行。
 
 ### 6.6 系统应用
 
@@ -169,7 +169,7 @@ VDInstaller 可以把一个已安装的应用挂载为**系统应用**，而完�
 **我遇到 `INSTALL_FAILED_VERIFICATION_FAILURE`。** 那是 Play Protect 的包验证器。当验证器开关保持在
 **Keep as it was**（默认）时，VDInstaller 会在安装期间关闭它并随后恢复，因此不会发生这种情况。
 
-**我开启了 Play Store 来源，但应用看起来仍像是旁加载的。** 安装程序部分会立即生效；发起方部分（`packages.xml`）
+**我开启了 Play Store 来源，但应用看起来仍像是旁加载的。** 安装程序部分会立即生效，发起方部分（`packages.xml`）
 在**下次重启之后**生效。
 
 **它会绕过 Google 的 Developer Verification 吗？** 它不需要, root 安装已被免除（见 6.3）。并没有为它准备的
@@ -177,7 +177,7 @@ VDInstaller 可以把一个已安装的应用挂载为**系统应用**，而完�
 
 **它需要重启吗？** 不需要，除了可选的发起方伪装。
 
-**卸载 VDInstaller 会删除我安装的应用吗？** 不会, 那些是由系统拥有的真实安装；移除模块只会清理 VDInstaller
+**卸载 VDInstaller 会删除我安装的应用吗？** 不会, 那些是由系统拥有的真实安装，移除模块只会清理 VDInstaller
 自身的状态。
 
 **它安全吗？** 它安装你选择的 APK，并且在关闭验证器时会跳过一次恶意软件扫描, 只安装你信任的 APK。它从不悄悄地
@@ -187,4 +187,4 @@ VDInstaller 可以把一个已安装的应用挂载为**系统应用**，而完�
 
 ---
 
-> _本文档由 Claude (Anthropic) 生成，并由 VD171 维护。欢迎修正和改进；请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。_
+> _本文档由 Claude (Anthropic) 生成，并由 VD171 维护。欢迎修正和改进，请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。_

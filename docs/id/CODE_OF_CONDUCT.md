@@ -31,7 +31,7 @@
 Proyek ini mengikuti semangat [Contributor Covenant](https://www.contributor-covenant.org/).
 
 Bersikaplah hormat dan konstruktif. Pelecehan, serangan pribadi dan diskriminasi tidak diterima.
-Fokus pada pekerjaan, asumsikan niat baik, dan bantu pendatang baru - baik manusia maupun AI agents.
+Fokus pada pekerjaan, asumsikan niat baik, dan bantu pendatang baru, baik manusia maupun AI agents.
 
 Laporkan perilaku yang tidak dapat diterima secara pribadi kepada maintainer:
 

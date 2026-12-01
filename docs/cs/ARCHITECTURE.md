@@ -40,14 +40,14 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - čisté JS WebUI (bez frameworku), světlé/tmavé, 22 jazyků. Volá engine přes most
+- **`webroot/`**, čisté JS WebUI (bez frameworku), světlé/tmavé, 22 jazyků. Volá engine přes most
   KernelSU WebUI (`ksu.exec`) a parsuje JSON odpověď.
-- **`scripts/common.sh`** - sdílená knihovna načítaná oběma skripty: rozlišení ABI/PATH, obaly
+- **`scripts/common.sh`**, sdílená knihovna načítaná oběma skripty: rozlišení ABI/PATH, obaly
   `pm`/`dumpsys`/`fw` (čisté prostředí, aby přibalené Termux knihovny nikdy nezastínily knihovny ART),
   pomocníci pro JSON a `jq` a ABX-aware `xml_edit`.
-- **`scripts/helper.sh`** - WebUI smlouva: jeden JSON řádek na volání. Krátká slovesa (version, config,
+- **`scripts/helper.sh`**, WebUI smlouva: jeden JSON řádek na volání. Krátká slovesa (version, config,
   browse, scan) běží inline, dlouhá (install, uninstall) oddělí workera a vrátí `opid`.
-- **`scripts/worker.sh`** - oddělený instalační engine: čtyři instalační režimy, přepínač verifikátoru,
+- **`scripts/worker.sh`**, oddělený instalační engine: čtyři instalační režimy, přepínač verifikátoru,
   podvrh zdroje instalace a session API správce balíčků. Zapisuje průběh do souboru, který WebUI dotazuje,
   a přežije zavření WebUI (`setsid`, a uniká zmrazovači aplikací).
 
@@ -64,7 +64,7 @@ WebUI (webroot/)                scripts/                         Android
 - **Bez restartu.** Soběstačný WebUI modul, u kterého není co mountovat: `customize.sh` jej zkopíruje do
   adresáře aktivních modulů, takže funguje v okamžiku, kdy je flashnut.
 - **Flashless aktualizace.** Přibalený engine **VDLU** aktualizuje modul stažením pouze změněných,
-  obsahově adresovaných, ed25519 podepsaných souborů - bez plného přeflashnutí.
+  obsahově adresovaných, ed25519 podepsaných souborů, bez plného přeflashnutí.
 - **Oddělené.** Dlouhé operace běží mimo webview, zavření WebUI je nikdy nepřeruší.
 
 ## Záruka kompatibility

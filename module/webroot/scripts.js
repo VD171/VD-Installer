@@ -97,6 +97,7 @@
       $("tab-" + tab).classList.add("active");
       if (tab === "updates") openUpdatesPanel();
       if (tab === "about") loadActivity();
+      if (tab === "options") loadSysmounts();
     });
   });
 
@@ -111,6 +112,9 @@
   }
   document.querySelectorAll(".mode").forEach(function (e) {
     e.addEventListener("click", function () { selectMode(e.getAttribute("data-mode")); });
+  });
+  $("o-install-system").addEventListener("change", function () {
+    $("install-system-priv-row").classList.toggle("hidden", !this.checked);
   });
 
   // --- scan -------------------------------------------------------------
@@ -156,7 +160,7 @@
   $("browse-usefolder").addEventListener("click", function () { $("path").value = browseDir; closeBrowse(); });
 
   // --- install + progress ----------------------------------------------
-  var timer = null, curOpid = null;
+  var timer = null, curOpid = null, lastItemLog = "";
   function setBusy(on) { $("install-btn").disabled = on; $("progress-card").classList.toggle("hidden", !on && !curOpid); }
   function logLine(s) { var l = $("log"); l.textContent += (l.textContent ? "\n" : "") + s; l.scrollTop = l.scrollHeight; }
   function phaseText(p) { var k = "phase_" + (p || "starting"); var s = T(k); return s === k ? (p || "") : s; }
@@ -168,15 +172,24 @@
     $("install-btn").disabled = false;
     if (p.results !== undefined) { logLine(T("msg_batch_done", { ok: p.installed, total: p.total })); }
     else if (p.result) {
-      if (p.result.ok) logLine(T("msg_installed_ok", { pkg: p.result.package || "" }));
-      else { logLine(T("msg_installed_fail", { msg: p.result.message || "" })); if (p.result.hint) logLine("💡 " + T("hint_" + p.result.hint)); }
+      if (p.result.ok) {
+        if (p.result.systemed) {
+          logLine(T("msg_install_systemed", { loc: p.result.location || "" }));
+          if (p.result.apks) logLine(T("msg_detail_apks", { n: p.result.apks }));
+        } else {
+          logLine(p.result.updated ? T("msg_installed_updated") : T("msg_installed_ok", { pkg: p.result.package || "" }));
+          if (p.result.installer) logLine(T("msg_detail_source", { installer: p.result.installer, initiating: p.result.initiating || "none" }));
+          if (p.result.deep) logLine(T("msg_detail_deep"));
+          if (p.result.apks) logLine(T("msg_detail_apks", { n: p.result.apks }));
+        }
+      } else { logLine(T("msg_installed_fail", { msg: p.result.message || "" })); if (p.result.hint) logLine("💡 " + T("hint_" + p.result.hint)); }
     } else if (p.error) { logLine(T("msg_installed_fail", { msg: p.message || p.error })); }
   }
   function poll(opid) {
     apiRaw("progress", opid).then(function (p) {
       $("bar").style.width = (p.percent || 0) + "%";
       $("phase-text").textContent = phaseText(p.phase);
-      if (p.item) logLine(phaseText(p.phase) + ": " + p.item);
+      if (p.item) { var ln = phaseText(p.phase) + ": " + p.item; if (ln !== lastItemLog) { logLine(ln); lastItemLog = ln; } }
       if (p.done) finishInstall(p);
       else timer = setTimeout(function () { poll(opid); }, 800);
     });
@@ -184,7 +197,8 @@
   $("install-btn").addEventListener("click", function () {
     var p = $("path").value.trim(); if (!p) { $("scan-out").textContent = T("msg_need_path"); return; }
     var args = { mode: mode }; if (isFolderMode(mode)) args.dir = p; else args.path = p;
-    $("log").textContent = ""; $("bar").style.width = "0"; $("progress-card").classList.remove("hidden");
+    if ($("o-install-system").checked) { args.make_system = true; args.sys_priv = $("o-install-system-priv").checked; }
+    $("log").textContent = ""; lastItemLog = ""; $("bar").style.width = "0"; $("progress-card").classList.remove("hidden");
     $("install-btn").disabled = true; $("phase-text").textContent = T("phase_starting");
     api("install", args).then(function (r) {
       if (!r.ok || !r.opid) { $("install-btn").disabled = false; logLine(r.message || T("err_generic")); return; }
@@ -196,6 +210,18 @@
   });
 
   // --- options (persisted in config.json) -------------------------------
+  function loadUsers() {
+    return api("list-users", {}).then(function (r) {
+      var sel = $("o-user"); if (!sel) return;
+      var users = (r && r.users && r.users.length) ? r.users : [{ id: 0, name: "" }];
+      sel.innerHTML = "";
+      users.forEach(function (u) {
+        var o = document.createElement("option");
+        o.value = u.id; o.textContent = u.name ? (u.name + " (" + u.id + ")") : ("User " + u.id);
+        sel.appendChild(o);
+      });
+    }).catch(function () {}).then(function () { loadOptions(); });
+  }
   function loadOptions() {
     api("config-get", {}).then(function (c) {
       if (!c || c.config === null) return;
@@ -249,18 +275,150 @@
       if (p.done) done(p); else setTimeout(function () { pollSimple(opid, done); }, 800);
     });
   }
-  $("restore-source-btn").addEventListener("click", function () {
-    var b = $("restore-source-btn"); b.disabled = true; $("restore-status").textContent = T("phase_starting");
-    api("restore-source", {}).then(function (r) {
-      if (!r.ok || !r.opid) { b.disabled = false; $("restore-status").textContent = r.message || T("err_generic"); return; }
+  var restoreSel = null;
+  function fmtTs(ts) {
+    var m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})/.exec(ts || "");
+    return m ? (m[1] + "-" + m[2] + "-" + m[3] + " " + m[4] + ":" + m[5]) : (ts || "");
+  }
+  function closeRestore() { $("restore-modal").classList.add("hidden"); }
+  function openRestore() {
+    restoreSel = null; $("restore-confirm").disabled = true;
+    $("restore-modal").classList.remove("hidden");
+    var list = $("restore-list"); list.innerHTML = "";
+    var loading = document.createElement("div"); loading.className = "browse-row muted"; loading.textContent = T("phase_starting"); list.appendChild(loading);
+    api("list-backups", {}).then(function (r) {
+      var bks = (r && r.backups) ? r.backups : [];
+      list.innerHTML = "";
+      if (!bks.length) { var em = document.createElement("div"); em.className = "browse-row muted"; em.textContent = T("restore_empty"); list.appendChild(em); return; }
+      bks.forEach(function (bk) {
+        var row = document.createElement("div"); row.className = "browse-row";
+        var head = document.createElement("div");
+        var st = document.createElement("strong"); st.textContent = fmtTs(bk.ts);
+        head.appendChild(st);
+        head.appendChild(document.createTextNode(" · " + T(bk.kind === "prerestore" ? "restore_kind_prerestore" : "restore_kind_spoof")));
+        var note = document.createElement("div"); note.className = "muted"; note.style.fontSize = "11px"; note.textContent = bk.note || "";
+        row.appendChild(head); row.appendChild(note);
+        row.addEventListener("click", function () {
+          restoreSel = bk.name;
+          Array.prototype.forEach.call(list.children, function (c) { c.classList.remove("sel"); });
+          row.classList.add("sel"); $("restore-confirm").disabled = false;
+        });
+        list.appendChild(row);
+      });
+    });
+  }
+  $("restore-source-btn").addEventListener("click", openRestore);
+  $("restore-close").addEventListener("click", closeRestore);
+  $("restore-cancel").addEventListener("click", closeRestore);
+  $("restore-modal").addEventListener("click", function (e) { if (e.target === $("restore-modal")) closeRestore(); });
+  $("restore-confirm").addEventListener("click", function () {
+    if (!restoreSel) return;
+    closeRestore(); $("restore-status").textContent = T("phase_starting");
+    api("restore-source", { backup: restoreSel }).then(function (r) {
+      if (!r.ok || !r.opid) { $("restore-status").textContent = r.message || T("err_generic"); return; }
       pollSimple(r.opid, function (p) {
-        b.disabled = false;
         if (p.restored) { $("restore-status").textContent = T("msg_restore_ok"); loadActivity(); }
         else if (p.error === "ERR_NO_BACKUP") $("restore-status").textContent = T("msg_restore_none");
         else $("restore-status").textContent = T("msg_restore_fail", { msg: (p.message || p.error || "") });
       });
     });
   });
+  // --- app picker (spoof existing source / make system) -----------------
+  var appPickCb = null, appList = [];
+  function closeAppPicker() { $("app-modal").classList.add("hidden"); }
+  function renderApps(filter) {
+    var list = $("app-list"); list.innerHTML = "";
+    var f = (filter || "").toLowerCase();
+    var shown = appList.filter(function (p) { return !f || p.toLowerCase().indexOf(f) >= 0; });
+    if (!shown.length) { var em = document.createElement("div"); em.className = "browse-row muted"; em.textContent = T("app_empty"); list.appendChild(em); return; }
+    shown.forEach(function (p) {
+      var row = document.createElement("div"); row.className = "browse-row"; row.textContent = p;
+      row.addEventListener("click", function () { var cb = appPickCb; closeAppPicker(); if (cb) cb(p); });
+      list.appendChild(row);
+    });
+  }
+  function openAppPicker(titleKey, cb) {
+    appPickCb = cb; $("app-title").textContent = T(titleKey);
+    $("app-filter").value = ""; $("app-filter").setAttribute("placeholder", T("app_filter"));
+    $("app-modal").classList.remove("hidden");
+    var list = $("app-list"); list.innerHTML = "";
+    var loading = document.createElement("div"); loading.className = "browse-row muted"; loading.textContent = T("phase_starting"); list.appendChild(loading);
+    api("list-apps", {}).then(function (r) { appList = (r && r.apps) ? r.apps : []; renderApps(""); });
+  }
+  $("app-close").addEventListener("click", closeAppPicker);
+  $("app-modal").addEventListener("click", function (e) { if (e.target === $("app-modal")) closeAppPicker(); });
+  $("app-filter").addEventListener("input", function () { renderApps($("app-filter").value); });
+
+  function confirmDialog(opts) {
+    $("confirm-title").textContent = opts.title || "";
+    $("confirm-msg").textContent = opts.msg || "";
+    var wrap = $("confirm-check-wrap"), chk = $("confirm-check");
+    if (opts.checkLabel) { $("confirm-check-label").textContent = opts.checkLabel; chk.checked = false; wrap.classList.remove("hidden"); }
+    else wrap.classList.add("hidden");
+    function close() { $("confirm-modal").classList.add("hidden"); }
+    $("confirm-ok").onclick = function () { close(); opts.onOk(chk.checked); };
+    $("confirm-cancel").onclick = close; $("confirm-close").onclick = close;
+    $("confirm-modal").onclick = function (e) { if (e.target === $("confirm-modal")) close(); };
+    $("confirm-modal").classList.remove("hidden");
+  }
+
+  $("spoof-existing-btn").addEventListener("click", function () {
+    openAppPicker("opt_spoof_existing", function (pkg) {
+      confirmDialog({ title: T("opt_spoof_existing"), msg: T("confirm_spoof", { pkg: pkg }), onOk: function () {
+        $("spoof-existing-status").textContent = T("phase_starting");
+        api("spoof-source", { pkg: pkg }).then(function (r) {
+          if (!r.ok || !r.opid) { $("spoof-existing-status").textContent = r.message || T("err_generic"); return; }
+          pollSimple(r.opid, function (p) {
+            if (p.package && !p.error) $("spoof-existing-status").textContent = T("msg_spoof_ok", { pkg: p.package });
+            else if (p.error === "ERR_SYSTEM_APP") $("spoof-existing-status").textContent = T("msg_spoof_system");
+            else $("spoof-existing-status").textContent = T("msg_spoof_fail", { msg: (p.message || p.error || "") });
+          });
+        });
+      } });
+    });
+  });
+
+  function loadSysmounts() {
+    api("sysmount-list", {}).then(function (r) {
+      var el = $("sysmount-list"); if (!el) return; el.innerHTML = "";
+      var ms = (r && r.mounts) ? r.mounts : [];
+      if (!ms.length) { var em = document.createElement("div"); em.className = "muted"; em.style.fontSize = "12px"; em.textContent = T("sysmount_none"); el.appendChild(em); return; }
+      ms.forEach(function (m) {
+        var row = document.createElement("div"); row.className = "switch";
+        var lbl = document.createElement("span"); lbl.className = "lbl"; lbl.textContent = m.package + " (" + m.sub + ")";
+        var del = document.createElement("button"); del.className = "btn sec"; del.textContent = "✕"; del.title = T("sysmount_remove");
+        del.addEventListener("click", function () { del.disabled = true; api("sysmount-del", { pkg: m.package }).then(function () { loadSysmounts(); }); });
+        row.appendChild(lbl); row.appendChild(del); el.appendChild(row);
+      });
+    });
+  }
+  $("sysmount-verify-btn").addEventListener("click", function () {
+    var out = $("sysmount-verify-out"); out.textContent = T("phase_starting");
+    api("sysmount-verify", {}).then(function (r) {
+      out.innerHTML = ""; var ms = (r && r.mounts) ? r.mounts : [];
+      if (!ms.length) { var e = document.createElement("div"); e.className = "muted"; e.style.fontSize = "12px"; e.textContent = T("sysmount_none"); out.appendChild(e); return; }
+      ms.forEach(function (m) {
+        var row = document.createElement("div"); row.className = "muted"; row.style.fontSize = "12px"; row.style.padding = "3px 0";
+        row.textContent = (m.ok ? "✅ " : "⚠️ ") + m.name + " (" + m.sub + ")" + (m.issues ? ": " + m.issues : "");
+        out.appendChild(row);
+      });
+    });
+  });
+  $("make-system-btn").addEventListener("click", function () {
+    openAppPicker("opt_make_system", function (pkg) {
+      confirmDialog({ title: T("opt_make_system"), msg: T("confirm_system", { pkg: pkg }), checkLabel: T("opt_system_priv"), onOk: function (priv) {
+        $("make-system-status").textContent = T("phase_starting");
+        api("make-system", { pkg: pkg, priv: priv }).then(function (r) {
+          if (!r.ok || !r.opid) { $("make-system-status").textContent = r.message || T("err_generic"); return; }
+          pollSimple(r.opid, function (p) {
+            if (p.package && !p.error) { $("make-system-status").textContent = T(p.live ? "msg_system_ok_live" : "msg_system_ok_reboot", { pkg: p.package }); loadSysmounts(); }
+            else $("make-system-status").textContent = T("msg_system_fail", { msg: (p.message || p.error || "") });
+          });
+        });
+      } });
+    });
+  });
+
   function loadActivity() {
     api("history", { n: 50 }).then(function (r) {
       var el = $("activity"); if (!el) return;
@@ -277,7 +435,7 @@
     var lang = (c && c.language) ? c.language : "auto";
     window.I18N.init(lang).then(function () { selectMode("single"); });
   });
-  loadOptions();
+  loadUsers();
   loadAbout();
   initVdlu();
 })();

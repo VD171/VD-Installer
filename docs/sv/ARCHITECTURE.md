@@ -40,14 +40,14 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - ren JS-WebUI (inget ramverk), ljus/mörk, 22 språk. Den anropar motorn genom
+- **`webroot/`**, ren JS-WebUI (inget ramverk), ljus/mörk, 22 språk. Den anropar motorn genom
   KernelSU WebUI-bryggan (`ksu.exec`) och tolkar JSON-svaret.
-- **`scripts/common.sh`** - det delade biblioteket som båda skripten läser in: ABI/PATH-upplösning,
+- **`scripts/common.sh`**, det delade biblioteket som båda skripten läser in: ABI/PATH-upplösning,
   omslagen för `pm`/`dumpsys`/`fw` (ren miljö så att de medföljande Termux-biblioteken aldrig
   skuggar ART:s), JSON- och `jq`-hjälparna, samt den ABX-medvetna `xml_edit`.
-- **`scripts/helper.sh`** - WebUI-kontraktet: en JSON-rad per anrop. Korta verb (version, config,
+- **`scripts/helper.sh`**, WebUI-kontraktet: en JSON-rad per anrop. Korta verb (version, config,
   browse, scan) körs inline, långa (install, uninstall) frikopplar en worker och returnerar ett `opid`.
-- **`scripts/worker.sh`** - den frikopplade installationsmotorn: de fyra installationslägena,
+- **`scripts/worker.sh`**, den frikopplade installationsmotorn: de fyra installationslägena,
   verifierarväxeln, installationskälleförfalskningen och pakethanterarens sessions-API. Den skriver
   förlopp till en fil som WebUI pollar, och överlever att WebUI stängs (`setsid`, och den undgår
   appfrysaren).
@@ -65,7 +65,7 @@ WebUI (webroot/)                scripts/                         Android
 - **Omstartsfri.** En fristående WebUI-modul utan något att montera: `customize.sh` kopierar in den i
   den aktiva modulkatalogen så att den fungerar i samma ögonblick den flashas.
 - **Flashlösa uppdateringar.** Den medföljande **VDLU**-motorn uppdaterar modulen genom att bara
-  ladda ner de ändrade, innehållsadresserade, ed25519-signerade filerna - ingen fullständig
+  ladda ner de ändrade, innehållsadresserade, ed25519-signerade filerna, ingen fullständig
   omflashning.
 - **Frikopplad.** Långa operationer körs utanför webviewen, att stänga WebUI avbryter dem aldrig.
 

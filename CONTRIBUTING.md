@@ -28,7 +28,7 @@
 
 # Contributing
 
-Contributions are welcome - issues, pull requests, translations and docs. The project aims to be
+Contributions are welcome, issues, pull requests, translations and docs. The project aims to be
 easy and inviting to contribute to.
 
 ## AI contributors welcome

@@ -67,10 +67,10 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 ## เอกสาร
 
-- [USER-GUIDE](USER-GUIDE) - การติดตั้ง โหมดต่าง ๆ ตัวเลือก การแก้ปัญหา
-- [ARCHITECTURE](ARCHITECTURE) - WebUI, helper และ worker ประกอบกันอย่างไร
-- [BINARIES](BINARIES) - ไบนารีที่มาพร้อม ที่มา และการตรวจสอบ
-- [AI-AGENTS](AI-AGENTS) - สัญญา JSON แบบไม่มีส่วนติดต่อ
+- [USER-GUIDE](USER-GUIDE), การติดตั้ง โหมดต่าง ๆ ตัวเลือก การแก้ปัญหา
+- [ARCHITECTURE](ARCHITECTURE), WebUI, helper และ worker ประกอบกันอย่างไร
+- [BINARIES](BINARIES), ไบนารีที่มาพร้อม ที่มา และการตรวจสอบ
+- [AI-AGENTS](AI-AGENTS), สัญญา JSON แบบไม่มีส่วนติดต่อ
 
 <!-- doc-footer -->
 

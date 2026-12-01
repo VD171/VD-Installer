@@ -40,15 +40,15 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - WebUI en JS puro (sin framework), claro/oscuro, 22 idiomas. Llama al motor a través
+- **`webroot/`**, WebUI en JS puro (sin framework), claro/oscuro, 22 idiomas. Llama al motor a través
   del puente WebUI de KernelSU (`ksu.exec`) y analiza la respuesta JSON.
-- **`scripts/common.sh`** - la biblioteca compartida incluida por ambos scripts: resolución de ABI/PATH,
+- **`scripts/common.sh`**, la biblioteca compartida incluida por ambos scripts: resolución de ABI/PATH,
   los envoltorios de `pm`/`dumpsys`/`fw` (entorno limpio para que las libs de Termux incluidas nunca
   ensombrezcan las de ART), los ayudantes de JSON y `jq`, y el `xml_edit` compatible con ABX.
-- **`scripts/helper.sh`** - el contrato de la WebUI: una línea JSON por llamada. Los verbos cortos
+- **`scripts/helper.sh`**, el contrato de la WebUI: una línea JSON por llamada. Los verbos cortos
   (version, config, browse, scan) se ejecutan en línea, los largos (install, uninstall) desacoplan un
   worker y devuelven un `opid`.
-- **`scripts/worker.sh`** - el motor de instalación desacoplado: los cuatro modos de instalación, el
+- **`scripts/worker.sh`**, el motor de instalación desacoplado: los cuatro modos de instalación, el
   interruptor del verificador, el falseo del origen de instalación y la API de sesión del gestor de
   paquetes. Escribe el progreso en un archivo que la WebUI consulta, y sobrevive al cierre de la WebUI
   (`setsid`, y escapa del congelador de apps).
@@ -66,7 +66,7 @@ WebUI (webroot/)                scripts/                         Android
 - **Sin reinicio.** Un módulo WebUI autónomo sin nada que montar: `customize.sh` lo copia en el
   directorio de módulos activos para que funcione en el momento en que se flashea.
 - **Actualizaciones sin flasheo.** El motor **VDLU** incluido actualiza el módulo descargando solo los
-  archivos cambiados, direccionados por contenido y firmados con ed25519 - sin un reflasheo completo.
+  archivos cambiados, direccionados por contenido y firmados con ed25519, sin un reflasheo completo.
 - **Desacoplado.** Las operaciones largas se ejecutan fuera del webview, cerrar la WebUI nunca las
   interrumpe.
 

@@ -32,7 +32,7 @@
 
 VDInstaller läuft als root und installiert APKs, die der Benutzer ausdrücklich auswählt, das
 Abschalten des Play-Protect-Verifiers für eine Installation deaktiviert einen Malware-Scan, daher
-ist es eine "reibungslose Installation", keine "sichere Installation" - installiere nur APKs, denen
+ist es eine "reibungslose Installation", keine "sichere Installation", installiere nur APKs, denen
 du vertraust.
 
 ## Was es tut und was nicht

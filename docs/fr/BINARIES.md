@@ -68,8 +68,8 @@ vérifie au moment du flash et **avorte** à la moindre divergence (un zip corro
 
 ## Signalement
 
-Vous avez trouvé une divergence ou une préoccupation de provenance ? Signalez-la en privé - voir
-[SECURITY.md](../SECURITY.md).
+Vous avez trouvé une divergence ou une préoccupation de provenance ? Signalez-la en privé, voir
+[SECURITY.md](../../SECURITY.md).
 
 <!-- doc-footer -->
 

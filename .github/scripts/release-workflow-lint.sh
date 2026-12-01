@@ -1,6 +1,6 @@
 #!/bin/sh
 # ======================================================================
-#  VD-ModuleKit  ::  release-workflow-lint.sh
+#  VD-Kit  ::  release-workflow-lint.sh
 #  Preventive release-workflow linter: encodes the fleet release model as
 #  static CI checks so a workflow that breaks it fails before it publishes.
 #
@@ -12,15 +12,15 @@
 #
 #  Site           : https://vd171.ru
 #  Site           : https://vd.priv8.ru
-#  Source         : https://github.com/VD171/VD-Installer
+#  Source         : https://github.com/VD171/{REPO}
 #  GitHub         : @VD171 https://github.com/VD171
 #  XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
-#  XDA thread     : https://xdaforums.com/t/VD-Installer.4809504/
+#  XDA thread     : {XDA_THREAD}
 #  Telegram       : @VD_Priv8 https://t.me/VD_Priv8
 #  Channel        : @Priv8_VD https://t.me/Priv8_VD
 #  Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
 #  E-mail         : vd.priv8@pm.me
-#  Vendored from VD-ModuleKit; the host module fills the contact chain and keeps
+#  Vendored from VD-Kit; the host module fills the contact chain and keeps
 #  its own license and product banner.
 # ======================================================================
 #
@@ -120,7 +120,7 @@ for wf in "$wfdir"/*.y*ml; do
       if (buf ~ /versionCode/)  isBump = 1
       # NOT the bare word "bump": it matches a comment or commit message that merely DESCRIBES the
       # bump process (e.g. a lock-seed step whose comment says "a change triggers a patch bump") with
-      # no actual version write - a false positive. A real bump runs version.sh / writes module.prop
+      # no actual version write, a false positive. A real bump runs version.sh / writes module.prop
       # or versionCode, already caught above.
       if (isCP && isBump) bumpseen = 1                # a bump commit+push happened in this job
       if (isPub) {

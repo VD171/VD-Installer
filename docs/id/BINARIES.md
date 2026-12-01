@@ -68,8 +68,8 @@ atau terpotong).
 
 ## Pelaporan
 
-Menemukan ketidakcocokan atau kekhawatiran tentang provenans? Laporkan secara pribadi - lihat
-[SECURITY.md](../SECURITY.md).
+Menemukan ketidakcocokan atau kekhawatiran tentang provenans? Laporkan secara pribadi, lihat
+[SECURITY.md](../../SECURITY.md).
 
 <!-- doc-footer -->
 

@@ -1,8 +1,32 @@
+<!--
+  ======================================================================
+   VD INSTALLER  ::  frictionless root sideload installer
+   Install sideload APKs as root (single/batch/split), no friction: KernelSU/APatch/Magisk WebUI.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: AGPL-3.0-or-later
+
+   Free software under the GNU AGPL v3 or later. NETWORK COPYLEFT: run a
+   modified version, even as a service, and you MUST offer its source.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/VD-Installer
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   XDA thread     : https://xdaforums.com/t/VD-Installer.4809504/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 # vdlu-pack (vendored, keyless)
 
 Byte-identical copy of the canonical [VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU) producer `vdlu-pack`, vendored so the
 github CI can generate per-variant `vdlu/baseline.json` (the install "from:0" seed)
-**without any private key** - `vdlu-pack` only hashes + gzips, it never signs.
+**without any private key**, `vdlu-pack` only hashes + gzips, it never signs.
 
 - Source   : VD/Sources/VDLiveUpdate/producer/vdlu-pack
 - Commit    : 08dfab4f5f554621ca8442f3eeec66f5f523ccc7

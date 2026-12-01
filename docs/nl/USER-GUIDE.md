@@ -57,7 +57,7 @@ niet sideloaded uitziet.
 1. Download de nieuwste `VD-Installer-vX.XX-universal.zip` van de
    [Releases](https://github.com/VD171/VD-Installer/releases)-pagina.
 2. Flash het als een module in je root-manager (*Modules -> Install from storage*).
-3. VDInstaller wordt **zonder herstart** geactiveerd - het is zelfstandig (WebUI + gebundelde binaries),
+3. VDInstaller wordt **zonder herstart** geactiveerd, het is zelfstandig (WebUI + gebundelde binaries),
    dus er is niets om te mounten.
 4. Open de **VDInstaller**-WebUI vanuit de modulelijst van je root-manager.
 
@@ -69,10 +69,10 @@ leven in `/data/adb/vdinstaller` en overleven updates.
 
 Drie tabbladen:
 
-- **Install** - kies een modus, kies de APK of map, installeer, bekijk de live voortgang.
-- **Options** - installatiebron, de Play Protect-verifier-schakelaar, en installatievlaggen. Alles wordt
+- **Install**, kies een modus, kies de APK of map, installeer, bekijk de live voortgang.
+- **Options**, installatiebron, de Play Protect-verifier-schakelaar, en installatievlaggen. Alles wordt
   automatisch opgeslagen.
-- **About** - versie, wat het doet, vereisten, links en licentie.
+- **About**, versie, wat het doet, vereisten, links en licentie.
 
 ## 5. APK's installeren
 
@@ -113,9 +113,9 @@ Alles hier wordt automatisch opgeslagen en geldt voor de volgende installatie.
 Een vers sideloaded app kondigt aan elke app die het leest (en aan attestatie) aan dat het sideloaded
 was. VDInstaller kan in plaats daarvan de bron als de Play Store presenteren.
 
-- **Toon de Play Store als installer** (standaard aan) - stelt `installerPackageName` in via
+- **Toon de Play Store als installer** (standaard aan), stelt `installerPackageName` in via
   `pm install-create -i com.android.vending`. Wordt onmiddellijk toegepast.
-- **Spoof ook de initiator** (standaard aan) - stelt `installInitiator` en `packageSource` in door
+- **Spoof ook de initiator** (standaard aan), stelt `installInitiator` en `packageSource` in door
   `/data/system/packages.xml` te bewerken. Dit is **ABX-bewust** (decoderen -> bewerken -> opnieuw
   coderen, met een byte-exacte back-up en een atomische wissel) en wordt **na de volgende herstart**
   toegepast, omdat de package manager `packages.xml` cachet.
@@ -125,11 +125,11 @@ was. VDInstaller kan in plaats daarvan de bron als de Play Store presenteren.
 Een sideloaded installatie kan met `INSTALL_FAILED_VERIFICATION_FAILURE` worden geweigerd door de
 pakketverifier van Play Protect. Een schakelaar met 3 standen:
 
-- **Laat zoals het was** (standaard) - alleen uit voor de installatie, daarna hersteld naar de **exacte**
+- **Laat zoals het was** (standaard), alleen uit voor de installatie, daarna hersteld naar de **exacte**
   eerdere staat (opnieuw verwijderd als er geen expliciete waarde was, aangezien een `0`/`1` waar er geen
   was zelf een verklikker is op een stealth-apparaat).
-- **Altijd aan** - forceer het aan en houd het zo.
-- **Altijd uit** - forceer het uit en houd het zo. De WebUI waarschuwt: het uit laten is een
+- **Altijd aan**, forceer het aan en houd het zo.
+- **Altijd uit**, forceer het uit en houd het zo. De WebUI waarschuwt: het uit laten is een
   stealth-verklikker en schakelt een malwarescan uit voor elke installatie.
 
 ### 6.3 Developer Verification
@@ -153,7 +153,7 @@ een schakelaar omzet die niets doet.
 ### 6.5 Verborgen blijven
 
 Overweeg voor stealth om je root-manager en gevoelige apps met HMA-OSS te verbergen. VDInstaller **raakt
-je HMA-OSS-opzet nooit aan** - de hint is slechts een herinnering, je brengt de wijziging zelf aan in
+je HMA-OSS-opzet nooit aan**, de hint is slechts een herinnering, je brengt de wijziging zelf aan in
 HMA-OSS.
 
 ## 7. VDInstaller aansturen vanuit een AI-assistent
@@ -171,17 +171,17 @@ en herstelt hem, zodat het niet gebeurt.
 wordt onmiddellijk toegepast, het initiator-deel (`packages.xml`) wordt **na de volgende herstart**
 toegepast.
 
-**Omzeilt het de Developer Verification van Google?** Dat hoeft niet - een root-installatie is
+**Omzeilt het de Developer Verification van Google?** Dat hoeft niet, een root-installatie is
 vrijgesteld (zie 6.3). Er is geen nepschakelaar voor.
 
 **Is een herstart nodig?** Nee, behalve de optionele initiator-spoof.
 
-**Verwijdert het deinstalleren van VDInstaller de apps die ik installeerde?** Nee - dat zijn echte
+**Verwijdert het deinstalleren van VDInstaller de apps die ik installeerde?** Nee, dat zijn echte
 installaties die eigendom zijn van het systeem, het verwijderen van de module ruimt alleen de eigen staat
 van VDInstaller op.
 
 **Is het veilig?** Het installeert APK's die jij kiest en, met de verifier uit, slaat het een malwarescan
-over - installeer alleen APK's die je vertrouwt. Het verzwakt nooit iets stilletjes.
+over, installeer alleen APK's die je vertrouwt. Het verzwakt nooit iets stilletjes.
 
 <!-- doc-footer -->
 

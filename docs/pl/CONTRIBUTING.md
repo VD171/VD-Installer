@@ -28,14 +28,14 @@
 
 # Współtworzenie
 
-Wkład jest mile widziany - zgłoszenia problemów, pull requesty, tłumaczenia i dokumentacja. Projekt ma
+Wkład jest mile widziany, zgłoszenia problemów, pull requesty, tłumaczenia i dokumentacja. Projekt ma
 być łatwy i zachęcający do współtworzenia.
 
 ## Współtwórcy AI mile widziani
 
 Wkład AI i agentów jest mile widziany na tym samym poziomie weryfikacji co wszystkich innych. Silnik
 komunikuje się w JSON poprzez bezgłowy kontrakt (`scripts/helper.sh <verb> <base64(JSON)>`), zobacz
-[docs/AI-AGENTS.md](docs/AI-AGENTS.md). Korzystaj z kontraktu, nie zbieraj danych z WebUI.
+[docs/AI-AGENTS.md](../AI-AGENTS.md). Korzystaj z kontraktu, nie zbieraj danych z WebUI.
 
 ## Zasady dotyczące kodu
 

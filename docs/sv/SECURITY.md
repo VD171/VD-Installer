@@ -32,7 +32,7 @@
 
 VDInstaller körs som root och installerar APK:er som användaren uttryckligen väljer, att stänga av Play
 Protect-verifieraren för en installation inaktiverar en malware-skanning, så det är "friktionsfri
-installation", inte "säker installation" - installera endast APK:er du litar på.
+installation", inte "säker installation", installera endast APK:er du litar på.
 
 ## Vad det gör och inte gör
 

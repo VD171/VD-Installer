@@ -69,7 +69,7 @@ trunkerad zip).
 
 ## Rapportering
 
-Hittade du en avvikelse eller en proveniensoro? Rapportera den privat - se [SECURITY.md](../SECURITY.md).
+Hittade du en avvikelse eller en proveniensoro? Rapportera den privat, se [SECURITY.md](../../SECURITY.md).
 
 <!-- doc-footer -->
 

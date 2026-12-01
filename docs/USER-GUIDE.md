@@ -57,7 +57,7 @@ sideloaded.
 1. Download the latest `VD-Installer-vX.XX-universal.zip` from the
    [Releases](https://github.com/VD171/VD-Installer/releases) page.
 2. Flash it as a module in your root manager (*Modules -> Install from storage*).
-3. VDInstaller activates **without a reboot** - it is self-contained (WebUI + bundled binaries), so
+3. VDInstaller activates **without a reboot**, it is self-contained (WebUI + bundled binaries), so
    there is nothing to mount.
 4. Open the **VDInstaller** WebUI from your root manager's module list.
 
@@ -69,10 +69,10 @@ survive updates.
 
 Three tabs:
 
-- **Install** - pick a mode, choose the APK or folder, install, watch live progress.
-- **Options** - install source, the Play Protect verifier toggle, and install flags. Everything is
+- **Install**, pick a mode, choose the APK or folder, install, watch live progress.
+- **Options**, install source, the Play Protect verifier toggle, and install flags. Everything is
   saved automatically.
-- **About** - version, what it does, requirements, links and license.
+- **About**, version, what it does, requirements, links and license.
 
 ## 5. Installing APKs
 
@@ -113,9 +113,9 @@ Everything here is saved automatically and applies to the next install.
 A freshly sideloaded app announces to every app that reads it (and to attestation) that it was
 sideloaded. VDInstaller can present the source as the Play Store instead.
 
-- **Show the Play Store as installer** (default on) - sets `installerPackageName` via
+- **Show the Play Store as installer** (default on), sets `installerPackageName` via
   `pm install-create -i com.android.vending`. Applies immediately.
-- **Also spoof the initiator** (default on) - sets `installInitiator` and `packageSource` by editing
+- **Also spoof the initiator** (default on), sets `installInitiator` and `packageSource` by editing
   `/data/system/packages.xml`. This is **ABX-aware** (decode -> edit -> re-encode, with a byte-exact
   backup and an atomic swap) and applies **after the next reboot**, because the package manager
   caches `packages.xml`.
@@ -125,11 +125,11 @@ sideloaded. VDInstaller can present the source as the Play Store instead.
 A sideloaded install can be rejected with `INSTALL_FAILED_VERIFICATION_FAILURE` by Play Protect's
 package verifier. A 3-way toggle:
 
-- **Keep as it was** (default) - off only for the install, then restored to its **exact** prior
+- **Keep as it was** (default), off only for the install, then restored to its **exact** prior
   state (deleted again if there was no explicit value, since a `0`/`1` where there was none is itself
   a tell on a stealth device).
-- **Always on** - force it on and keep it.
-- **Always off** - force it off and keep it. The WebUI warns: leaving it off is a stealth tell and
+- **Always on**, force it on and keep it.
+- **Always off**, force it off and keep it. The WebUI warns: leaving it off is a stealth tell and
   disables a malware scan for every install.
 
 ### 6.3 Developer Verification
@@ -152,7 +152,7 @@ exists and never pretends to flip a switch that does nothing.
 ### 6.5 Staying hidden
 
 For stealth, consider hiding your root manager and sensitive apps with HMA-OSS. VDInstaller **never
-touches your HMA-OSS setup** - the hint is only a reminder, you make the change yourself in HMA-OSS.
+touches your HMA-OSS setup**, the hint is only a reminder, you make the change yourself in HMA-OSS.
 
 ## 7. Driving VDInstaller from an AI assistant
 
@@ -168,15 +168,15 @@ restores it, so it does not happen.
 **I turned on the Play Store source but the app still looks sideloaded.** The installer part applies
 immediately, the initiator part (`packages.xml`) applies **after the next reboot**.
 
-**Does it bypass Google's Developer Verification?** It does not need to - a root install is exempt
+**Does it bypass Google's Developer Verification?** It does not need to, a root install is exempt
 (see 6.3). There is no fake switch for it.
 
 **Does it need a reboot?** No, except the optional initiator spoof.
 
-**Will uninstalling VDInstaller remove the apps I installed?** No - those are real installs owned by
+**Will uninstalling VDInstaller remove the apps I installed?** No, those are real installs owned by
 the system, removing the module only cleans up VDInstaller's own state.
 
-**Is it safe?** It installs APKs you choose and, with the verifier off, skips a malware scan - install
+**Is it safe?** It installs APKs you choose and, with the verifier off, skips a malware scan, install
 only APKs you trust. It never weakens anything silently.
 
 <!-- doc-footer -->

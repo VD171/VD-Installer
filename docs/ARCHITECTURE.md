@@ -40,14 +40,14 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - vanilla JS WebUI (no framework), light/dark, 22 languages. It calls the engine
+- **`webroot/`**, vanilla JS WebUI (no framework), light/dark, 22 languages. It calls the engine
   through the KernelSU WebUI bridge (`ksu.exec`) and parses the JSON reply.
-- **`scripts/common.sh`** - the shared library sourced by both scripts: ABI/PATH resolution, the
+- **`scripts/common.sh`**, the shared library sourced by both scripts: ABI/PATH resolution, the
   `pm`/`dumpsys`/`fw` wrappers (clean env so the bundled Termux libs never shadow ART's), the JSON and
   `jq` helpers, and the ABX-aware `xml_edit`.
-- **`scripts/helper.sh`** - the WebUI contract: one JSON line per call. Short verbs (version, config,
+- **`scripts/helper.sh`**, the WebUI contract: one JSON line per call. Short verbs (version, config,
   browse, scan) run inline, long ones (install, uninstall) detach a worker and return an `opid`.
-- **`scripts/worker.sh`** - the detached install engine: the four install modes, the verifier toggle,
+- **`scripts/worker.sh`**, the detached install engine: the four install modes, the verifier toggle,
   the install-source spoof, and the package-manager session API. It writes progress to a file the
   WebUI polls, and survives the WebUI being closed (`setsid`, and it escapes the app freezer).
 
@@ -63,7 +63,7 @@ WebUI (webroot/)                scripts/                         Android
 - **Reboot-free.** A self-contained WebUI module with nothing to mount: `customize.sh` copies it into
   the active modules dir so it works the moment it is flashed.
 - **Flashless updates.** The vendored **VDLU** engine updates the module by downloading only the
-  changed, content-addressed, ed25519-signed files - no full reflash.
+  changed, content-addressed, ed25519-signed files, no full reflash.
 - **Detached.** Long operations run outside the webview, closing the WebUI never interrupts them.
 
 ## Compatibility guarantee

@@ -66,7 +66,7 @@ verifies them at flash time and **aborts** on any mismatch (a corrupted or trunc
 
 ## Reporting
 
-Found a mismatch or a provenance concern? Report it privately - see [SECURITY.md](../SECURITY.md).
+Found a mismatch or a provenance concern? Report it privately, see [SECURITY.md](../SECURITY.md).
 
 <!-- doc-footer -->
 

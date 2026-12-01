@@ -67,10 +67,10 @@ updates overleeft.
 
 ## Documentatie
 
-- [USER-GUIDE](USER-GUIDE) - installeren, de modi, opties, probleemoplossing.
-- [ARCHITECTURE](ARCHITECTURE) - hoe de WebUI, helper en worker in elkaar passen.
-- [BINARIES](BINARIES) - gebundelde binaries, herkomst en audit.
-- [AI-AGENTS](AI-AGENTS) - het headless JSON-contract.
+- [USER-GUIDE](USER-GUIDE), installeren, de modi, opties, probleemoplossing.
+- [ARCHITECTURE](ARCHITECTURE), hoe de WebUI, helper en worker in elkaar passen.
+- [BINARIES](BINARIES), gebundelde binaries, herkomst en audit.
+- [AI-AGENTS](AI-AGENTS), het headless JSON-contract.
 
 <!-- doc-footer -->
 

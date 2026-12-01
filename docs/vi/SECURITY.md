@@ -32,7 +32,7 @@
 
 VDInstaller chạy với quyền root và cài đặt các APK mà người dùng chọn một cách rõ ràng, việc tắt bộ xác
 minh Play Protect cho một lần cài đặt sẽ vô hiệu hóa việc quét phần mềm độc hại, nên đây là "cài đặt không
-ma sát", chứ không phải "cài đặt an toàn" - chỉ cài những APK mà bạn tin tưởng.
+ma sát", chứ không phải "cài đặt an toàn", chỉ cài những APK mà bạn tin tưởng.
 
 ## Những gì nó làm và không làm
 

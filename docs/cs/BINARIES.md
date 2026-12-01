@@ -66,7 +66,7 @@ při flashnutí a **přeruší** proces při jakékoli neshodě (poškozený neb
 
 ## Hlášení
 
-Našli jste neshodu nebo problém s proveniencí? Nahlaste jej soukromě - viz [SECURITY.md](../SECURITY.md).
+Našli jste neshodu nebo problém s proveniencí? Nahlaste jej soukromě, viz [SECURITY.md](../../SECURITY.md).
 
 <!-- doc-footer -->
 

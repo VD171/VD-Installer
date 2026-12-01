@@ -31,7 +31,7 @@
 Bu proje [Contributor Covenant](https://www.contributor-covenant.org/) ruhunu takip eder.
 
 Saygılı ve yapıcı olun. Taciz, kişisel saldırılar ve ayrımcılık hoş karşılanmaz. İşe odaklanın, iyi niyet
-varsayın ve yeni gelenlere yardım edin - insanlar ve yapay zeka ajanları dahil.
+varsayın ve yeni gelenlere yardım edin, insanlar ve yapay zeka ajanları dahil.
 
 Kabul edilemez davranışları özel olarak sorumluya bildirin:
 

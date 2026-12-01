@@ -67,10 +67,10 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 ## مستندات
 
-- [USER-GUIDE](USER-GUIDE) - نصب، حالت‌ها، گزینه‌ها، عیب‌یابی.
-- [ARCHITECTURE](ARCHITECTURE) - چگونگی کنار هم قرار گرفتن WebUI، helper و worker.
-- [BINARIES](BINARIES) - باینری‌های همراه، منشأ و حسابرسی.
-- [AI-AGENTS](AI-AGENTS) - قرارداد JSON بدون رابط.
+- [USER-GUIDE](USER-GUIDE), نصب، حالت‌ها، گزینه‌ها، عیب‌یابی.
+- [ARCHITECTURE](ARCHITECTURE), چگونگی کنار هم قرار گرفتن WebUI، helper و worker.
+- [BINARIES](BINARIES), باینری‌های همراه، منشأ و حسابرسی.
+- [AI-AGENTS](AI-AGENTS), قرارداد JSON بدون رابط.
 
 <!-- doc-footer -->
 

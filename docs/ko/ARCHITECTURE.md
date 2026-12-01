@@ -40,14 +40,14 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - 바닐라 JS WebUI(프레임워크 없음), 라이트/다크, 22개 언어. KernelSU WebUI
+- **`webroot/`**, 바닐라 JS WebUI(프레임워크 없음), 라이트/다크, 22개 언어. KernelSU WebUI
   브리지(`ksu.exec`)를 통해 엔진을 호출하고 JSON 응답을 파싱합니다.
-- **`scripts/common.sh`** - 두 스크립트가 모두 소스하는 공유 라이브러리: ABI/PATH 해석,
+- **`scripts/common.sh`**, 두 스크립트가 모두 소스하는 공유 라이브러리: ABI/PATH 해석,
   `pm`/`dumpsys`/`fw` 래퍼(번들된 Termux 라이브러리가 ART의 것을 절대 가리지 않도록 깨끗한 환경에서),
   JSON 및 `jq` 헬퍼, 그리고 ABX 인식 `xml_edit`.
-- **`scripts/helper.sh`** - WebUI 계약: 호출당 한 줄의 JSON. 짧은 verb(version, config, browse, scan)는
+- **`scripts/helper.sh`**, WebUI 계약: 호출당 한 줄의 JSON. 짧은 verb(version, config, browse, scan)는
   인라인으로 실행되고, 긴 것(install, uninstall)은 워커를 분리하고 `opid` 를 반환합니다.
-- **`scripts/worker.sh`** - 분리된 설치 엔진: 네 가지 설치 모드, verifier 토글, 설치 출처 스푸핑, 그리고
+- **`scripts/worker.sh`**, 분리된 설치 엔진: 네 가지 설치 모드, verifier 토글, 설치 출처 스푸핑, 그리고
   패키지 관리자 세션 API. WebUI가 폴링하는 파일에 진행 상황을 기록하며, WebUI가 닫혀도 살아남습니다
   (`setsid`, 그리고 앱 프리저에서 벗어납니다).
 
@@ -63,7 +63,7 @@ WebUI (webroot/)                scripts/                         Android
 - **재부팅 불필요.** 마운트할 것이 없는 자체 완결형 WebUI 모듈: `customize.sh` 가 그것을 활성 모듈
   디렉터리로 복사하므로 플래시되는 순간 동작합니다.
 - **플래시리스 업데이트.** 번들된 **VDLU** 엔진이 변경된, content-addressed, ed25519 서명 파일만
-  다운로드하여 모듈을 업데이트합니다 - 전체 재플래시가 없습니다.
+  다운로드하여 모듈을 업데이트합니다, 전체 재플래시가 없습니다.
 - **분리됨.** 긴 작업은 webview 밖에서 실행되며, WebUI를 닫아도 결코 중단되지 않습니다.
 
 ## 호환성 보장

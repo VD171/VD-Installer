@@ -67,10 +67,10 @@ přežívá aktualizace.
 
 ## Dokumentace
 
-- [USER-GUIDE](USER-GUIDE) - instalace, režimy, možnosti, řešení problémů.
-- [ARCHITECTURE](ARCHITECTURE) - jak do sebe zapadají WebUI, helper a worker.
-- [BINARIES](BINARIES) - přibalené binárky, provenience a audit.
-- [AI-AGENTS](AI-AGENTS) - headless JSON smlouva.
+- [USER-GUIDE](USER-GUIDE), instalace, režimy, možnosti, řešení problémů.
+- [ARCHITECTURE](ARCHITECTURE), jak do sebe zapadají WebUI, helper a worker.
+- [BINARIES](BINARIES), přibalené binárky, provenience a audit.
+- [AI-AGENTS](AI-AGENTS), headless JSON smlouva.
 
 <!-- doc-footer -->
 

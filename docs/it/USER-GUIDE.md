@@ -57,7 +57,7 @@ dell'installazione come il Play Store, così un'app non sembra caricata manualme
 1. Scarica l'ultimo `VD-Installer-vX.XX-universal.zip` dalla pagina
    [Releases](https://github.com/VD171/VD-Installer/releases).
 2. Installalo come modulo nel tuo gestore root (*Moduli -> Installa da storage*).
-3. VDInstaller si attiva **senza riavvio** - è autonomo (WebUI + binari inclusi), quindi non c'è nulla da
+3. VDInstaller si attiva **senza riavvio**, è autonomo (WebUI + binari inclusi), quindi non c'è nulla da
    montare.
 4. Apri la WebUI di **VDInstaller** dall'elenco dei moduli del tuo gestore root.
 
@@ -69,11 +69,11 @@ risiedono in `/data/adb/vdinstaller` e sopravvivono agli aggiornamenti.
 
 Tre schede:
 
-- **Installa** - scegli una modalità, seleziona l'APK o la cartella, installa, osserva l'avanzamento dal
+- **Installa**, scegli una modalità, seleziona l'APK o la cartella, installa, osserva l'avanzamento dal
   vivo.
-- **Opzioni** - origine dell'installazione, l'interruttore del verificatore di Play Protect e i flag di
+- **Opzioni**, origine dell'installazione, l'interruttore del verificatore di Play Protect e i flag di
   installazione. Tutto viene salvato automaticamente.
-- **Informazioni** - versione, cosa fa, requisiti, link e licenza.
+- **Informazioni**, versione, cosa fa, requisiti, link e licenza.
 
 ## 5. Installare gli APK
 
@@ -114,9 +114,9 @@ Tutto qui viene salvato automaticamente e si applica alla prossima installazione
 Un'app appena caricata manualmente annuncia a ogni app che la legge (e all'attestazione) di essere stata
 caricata manualmente. VDInstaller può invece presentare l'origine come il Play Store.
 
-- **Mostra il Play Store come installatore** (attivo di default) - imposta `installerPackageName` tramite
+- **Mostra il Play Store come installatore** (attivo di default), imposta `installerPackageName` tramite
   `pm install-create -i com.android.vending`. Si applica immediatamente.
-- **Falsifica anche l'iniziatore** (attivo di default) - imposta `installInitiator` e `packageSource`
+- **Falsifica anche l'iniziatore** (attivo di default), imposta `installInitiator` e `packageSource`
   modificando `/data/system/packages.xml`. È **ABX-aware** (decodifica -> modifica -> ricodifica, con un
   backup byte per byte e uno scambio atomico) e si applica **dopo il prossimo riavvio**, perché il gestore
   dei pacchetti mette in cache `packages.xml`.
@@ -126,11 +126,11 @@ caricata manualmente. VDInstaller può invece presentare l'origine come il Play 
 Un'installazione caricata manualmente può essere respinta con `INSTALL_FAILED_VERIFICATION_FAILURE` dal
 verificatore di pacchetti di Play Protect. Un interruttore a 3 stati:
 
-- **Lascia com'era** (default) - disattivato solo per l'installazione, poi ripristinato al suo stato
+- **Lascia com'era** (default), disattivato solo per l'installazione, poi ripristinato al suo stato
   precedente **esatto** (nuovamente eliminato se non c'era alcun valore esplicito, poiché uno `0`/`1` dove
   non ce n'era è di per sé una spia su un dispositivo stealth).
-- **Sempre attivo** - forzalo attivo e mantienilo.
-- **Sempre disattivo** - forzalo disattivo e mantienilo. La WebUI avvisa: lasciarlo disattivato è una spia
+- **Sempre attivo**, forzalo attivo e mantienilo.
+- **Sempre disattivo**, forzalo disattivo e mantienilo. La WebUI avvisa: lasciarlo disattivato è una spia
   di stealth e disabilita una scansione malware per ogni installazione.
 
 ### 6.3 Developer Verification
@@ -154,7 +154,7 @@ non fa nulla.
 ### 6.5 Restare nascosti
 
 Per la stealth, valuta di nascondere il tuo gestore root e le app sensibili con HMA-OSS. VDInstaller **non
-tocca mai la tua configurazione di HMA-OSS** - il suggerimento è solo un promemoria, la modifica la fai tu
+tocca mai la tua configurazione di HMA-OSS**, il suggerimento è solo un promemoria, la modifica la fai tu
 stesso in HMA-OSS.
 
 ## 7. Pilotare VDInstaller da un assistente IA
@@ -173,16 +173,16 @@ l'installazione e lo ripristina, così non succede.
 all'installatore si applica immediatamente, la parte dell'iniziatore (`packages.xml`) si applica **dopo il
 prossimo riavvio**.
 
-**Aggira la Developer Verification di Google?** Non ne ha bisogno - un'installazione come root ne è esente
+**Aggira la Developer Verification di Google?** Non ne ha bisogno, un'installazione come root ne è esente
 (vedi 6.3). Non c'è alcun interruttore finto per questo.
 
 **Serve un riavvio?** No, tranne la falsificazione opzionale dell'iniziatore.
 
-**Disinstallare VDInstaller rimuoverà le app che ho installato?** No - quelle sono installazioni reali di
+**Disinstallare VDInstaller rimuoverà le app che ho installato?** No, quelle sono installazioni reali di
 proprietà del sistema, rimuovere il modulo ripulisce solo lo stato interno di VDInstaller.
 
 **È sicuro?** Installa gli APK che scegli tu e, con il verificatore disattivato, salta una scansione
-malware - installa solo APK di cui ti fidi. Non indebolisce mai nulla in silenzio.
+malware, installa solo APK di cui ti fidi. Non indebolisce mai nulla in silenzio.
 
 <!-- doc-footer -->
 

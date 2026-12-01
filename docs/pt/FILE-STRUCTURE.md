@@ -67,10 +67,10 @@ módulo, então sobrevive às atualizações.
 
 ## Documentação
 
-- [USER-GUIDE](USER-GUIDE) - instalação, os modos, opções, resolução de problemas.
-- [ARCHITECTURE](ARCHITECTURE) - como a WebUI, o helper e o worker se encaixam.
-- [BINARIES](BINARIES) - binários embutidos, procedência e auditoria.
-- [AI-AGENTS](AI-AGENTS) - o contrato JSON headless.
+- [USER-GUIDE](USER-GUIDE), instalação, os modos, opções, resolução de problemas.
+- [ARCHITECTURE](ARCHITECTURE), como a WebUI, o helper e o worker se encaixam.
+- [BINARIES](BINARIES), binários embutidos, procedência e auditoria.
+- [AI-AGENTS](AI-AGENTS), o contrato JSON headless.
 
 <!-- doc-footer -->
 

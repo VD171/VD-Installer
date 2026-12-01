@@ -31,7 +31,7 @@
 This project follows the spirit of the [Contributor Covenant](https://www.contributor-covenant.org/).
 
 Be respectful and constructive. Harassment, personal attacks and discrimination are not welcome.
-Focus on the work, assume good faith, and help newcomers - humans and AI agents alike.
+Focus on the work, assume good faith, and help newcomers, humans and AI agents alike.
 
 Report unacceptable behavior privately to the maintainer:
 

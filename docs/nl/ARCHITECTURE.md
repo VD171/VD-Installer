@@ -40,15 +40,15 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - vanilla JS WebUI (geen framework), licht/donker, 22 talen. Het roept de engine aan via
+- **`webroot/`**, vanilla JS WebUI (geen framework), licht/donker, 22 talen. Het roept de engine aan via
   de KernelSU WebUI-bridge (`ksu.exec`) en parseert het JSON-antwoord.
-- **`scripts/common.sh`** - de gedeelde bibliotheek die door beide scripts wordt gesourced: ABI/PATH-
+- **`scripts/common.sh`**, de gedeelde bibliotheek die door beide scripts wordt gesourced: ABI/PATH-
   resolutie, de `pm`/`dumpsys`/`fw`-wrappers (schone omgeving zodat de gebundelde Termux-libs nooit die
   van ART overschaduwen), de JSON- en `jq`-helpers, en de ABX-bewuste `xml_edit`.
-- **`scripts/helper.sh`** - het WebUI-contract: een JSON-regel per aanroep. Korte verbs (version, config,
+- **`scripts/helper.sh`**, het WebUI-contract: een JSON-regel per aanroep. Korte verbs (version, config,
   browse, scan) draaien inline, lange (install, uninstall) koppelen een worker los en geven een `opid`
   terug.
-- **`scripts/worker.sh`** - de losgekoppelde installatie-engine: de vier installatiemodi, de
+- **`scripts/worker.sh`**, de losgekoppelde installatie-engine: de vier installatiemodi, de
   verifier-schakelaar, de installatiebron-spoof, en de sessie-API van de package manager. Het schrijft
   voortgang naar een bestand dat de WebUI pollt, en overleeft het sluiten van de WebUI (`setsid`, en het
   ontsnapt aan de app-freezer).
@@ -65,7 +65,7 @@ WebUI (webroot/)                scripts/                         Android
 - **Herstartvrij.** Een zelfstandige WebUI-module met niets om te mounten: `customize.sh` kopieert het in
   de actieve modulesmap zodat het werkt op het moment dat het geflasht wordt.
 - **Flashless updates.** De meegeleverde **VDLU**-engine werkt de module bij door alleen de gewijzigde,
-  content-adressed, ed25519-ondertekende bestanden te downloaden - geen volledige herflash.
+  content-adressed, ed25519-ondertekende bestanden te downloaden, geen volledige herflash.
 - **Losgekoppeld.** Lange bewerkingen draaien buiten de webview, het sluiten van de WebUI onderbreekt ze
   nooit.
 

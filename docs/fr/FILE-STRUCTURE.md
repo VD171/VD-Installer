@@ -67,10 +67,10 @@ module, afin de survivre aux mises à jour.
 
 ## Documentation
 
-- [USER-GUIDE](USER-GUIDE) - installation, les modes, options, dépannage.
-- [ARCHITECTURE](ARCHITECTURE) - comment la WebUI, le helper et le worker s'imbriquent.
-- [BINARIES](BINARIES) - binaires intégrés, provenance et audit.
-- [AI-AGENTS](AI-AGENTS) - le contrat JSON sans interface.
+- [USER-GUIDE](USER-GUIDE), installation, les modes, options, dépannage.
+- [ARCHITECTURE](ARCHITECTURE), comment la WebUI, le helper et le worker s'imbriquent.
+- [BINARIES](BINARIES), binaires intégrés, provenance et audit.
+- [AI-AGENTS](AI-AGENTS), le contrat JSON sans interface.
 
 <!-- doc-footer -->
 

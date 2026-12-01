@@ -1,6 +1,6 @@
 #!/bin/sh
 # ======================================================================
-#  VD-ModuleKit  ::  zip-orphan-check.sh
+#  VD-Kit  ::  zip-orphan-check.sh
 #  Build-time guardian: a flashable zip must never ship an ORPHAN .sha256
 #  companion whose target file is not in the zip (STANDARDS 8).
 #
@@ -12,34 +12,34 @@
 #
 #  Site           : https://vd171.ru
 #  Site           : https://vd.priv8.ru
-#  Source         : https://github.com/VD171/VD-Installer
+#  Source         : https://github.com/VD171/{REPO}
 #  GitHub         : @VD171 https://github.com/VD171
 #  XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
-#  XDA thread     : https://xdaforums.com/t/VD-Installer.4809504/
+#  XDA thread     : {XDA_THREAD}
 #  Telegram       : @VD_Priv8 https://t.me/VD_Priv8
 #  Channel        : @Priv8_VD https://t.me/Priv8_VD
 #  Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
 #  E-mail         : vd.priv8@pm.me
-#  Vendored from VD-ModuleKit; the host module fills the contact chain and keeps
+#  Vendored from VD-Kit; the host module fills the contact chain and keeps
 #  its own license and product banner.
 # ======================================================================
 #
-# zip-orphan-check - build-time guardian: a flashable zip must never ship an ORPHAN .sha256 companion
+# zip-orphan-check, build-time guardian: a flashable zip must never ship an ORPHAN .sha256 companion
 # (a `<file>.sha256` entry whose target `<file>` is NOT in the zip). (STANDARDS.md §8.)
 #
 # WHY: tooling/gen-sha256.sh writes a `<file>.sha256` for EVERY file in a payload. If a release
 # workflow runs gen-sha256 on the tree and THEN the `zip -x` excludes some files (placeholders like
 # bin/*/.gitkeep, dev docs like vdlu/RELEASE.md) but NOT their `.sha256` companions, the zip ships an
 # orphan companion. On-device the MANDATORY sha256-gate (customize.sh sources tooling/sha256-gate.sh)
-# runs `sha256sum -c` on it, the target is missing, and it ABORTS THE ENTIRE FLASH - the module is
+# runs `sha256sum -c` on it, the target is missing, and it ABORTS THE ENTIRE FLASH, the module is
 # unflashable. The CORRECT pattern is prune-before-hash: remove everything the zip would -x BEFORE
 # gen-sha256, so no orphan companion is ever created. This guardian checks the FINAL artifact, so it
-# catches the bug regardless of how the workflow prunes/excludes - a release that would ship an orphan
+# catches the bug regardless of how the workflow prunes/excludes, a release that would ship an orphan
 # fails here, in CI, instead of on-device. The on-device gate stays strict: an orphan is a genuine
 # corruption signal and must never be weakened to "tolerate" it.
 #
 # Usage: zip-orphan-check.sh <zip> [<zip>...]
-# Exit: 0 all zips clean (or no lister available - skip-safe) · 1 an orphan .sha256 was found · 2 bad usage.
+# Exit: 0 all zips clean (or no lister available, skip-safe) · 1 an orphan .sha256 was found · 2 bad usage.
 set -eu
 
 [ "$#" -ge 1 ] || { echo "usage: zip-orphan-check.sh <zip> [<zip>...]" >&2; exit 2; }
@@ -84,7 +84,7 @@ for zip; do
 	done
 
 	if [ "$orphans" -gt 0 ]; then
-		echo "zip-orphan-check: $zip -> $orphans orphan .sha256 companion(s) - would abort the flash" >&2
+		echo "zip-orphan-check: $zip -> $orphans orphan .sha256 companion(s), would abort the flash" >&2
 		rc=1
 	else
 		echo "zip-orphan-check: $zip -> OK (no orphan .sha256)"

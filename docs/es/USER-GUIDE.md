@@ -57,7 +57,7 @@ instalación como la Play Store para que una app no parezca cargada de forma lat
 1. Descarga el `VD-Installer-vX.XX-universal.zip` más reciente desde la página de
    [Releases](https://github.com/VD171/VD-Installer/releases).
 2. Flashéalo como módulo en tu gestor de root (*Módulos -> Instalar desde almacenamiento*).
-3. VDInstaller se activa **sin reinicio** - es autónomo (WebUI + binarios incluidos), así que no hay
+3. VDInstaller se activa **sin reinicio**, es autónomo (WebUI + binarios incluidos), así que no hay
    nada que montar.
 4. Abre la WebUI de **VDInstaller** desde la lista de módulos de tu gestor de root.
 
@@ -69,10 +69,10 @@ integridad obligatoria `.sha256` que **aborta** si el zip está corrupto o trunc
 
 Tres pestañas:
 
-- **Install** - elige un modo, selecciona el APK o la carpeta, instala y observa el progreso en vivo.
-- **Options** - origen de instalación, el interruptor del verificador de Play Protect y los flags de
+- **Install**, elige un modo, selecciona el APK o la carpeta, instala y observa el progreso en vivo.
+- **Options**, origen de instalación, el interruptor del verificador de Play Protect y los flags de
   instalación. Todo se guarda automáticamente.
-- **About** - versión, qué hace, requisitos, enlaces y licencia.
+- **About**, versión, qué hace, requisitos, enlaces y licencia.
 
 ## 5. Instalar APKs
 
@@ -113,9 +113,9 @@ Todo aquí se guarda automáticamente y se aplica a la siguiente instalación.
 Una app recién cargada de forma lateral anuncia a cada app que lo lee (y a la atestación) que fue
 cargada de forma lateral. VDInstaller puede presentar el origen como la Play Store en su lugar.
 
-- **Mostrar la Play Store como instalador** (activado por defecto) - establece `installerPackageName`
+- **Mostrar la Play Store como instalador** (activado por defecto), establece `installerPackageName`
   mediante `pm install-create -i com.android.vending`. Se aplica de inmediato.
-- **Falsear también el iniciador** (activado por defecto) - establece `installInitiator` y
+- **Falsear también el iniciador** (activado por defecto), establece `installInitiator` y
   `packageSource` editando `/data/system/packages.xml`. Esto es **compatible con ABX** (decodificar ->
   editar -> re-codificar, con una copia de seguridad byte a byte y un intercambio atómico) y se aplica
   **tras el siguiente reinicio**, porque el gestor de paquetes mantiene `packages.xml` en caché.
@@ -126,11 +126,11 @@ Una instalación cargada de forma lateral puede ser rechazada con
 `INSTALL_FAILED_VERIFICATION_FAILURE` por el verificador de paquetes de Play Protect. Un interruptor de
 3 posiciones:
 
-- **Mantener como estaba** (por defecto) - desactivado solo durante la instalación, luego restaurado a
+- **Mantener como estaba** (por defecto), desactivado solo durante la instalación, luego restaurado a
   su estado **exacto** anterior (borrado de nuevo si no había un valor explícito, ya que un `0`/`1` donde
   no había ninguno es en sí mismo una pista en un dispositivo sigiloso).
-- **Siempre activado** - fuérzalo activado y mantenlo.
-- **Siempre desactivado** - fuérzalo desactivado y mantenlo. La WebUI advierte: dejarlo desactivado es
+- **Siempre activado**, fuérzalo activado y mantenlo.
+- **Siempre desactivado**, fuérzalo desactivado y mantenlo. La WebUI advierte: dejarlo desactivado es
   una pista de sigilo y desactiva un escaneo de malware en cada instalación.
 
 ### 6.3 Developer Verification
@@ -153,7 +153,7 @@ aplica una perilla real solo si existe y nunca finge accionar un interruptor que
 ### 6.5 Mantenerse oculto
 
 Para el sigilo, considera ocultar tu gestor de root y las apps sensibles con HMA-OSS. VDInstaller
-**nunca toca tu configuración de HMA-OSS** - la sugerencia es solo un recordatorio, el cambio lo haces tú
+**nunca toca tu configuración de HMA-OSS**, la sugerencia es solo un recordatorio, el cambio lo haces tú
 mismo en HMA-OSS.
 
 ## 7. Controlar VDInstaller desde un asistente de IA
@@ -172,16 +172,16 @@ desactiva durante la instalación y lo restaura, así que no ocurre.
 instalador se aplica de inmediato, la parte del iniciador (`packages.xml`) se aplica **tras el siguiente
 reinicio**.
 
-**¿Evita la Developer Verification de Google?** No lo necesita - una instalación root está exenta
+**¿Evita la Developer Verification de Google?** No lo necesita, una instalación root está exenta
 (ver 6.3). No hay ningún interruptor falso para ella.
 
 **¿Necesita reinicio?** No, salvo el falseo opcional del iniciador.
 
-**¿Desinstalar VDInstaller elimina las apps que instalé?** No - esas son instalaciones reales propiedad
+**¿Desinstalar VDInstaller elimina las apps que instalé?** No, esas son instalaciones reales propiedad
 del sistema, quitar el módulo solo limpia el propio estado de VDInstaller.
 
 **¿Es seguro?** Instala los APKs que elijas y, con el verificador desactivado, se salta un escaneo de
-malware - instala solo APKs en los que confíes. Nunca debilita nada de forma silenciosa.
+malware, instala solo APKs en los que confíes. Nunca debilita nada de forma silenciosa.
 
 <!-- doc-footer -->
 

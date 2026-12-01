@@ -57,7 +57,7 @@ görünmesin diye kurulum kaynağını Play Store olarak gösterebilir.
 1. En son `VD-Installer-vX.XX-universal.zip` dosyasını
    [Releases](https://github.com/VD171/VD-Installer/releases) sayfasından indirin.
 2. Root yöneticinizde bir modül olarak flashlayın (*Modules -> Install from storage*).
-3. VDInstaller **yeniden başlatma olmadan** etkinleşir - kendi kendine yeterlidir (WebUI + paketlenmiş
+3. VDInstaller **yeniden başlatma olmadan** etkinleşir, kendi kendine yeterlidir (WebUI + paketlenmiş
    ikili dosyalar), dolayısıyla bağlanacak bir şey yoktur.
 4. Root yöneticinizin modül listesinden **VDInstaller** WebUI'sini açın.
 
@@ -69,10 +69,10 @@ güncellemeler boyunca korunur.
 
 Üç sekme:
 
-- **Install** - bir mod seçin, APK veya klasörü seçin, kurun, ilerlemeyi canlı izleyin.
-- **Options** - kurulum kaynağı, Play Protect doğrulayıcı anahtarı ve kurulum bayrakları. Her şey
+- **Install**, bir mod seçin, APK veya klasörü seçin, kurun, ilerlemeyi canlı izleyin.
+- **Options**, kurulum kaynağı, Play Protect doğrulayıcı anahtarı ve kurulum bayrakları. Her şey
   otomatik olarak kaydedilir.
-- **About** - sürüm, ne yaptığı, gereksinimler, bağlantılar ve lisans.
+- **About**, sürüm, ne yaptığı, gereksinimler, bağlantılar ve lisans.
 
 ## 5. APK kurma
 
@@ -115,9 +115,9 @@ Buradaki her şey otomatik olarak kaydedilir ve bir sonraki kuruluma uygulanır.
 Yeni sideload edilmiş bir uygulama, onu okuyan her uygulamaya (ve belgelendirmeye) sideload edildiğini
 bildirir. VDInstaller bunun yerine kaynağı Play Store olarak gösterebilir.
 
-- **Play Store'u kurucu olarak göster** (varsayılan açık) - `pm install-create -i com.android.vending`
+- **Play Store'u kurucu olarak göster** (varsayılan açık), `pm install-create -i com.android.vending`
   aracılığıyla `installerPackageName` ayarlar. Hemen uygulanır.
-- **Başlatıcıyı da taklit et** (varsayılan açık) - `/data/system/packages.xml` dosyasını düzenleyerek
+- **Başlatıcıyı da taklit et** (varsayılan açık), `/data/system/packages.xml` dosyasını düzenleyerek
   `installInitiator` ve `packageSource` ayarlar. Bu **ABX-farkındadır** (çöz -> düzenle -> yeniden
   kodla, byte düzeyinde tam bir yedek ve atomik bir takasla) ve paket yöneticisi `packages.xml`
   dosyasını önbelleğe aldığı için **bir sonraki yeniden başlatmadan sonra** uygulanır.
@@ -127,11 +127,11 @@ bildirir. VDInstaller bunun yerine kaynağı Play Store olarak gösterebilir.
 Sideload edilmiş bir kurulum, Play Protect'in paket doğrulayıcısı tarafından
 `INSTALL_FAILED_VERIFICATION_FAILURE` ile reddedilebilir. 3 yönlü bir anahtar:
 
-- **Olduğu gibi bırak** (varsayılan) - yalnızca kurulum için kapalı, sonra **tam olarak** önceki
+- **Olduğu gibi bırak** (varsayılan), yalnızca kurulum için kapalı, sonra **tam olarak** önceki
   durumuna geri yüklenir (açık bir değer yoksa yeniden silinir, çünkü hiçbir değer olmayan yerde bir
   `0`/`1` kendisi bir stealth cihazında ele veren bir işarettir).
-- **Her zaman açık** - zorla aç ve tut.
-- **Her zaman kapalı** - zorla kapat ve tut. WebUI uyarır: kapalı bırakmak bir stealth ipucudur ve her
+- **Her zaman açık**, zorla aç ve tut.
+- **Her zaman kapalı**, zorla kapat ve tut. WebUI uyarır: kapalı bırakmak bir stealth ipucudur ve her
   kurulum için bir kötü amaçlı yazılım taramasını devre dışı bırakır.
 
 ### 6.3 Developer Verification
@@ -155,7 +155,7 @@ yapan ve dürüsttür**: gerçek bir düğme yalnızca varsa uygular ve hiçbir 
 ### 6.5 Gizli kalmak
 
 Stealth için root yöneticinizi ve hassas uygulamalarınızı HMA-OSS ile gizlemeyi düşünün. VDInstaller
-**HMA-OSS kurulumunuza asla dokunmaz** - bu ipucu yalnızca bir hatırlatmadır, değişikliği HMA-OSS
+**HMA-OSS kurulumunuza asla dokunmaz**, bu ipucu yalnızca bir hatırlatmadır, değişikliği HMA-OSS
 içinde kendiniz yaparsınız.
 
 ## 7. VDInstaller'ı bir yapay zeka asistanıyla kullanma
@@ -173,16 +173,16 @@ kapatır ve geri yükler, böylece bu olmaz.
 **Play Store kaynağını açtım ama uygulama hâlâ sideload edilmiş görünüyor.** Kurucu kısmı hemen
 uygulanır, başlatıcı kısmı (`packages.xml`) **bir sonraki yeniden başlatmadan sonra** uygulanır.
 
-**Google'ın Developer Verification özelliğini atlıyor mu?** Buna gerek yok - bir root kurulumu muaftır
+**Google'ın Developer Verification özelliğini atlıyor mu?** Buna gerek yok, bir root kurulumu muaftır
 (bkz. 6.3). Bunun için sahte bir anahtar yoktur.
 
 **Yeniden başlatma gerektiriyor mu?** İsteğe bağlı başlatıcı taklidi dışında hayır.
 
-**VDInstaller'ı kaldırmak kurduğum uygulamaları siler mi?** Hayır - bunlar sistemin sahip olduğu
+**VDInstaller'ı kaldırmak kurduğum uygulamaları siler mi?** Hayır, bunlar sistemin sahip olduğu
 gerçek kurulumlardır, modülü kaldırmak yalnızca VDInstaller'ın kendi durumunu temizler.
 
 **Güvenli mi?** Seçtiğiniz APK'leri kurar ve doğrulayıcı kapalıyken bir kötü amaçlı yazılım taramasını
-atlar - yalnızca güvendiğiniz APK'leri kurun. Hiçbir şeyi asla sessizce zayıflatmaz.
+atlar, yalnızca güvendiğiniz APK'leri kurun. Hiçbir şeyi asla sessizce zayıflatmaz.
 
 <!-- doc-footer -->
 

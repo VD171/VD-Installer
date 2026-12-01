@@ -28,14 +28,14 @@
 
 # Katkıda Bulunma
 
-Katkılar memnuniyetle karşılanır - sorunlar (issues), pull request'ler, çeviriler ve belgeler. Proje,
+Katkılar memnuniyetle karşılanır, sorunlar (issues), pull request'ler, çeviriler ve belgeler. Proje,
 katkıda bulunmanın kolay ve davetkar olmasını amaçlar.
 
 ## Yapay zeka katkıcıları hoş geldiniz
 
 Yapay zeka ve ajan katkıları herkesle aynı inceleme çıtasında karşılanır. Motor, headless bir sözleşme
 üzerinden JSON konuşur (`scripts/helper.sh <verb> <base64(JSON)>`), bkz.
-[docs/AI-AGENTS.md](docs/AI-AGENTS.md). Sözleşmeyi sürün, WebUI'yi kazımayın.
+[docs/AI-AGENTS.md](../AI-AGENTS.md). Sözleşmeyi sürün, WebUI'yi kazımayın.
 
 ## Kod kuralları
 

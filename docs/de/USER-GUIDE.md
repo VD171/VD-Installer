@@ -57,7 +57,7 @@ ausgeben, damit eine App nicht per Sideload installiert aussieht.
 1. Lade das neueste `VD-Installer-vX.XX-universal.zip` von der Seite
    [Releases](https://github.com/VD171/VD-Installer/releases) herunter.
 2. Flashe es als Modul in deinem Root-Manager (*Module -> Aus Speicher installieren*).
-3. VDInstaller wird **ohne Neustart** aktiv - es ist eigenständig (WebUI + mitgelieferte Binaries), es
+3. VDInstaller wird **ohne Neustart** aktiv, es ist eigenständig (WebUI + mitgelieferte Binaries), es
    gibt also nichts zu mounten.
 4. Öffne die **VDInstaller** WebUI aus der Modulliste deines Root-Managers.
 
@@ -69,11 +69,11 @@ Einstellungen liegen in `/data/adb/vdinstaller` und überstehen Updates.
 
 Drei Tabs:
 
-- **Install** - einen Modus wählen, die APK oder den Ordner auswählen, installieren, den Live-Fortschritt
+- **Install**, einen Modus wählen, die APK oder den Ordner auswählen, installieren, den Live-Fortschritt
   beobachten.
-- **Options** - Installationsquelle, der Schalter für den Play Protect Verifizierer und die
+- **Options**, Installationsquelle, der Schalter für den Play Protect Verifizierer und die
   Installations-Flags. Alles wird automatisch gespeichert.
-- **About** - Version, was es tut, Voraussetzungen, Links und Lizenz.
+- **About**, Version, was es tut, Voraussetzungen, Links und Lizenz.
 
 ## 5. APKs installieren
 
@@ -115,9 +115,9 @@ Alles hier wird automatisch gespeichert und gilt für die nächste Installation.
 Eine frisch per Sideload installierte App teilt jeder App, die sie ausliest (und der Attestierung), mit,
 dass sie per Sideload installiert wurde. VDInstaller kann die Quelle stattdessen als Play Store ausgeben.
 
-- **Play Store als Installer anzeigen** (standardmäßig an) - setzt `installerPackageName` über
+- **Play Store als Installer anzeigen** (standardmäßig an), setzt `installerPackageName` über
   `pm install-create -i com.android.vending`. Gilt sofort.
-- **Auch den Initiator fälschen** (standardmäßig an) - setzt `installInitiator` und `packageSource` durch
+- **Auch den Initiator fälschen** (standardmäßig an), setzt `installInitiator` und `packageSource` durch
   Bearbeiten von `/data/system/packages.xml`. Dies ist **ABX-bewusst** (dekodieren -> bearbeiten ->
   erneut kodieren, mit einem byte-genauen Backup und einem atomaren Austausch) und gilt **nach dem
   nächsten Neustart**, weil der Package-Manager `packages.xml` zwischenspeichert.
@@ -127,11 +127,11 @@ dass sie per Sideload installiert wurde. VDInstaller kann die Quelle stattdessen
 Eine per Sideload durchgeführte Installation kann mit `INSTALL_FAILED_VERIFICATION_FAILURE` vom
 Paket-Verifizierer von Play Protect abgelehnt werden. Ein 3-Wege-Schalter:
 
-- **So lassen, wie es war** (Standard) - nur für die Installation aus, danach in den **exakten**
+- **So lassen, wie es war** (Standard), nur für die Installation aus, danach in den **exakten**
   vorherigen Zustand zurückgesetzt (wieder gelöscht, wenn es keinen expliziten Wert gab, denn eine
   `0`/`1`, wo keine war, ist auf einem Stealth-Gerät selbst ein Verräter).
-- **Immer an** - erzwinge an und behalte es bei.
-- **Immer aus** - erzwinge aus und behalte es bei. Die WebUI warnt: es aus zu lassen ist ein
+- **Immer an**, erzwinge an und behalte es bei.
+- **Immer aus**, erzwinge aus und behalte es bei. Die WebUI warnt: es aus zu lassen ist ein
   Stealth-Verräter und deaktiviert einen Malware-Scan für jede Installation.
 
 ### 6.3 Developer Verification
@@ -155,7 +155,7 @@ täuscht nie vor, einen Schalter umzulegen, der nichts bewirkt.
 ### 6.5 Verborgen bleiben
 
 Für Stealth kannst du in Betracht ziehen, deinen Root-Manager und sensible Apps mit HMA-OSS zu
-verstecken. VDInstaller **rührt deine HMA-OSS-Einrichtung niemals an** - der Hinweis ist nur eine
+verstecken. VDInstaller **rührt deine HMA-OSS-Einrichtung niemals an**, der Hinweis ist nur eine
 Erinnerung, die Änderung nimmst du selbst in HMA-OSS vor.
 
 ## 7. VDInstaller über einen KI-Assistenten steuern
@@ -173,17 +173,17 @@ ihn für die Installation aus und stellt ihn wieder her, sodass es nicht passier
 **Ich habe die Play-Store-Quelle aktiviert, aber die App sieht immer noch nach Sideload aus.** Der
 Installer-Teil gilt sofort, der Initiator-Teil (`packages.xml`) gilt **nach dem nächsten Neustart**.
 
-**Umgeht es Googles Developer Verification?** Das muss es nicht - eine Root-Installation ist ausgenommen
+**Umgeht es Googles Developer Verification?** Das muss es nicht, eine Root-Installation ist ausgenommen
 (siehe 6.3). Es gibt keinen Fake-Schalter dafür.
 
 **Braucht es einen Neustart?** Nein, außer bei der optionalen Initiator-Fälschung.
 
-**Entfernt das Deinstallieren von VDInstaller die Apps, die ich installiert habe?** Nein - das sind echte
+**Entfernt das Deinstallieren von VDInstaller die Apps, die ich installiert habe?** Nein, das sind echte
 Installationen, die dem System gehören, das Entfernen des Moduls räumt nur VDInstallers eigenen Zustand
 auf.
 
 **Ist es sicher?** Es installiert APKs deiner Wahl und überspringt, mit ausgeschaltetem Verifizierer,
-einen Malware-Scan - installiere nur APKs, denen du vertraust. Es schwächt niemals etwas im Stillen ab.
+einen Malware-Scan, installiere nur APKs, denen du vertraust. Es schwächt niemals etwas im Stillen ab.
 
 <!-- doc-footer -->
 

@@ -109,32 +109,45 @@ devverif_apply() {
 }
 devverif_finish() { :; }
 
-# --- install-source deep spoof (initiatingPackageName via packages.xml) -
-# pm cannot forge initiatingPackageName (only installerPackageName via -i), so a fully Play-looking
-# source needs editing /data/system/packages.xml. ABX-aware via xml_edit; applies after the next
-# reboot (PM caches packages.xml). Any failure leaves the live file untouched.
-deep_spoof_installer() {   # <pkg> <installer-pkg>
-  _p="$1"; _ip="$2"; _f=/data/system/packages.xml
-  [ -f "$_f" ] || { audit "deep-spoof no packages.xml $_p"; return 1; }
-  _dse() {
+# --- install-source via packages.xml (uid-0-safe) -----------------------
+# pm set-installer is refused for uid 0 (SecurityException) and pm install -i is not reliable under root,
+# so the install source is written straight into /data/system/packages.xml (ABX-aware via xml_edit,
+# backed up, atomic; applies after the next reboot). "store" strips then re-inserts installer+initiator
+# (works even when the attributes are absent) to look Play-installed; "clear" strips installer/initiator/
+# originator to the system-app pattern (packageSource 0). The <package> element is global: this applies
+# to every user.
+install_source_set() {   # <pkg> <clear|store> [installer-pkg]
+  _p="$1"; _ism="$2"; _iip="${3:-com.android.vending}"; _f=/data/system/packages.xml
+  [ -f "$_f" ] || { audit "install-source no packages.xml $_p"; return 1; }
+  _isold=""
+  _ise() {
     grep -q "<package name=\"$_p\" " "$1" || return 1
-    sed "/<package name=\"$_p\" /{s/ installInitiator=\"[^\"]*\"/ installInitiator=\"$_ip\"/; s/ packageSource=\"[^\"]*\"/ packageSource=\"0\"/;}" "$1" > "$2" 2>/dev/null
+    _isold="$(grep -oE "<package name=\"$_p\"[^>]*" "$1" | head -1 | grep -oE '(installer|installInitiator|installOriginator)="[^"]*"' | tr '\n' ' ')"
+    if [ "$_ism" = clear ]; then
+      sed "/<package name=\"$_p\" /{s/ installer=\"[^\"]*\"//; s/ installInitiator=\"[^\"]*\"//; s/ installOriginator=\"[^\"]*\"//; s/ installerUid=\"[^\"]*\"//; s/ packageSource=\"[^\"]*\"//; s/<package name=\"$_p\" /<package name=\"$_p\" packageSource=\"0\" /;}" "$1" > "$2" 2>/dev/null
+    else
+      sed "/<package name=\"$_p\" /{s/ installer=\"[^\"]*\"//; s/ installInitiator=\"[^\"]*\"//; s/ packageSource=\"[^\"]*\"//; s/<package name=\"$_p\" /<package name=\"$_p\" installer=\"$_iip\" installInitiator=\"$_iip\" packageSource=\"0\" /;}" "$1" > "$2" 2>/dev/null
+    fi
   }
-  _dsv() {
-    grep "<package name=\"$_p\" " "$1" | grep -q "installInitiator=\"$_ip\"" \
-      && grep "<package name=\"$_p\" " "$1" | grep -q 'packageSource="0"'
+  _isv() {
+    if [ "$_ism" = clear ]; then
+      ! grep "<package name=\"$_p\" " "$1" | grep -qE '(installer|installInitiator|installOriginator|installerUid)="'
+    else
+      grep "<package name=\"$_p\" " "$1" | grep -q "installer=\"$_iip\"" && grep "<package name=\"$_p\" " "$1" | grep -q "installInitiator=\"$_iip\""
+    fi
   }
-  if xml_edit "$_f" _dse '<package name=' _dsv "$STATE/pkgxml_backups"; then
+  if xml_edit "$_f" _ise '<package name=' _isv "$STATE/pkgxml_backups"; then
     prune_backups "$STATE/pkgxml_backups" 10
-    audit "deep-spoof $_p installInitiator=$_ip packageSource=0 backup=$XMLEDIT_BAK (applies after reboot)"; return 0
+    audit "install-source $_ism $_p old=[${_isold:-none}] backup=$XMLEDIT_BAK (applies after reboot)"; return 0
   fi
-  audit "deep-spoof skipped/failed, live untouched $_p"; return 1
+  audit "install-source $_ism failed, live untouched $_p"; return 1
 }
-verify_install_source() {   # <pkg>; audit-only readback
+VIS_INST=""; VIS_INIT=""
+verify_install_source() {   # <pkg>; readback into VIS_INST/VIS_INIT, also audited
   _ivs="$(dumpsys package "$1" 2>/dev/null)"
-  _inst="$(printf '%s' "$_ivs" | sed -n 's/.*installerPackageName=\([^ ,}]*\).*/\1/p' | head -1)"
-  _init="$(printf '%s' "$_ivs" | sed -n 's/.*[iI]nitiatingPackageName=\([^ ,}]*\).*/\1/p' | head -1)"
-  audit "install-source $1 installer=${_inst:-none} initiating=${_init:-none}"
+  VIS_INST="$(printf '%s' "$_ivs" | sed -n 's/.*installerPackageName=\([^ ,}]*\).*/\1/p' | head -1)"
+  VIS_INIT="$(printf '%s' "$_ivs" | sed -n 's/.*[iI]nitiatingPackageName=\([^ ,}]*\).*/\1/p' | head -1)"
+  audit "install-source $1 installer=${VIS_INST:-none} initiating=${VIS_INIT:-none}"
 }
 
 # --- package detection (fresh installs) ---------------------------------
@@ -184,18 +197,58 @@ install_hint() {
   esac
 }
 # install one app + post-install source handling + audit. echoes a result object (no braces).
+# Copy an app's APK(s) into the system-mount overlay instead of pm-installing: a system app is never
+# installed, it is placed under /system and the system integrates it on reboot. Echoes a result object.
+_mount_apks() {   # <apk...>
+  _msub=app; [ "$(jget "$ARGS" '.sys_priv')" = true ] && _msub=priv-app
+  _mfolder="$(basename "$1" | sed -e 's/\.[Aa][Pp][Kk]$//' -e 's/[^A-Za-z0-9._-]/_/g')"; [ -n "$_mfolder" ] || _mfolder="app-$OPID"
+  _mmm=/data/adb/modules/vdinstaller_sysmount; _mdir="$_mmm/system/$_msub/$_mfolder"
+  mkdir -p "$_mdir" || { printf '{"ok":false,"message":"cannot create mount dir"}'; return 1; }
+  if [ ! -f "$_mmm/module.prop" ]; then
+    _mver="$(sed -n 's/^version=//p' "$MODDIR/module.prop")"; _mvc="$(sed -n 's/^versionCode=//p' "$MODDIR/module.prop")"
+    { printf 'id=vdinstaller_sysmount\nname=VD Installer system-app mounts\n'
+      printf 'version=%s\nversionCode=%s\nauthor=VD171\n' "${_mver:-v1.00}" "${_mvc:-100}"
+      printf 'description=System-app mounts created by VD Installer (systemless; never changes the /system partition).\n'; } > "$_mmm/module.prop"
+    rm -f "$_mmm/skip_mount" 2>/dev/null
+  fi
+  _mn=0
+  for _ma in "$@"; do [ -f "$_ma" ] && cp -f "$_ma" "$_mdir/$(basename "$_ma")" 2>/dev/null && _mn=$((_mn+1)); done
+  [ "$_mn" -gt 0 ] || { printf '{"ok":false,"message":"no apk to mount"}'; return 1; }
+  chmod 0755 "$_mmm" "$_mmm/system" "$_mmm/system/$_msub" "$_mdir" 2>/dev/null
+  chmod 0644 "$_mdir"/*.apk 2>/dev/null
+  find "$_mmm" -exec chown 0:0 {} + 2>/dev/null; restorecon -R "$_mmm" 2>/dev/null
+  chcon -R u:object_r:system_file:s0 "$_mmm/system" 2>/dev/null
+  _mlive=false
+  if command -v nm >/dev/null 2>&1 && { [ -e /data/adb/ksud ] || [ -d /data/adb/ksu ]; }; then
+    _mok=1
+    for _mapk in "$_mdir"/*.apk; do [ -f "$_mapk" ] || continue
+      nm rule add "/system/$_msub/$_mfolder/$(basename "$_mapk")" "$_mapk" >/dev/null 2>&1 || _mok=0
+    done
+    [ "$_mok" = 1 ] && _mlive=true
+  fi
+  audit "install-as-system $_mfolder sub=$_msub apks=$_mn live=$_mlive (integrated on reboot)"
+  printf '{"ok":true,"systemed":true,"location":"/system/%s/%s","live":%s,"apks":%s,"reboot_needed":%s}' "$_msub" "$(jstr "$_mfolder")" "$_mlive" "$_mn" "$([ "$_mlive" = true ] && echo false || echo true)"
+  return 0
+}
 install_one() {   # <apk...>
+  if [ "$(jget "$ARGS" '.make_system')" = true ]; then _mount_apks "$@"; return $?; fi
   snap_before
   if install_apks "$@"; then
-    _pkg="$(detect_pkg)"
+    _pkg="$(detect_pkg)"; _deepapplied=false
     if [ -n "$_pkg" ]; then
       if [ "$(arg_or_cfg .deep_spoof)" = true ] && [ "$(arg_or_cfg .spoof_installer)" != false ]; then
         _dip="$(arg_or_cfg .spoof_installer_pkg)"; { [ -z "$_dip" ] || [ "$_dip" = null ]; } && _dip=com.android.vending
-        deep_spoof_installer "$_pkg" "$_dip"
+        install_source_set "$_pkg" store "$_dip" && _deepapplied=true
       fi
       verify_install_source "$_pkg"
     fi
-    printf '{"ok":true,"package":"%s","apks":%s}' "$(jstr "${_pkg:-unknown}")" "$#"
+    if [ -n "$_pkg" ]; then printf '{"ok":true,"package":"%s","apks":%s,"installer":"%s","initiating":"%s","deep":%s}' "$(jstr "$_pkg")" "$#" "$(jstr "${VIS_INST:-none}")" "$(jstr "${VIS_INIT:-none}")" "$_deepapplied"
+    else
+      # no new package in the before/after diff: an existing app was updated (we embed no APK reader to
+      # name it yet). Report it as an update instead of a bare "unknown".
+      audit "install ok; new package not detected (likely an update of an existing app)"
+      printf '{"ok":true,"package":"unknown","updated":true,"apks":%s}' "$#"
+    fi
     return 0
   fi
   _hint="$(install_hint)"
@@ -273,17 +326,101 @@ do_uninstall() {
   audit "uninstall $_pkg keep_data=${_keep:-false} -> $_o"
   case "$_o" in *Success*) finish_prog true 100 done "\"package\":\"$(jstr "$_pkg")\"" ;; *) finish_prog false 100 done "\"error\":\"ERR_UNINSTALL\",\"message\":\"$(jstr "$_o")\"" ;; esac
 }
+# Spoof the install-source of an ALREADY-INSTALLED app to look Play-installed. pm set-installer is refused
+# for uid 0, so installer+initiator are written in packages.xml (install_source_set store, insert-if-absent),
+# applying after the next reboot. System apps are refused: a store installer on a pre-installed app is a tell.
+do_spoof_existing() {
+  _pkg="$(jget "$ARGS" '.pkg')"; case "$_pkg" in ''|*[!A-Za-z0-9._]*) finish_prog false 100 done '"error":"ERR_PKG","message":"invalid package"'; return ;; esac
+  fw pm path "$_pkg" >/dev/null 2>&1 || { finish_prog false 100 done '"error":"ERR_NOT_INSTALLED","message":"package not installed"'; return; }
+  if fw pm list packages -s 2>/dev/null | grep -qx "package:$_pkg"; then
+    finish_prog false 100 done '"error":"ERR_SYSTEM_APP","message":"system app: a store installer would be a stealth tell"'; return
+  fi
+  _ip="$(arg_or_cfg .spoof_installer_pkg)"; { [ -z "$_ip" ] || [ "$_ip" = null ]; } && _ip=com.android.vending
+  set_prog 40 spoofing "$_pkg" false
+  if install_source_set "$_pkg" store "$_ip"; then
+    verify_install_source "$_pkg"
+    finish_prog true 100 done "\"package\":\"$(jstr "$_pkg")\",\"installer\":\"$(jstr "$_ip")\",\"reboot_needed\":true"
+  else
+    finish_prog false 100 done '"error":"ERR_SPOOF","message":"could not write install-source"'
+  fi
+}
+# Mount an installed app's APK(s) as a system app through a VD-Installer-owned overlay sub-module (never
+# touches the real /system). Copies from the live install path (pm path), relabels the tree as system_file,
+# clears the install-source to the system-app pattern, and for priv-app emits the privapp-permissions
+# allowlist. Injects live via NoMount on KSU when available, else at the next reboot. Verify with sysmount-verify.
+do_make_system() {
+  _pkg="$(jget "$ARGS" '.pkg')"; case "$_pkg" in ''|*[!A-Za-z0-9._]*) finish_prog false 100 done '"error":"ERR_PKG","message":"invalid package"'; return ;; esac
+  _priv="$(jget "$ARGS" '.priv')"; _sub=app; [ "$_priv" = true ] && _sub=priv-app
+  _base="$(fw pm path "$_pkg" 2>/dev/null | sed -n 's/^package://p' | grep '/base\.apk$' | head -1)"
+  [ -n "$_base" ] || _base="$(fw pm path "$_pkg" 2>/dev/null | sed -n 's/^package://p' | head -1)"
+  [ -n "$_base" ] || { finish_prog false 100 done '"error":"ERR_NO_APK","message":"not installed or no apk path"'; return; }
+  _mm=/data/adb/modules/vdinstaller_sysmount; _dir="$_mm/system/$_sub/$_pkg"
+  set_prog 20 mounting "$_pkg" false
+  mkdir -p "$_dir" || { finish_prog false 100 done '"error":"ERR_SYSMOUNT","message":"cannot create module dir"'; return; }
+  if [ ! -f "$_mm/module.prop" ]; then
+    _ver="$(sed -n 's/^version=//p' "$MODDIR/module.prop")"; _vc="$(sed -n 's/^versionCode=//p' "$MODDIR/module.prop")"
+    { printf 'id=vdinstaller_sysmount\nname=VD Installer system-app mounts\n'
+      printf 'version=%s\nversionCode=%s\nauthor=VD171\n' "${_ver:-v1.00}" "${_vc:-100}"
+      printf 'description=System-app mounts created by VD Installer (systemless; never changes the /system partition).\n'; } > "$_mm/module.prop"
+    rm -f "$_mm/skip_mount" 2>/dev/null
+  fi
+  set_prog 40 mounting "$_pkg" false
+  cp -f "$_base" "$_dir/$_pkg.apk" || { finish_prog false 100 done '"error":"ERR_SYSMOUNT","message":"could not stage apk"'; return; }
+  fw pm path "$_pkg" 2>/dev/null | sed -n 's/^package://p' | grep '/split_' | while IFS= read -r _sp; do
+    [ -f "$_sp" ] && cp -f "$_sp" "$_dir/$(basename "$_sp")" 2>/dev/null
+  done
+  if [ "$_priv" = true ]; then
+    _pdir="$_mm/system/etc/permissions"; mkdir -p "$_pdir"
+    { printf '<?xml version="1.0" encoding="utf-8"?>\n<permissions>\n    <privapp-permissions package="%s">\n' "$_pkg"
+      dumpsys package "$_pkg" 2>/dev/null | sed -n '/requested permissions:/,/^ *[A-Za-z][^:]*:$/p' \
+        | grep -oE '[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z0-9_]+){2,}' | sort -u \
+        | while IFS= read -r _perm; do printf '        <permission name="%s"/>\n' "$_perm"; done
+      printf '    </privapp-permissions>\n</permissions>\n'; } > "$_pdir/privapp-permissions-$_pkg.xml"
+  fi
+  chmod 0755 "$_mm" "$_mm/system" "$_mm/system/$_sub" "$_dir" 2>/dev/null
+  chmod 0644 "$_dir"/*.apk 2>/dev/null
+  find "$_mm" -exec chown 0:0 {} + 2>/dev/null; restorecon -R "$_mm" 2>/dev/null
+  chcon -R u:object_r:system_file:s0 "$_mm/system" 2>/dev/null
+  set_prog 70 mounting "$_pkg" false
+  if install_source_set "$_pkg" clear; then _cleared=true; else _cleared=false; fi
+  set_prog 85 mounting "$_pkg" false
+  _live=false
+  if command -v nm >/dev/null 2>&1 && { [ -e /data/adb/ksud ] || [ -d /data/adb/ksu ]; }; then
+    _ok=1
+    for _apk in "$_dir"/*.apk; do [ -f "$_apk" ] || continue
+      nm rule add "/system/$_sub/$_pkg/$(basename "$_apk")" "$_apk" >/dev/null 2>&1 || _ok=0
+    done
+    [ "$_ok" = 1 ] && _live=true
+  fi
+  audit "make-system $_pkg sub=$_sub live=$_live source_cleared=$_cleared priv=$_priv (applies after reboot; run verify to confirm)"
+  finish_prog true 100 done "\"package\":\"$(jstr "$_pkg")\",\"location\":\"/system/$_sub/$_pkg\",\"live\":$_live,\"source_cleared\":$_cleared,\"reboot_needed\":$([ "$_live" = true ] && echo false || echo true)"
+}
 
 rm -f "$PKGS_BEFORE" 2>/dev/null
 OBB_DIR=""
-# Revert the packages.xml install-source spoof: restore the newest backup atomically
-# (owner/mode/SELinux preserved), applies after the next reboot. Merlin-class only (system file).
+# Revert the packages.xml install-source spoof. Restores a chosen backup (explicit .backup name, else
+# the newest) atomically, owner/mode/SELinux preserved; applies after the next reboot (packages.xml is
+# read at boot). SAFETY: the live packages.xml is snapshotted into the history BEFORE the overwrite, so
+# the restore is itself reversible and audited; if that snapshot cannot be made, the restore aborts and
+# the live file is left untouched (leave-as-found, never a silent unrecoverable change).
 do_restore_source() {
   _bd="$STATE/pkgxml_backups"; _tgt=/data/system/packages.xml
-  _bak="$(ls -1t "$_bd"/packages.xml_*.bak 2>/dev/null | head -1)"
+  _sel="$(jget "$ARGS" '.backup')"
+  case "$_sel" in
+    ''|null) _bak="$(ls -1t "$_bd"/packages.xml_*.bak 2>/dev/null | head -1)" ;;
+    packages.xml_*.bak)
+      case "$_sel" in *[/\\]*|*..*) finish_prog false 100 done '"error":"ERR_BAD_BACKUP","message":"invalid backup name"'; return ;; esac
+      _bak="$_bd/$_sel" ;;
+    *) finish_prog false 100 done '"error":"ERR_BAD_BACKUP","message":"invalid backup name"'; return ;;
+  esac
   [ -n "$_bak" ] && [ -f "$_bak" ] || { finish_prog false 100 done '"error":"ERR_NO_BACKUP","message":"no backup to restore"'; return; }
   [ -f "$_tgt" ] || { finish_prog false 100 done '"error":"ERR_NO_TARGET","message":"packages.xml not found"'; return; }
-  set_prog 40 restoring "install-source" false
+  set_prog 30 restoring "install-source" false
+  mkdir -p "$_bd" 2>/dev/null; chmod 700 "$_bd" 2>/dev/null
+  _pre="$_bd/$(basename "$_tgt")_$(date -u +%Y%m%dT%H%M%SZ)_${OPID}_prerestore.bak"
+  if cp "$_tgt" "$_pre" 2>/dev/null; then audit "pre-restore snapshot of live packages.xml -> $(basename "$_pre")"
+  else finish_prog false 100 done '"error":"ERR_PRESNAP","message":"could not snapshot current state; left untouched"'; return; fi
+  set_prog 60 restoring "install-source" false
   _own="$(stat -c '%u:%g' "$_tgt" 2>/dev/null)"; _mode="$(stat -c '%a' "$_tgt" 2>/dev/null)"
   _tmp="$(dirname "$_tgt")/.vdi-restore.$OPID"
   if cp "$_bak" "$_tmp" 2>/dev/null; then
@@ -291,8 +428,9 @@ do_restore_source() {
     [ -n "$_mode" ] && chmod "$_mode" "$_tmp" 2>/dev/null
     if mv -f "$_tmp" "$_tgt" 2>/dev/null; then
       restorecon "$_tgt" 2>/dev/null
-      audit "install-source restored from $(basename "$_bak") (applies after reboot)"
-      finish_prog true 100 done '"restored":true'
+      prune_backups "$_bd" 10
+      audit "install-source restored from $(basename "$_bak") (undo: $(basename "$_pre")) (applies after reboot)"
+      finish_prog true 100 done "\"restored\":true,\"from\":\"$(jstr "$(basename "$_bak")")\",\"undo\":\"$(jstr "$(basename "$_pre")")\""
     else rm -f "$_tmp"; finish_prog false 100 done '"error":"ERR_RESTORE","message":"atomic swap failed"'; fi
   else rm -f "$_tmp"; finish_prog false 100 done '"error":"ERR_RESTORE","message":"copy failed"'; fi
 }
@@ -304,6 +442,8 @@ case "$VERB" in
   install-splitdir) do_splitdir ;;
   uninstall)        do_uninstall ;;
   restore-source)   do_restore_source ;;
+  spoof-existing)   do_spoof_existing ;;
+  make-system)      do_make_system ;;
   *) finish_prog false 100 done '"error":"ERR_VERB","message":"unknown worker verb"' ;;
 esac
 rm -f "$PKGS_BEFORE" 2>/dev/null

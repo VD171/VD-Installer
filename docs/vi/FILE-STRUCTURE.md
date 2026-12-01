@@ -67,10 +67,10 @@ mục mô-đun, nên nó tồn tại qua các lần cập nhật.
 
 ## Tài liệu
 
-- [USER-GUIDE](USER-GUIDE) - cài đặt, các chế độ, tùy chọn, khắc phục sự cố.
-- [ARCHITECTURE](ARCHITECTURE) - WebUI, helper và worker khớp nhau thế nào.
-- [BINARIES](BINARIES) - các tệp nhị phân đi kèm, nguồn gốc và kiểm toán.
-- [AI-AGENTS](AI-AGENTS) - hợp đồng JSON không giao diện.
+- [USER-GUIDE](USER-GUIDE), cài đặt, các chế độ, tùy chọn, khắc phục sự cố.
+- [ARCHITECTURE](ARCHITECTURE), WebUI, helper và worker khớp nhau thế nào.
+- [BINARIES](BINARIES), các tệp nhị phân đi kèm, nguồn gốc và kiểm toán.
+- [AI-AGENTS](AI-AGENTS), hợp đồng JSON không giao diện.
 
 <!-- doc-footer -->
 

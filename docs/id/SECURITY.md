@@ -32,7 +32,7 @@
 
 VDInstaller berjalan sebagai root dan menginstal APK yang secara eksplisit dipilih pengguna, mematikan
 Play Protect verifier untuk sebuah instalasi menonaktifkan pemindaian malware, jadi ini adalah
-"frictionless install", bukan "safe install" - instal hanya APK yang Anda percaya.
+"frictionless install", bukan "safe install", instal hanya APK yang Anda percaya.
 
 ## Apa yang dilakukannya dan tidak dilakukannya
 

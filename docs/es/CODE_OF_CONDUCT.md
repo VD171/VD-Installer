@@ -31,7 +31,7 @@
 Este proyecto sigue el espiritu del [Contributor Covenant](https://www.contributor-covenant.org/).
 
 Se respetuoso y constructivo. El acoso, los ataques personales y la discriminacion no son bienvenidos.
-Centrate en el trabajo, asume buena fe y ayuda a los recien llegados - tanto humanos como agentes de IA.
+Centrate en el trabajo, asume buena fe y ayuda a los recien llegados, tanto humanos como agentes de IA.
 
 Reporta comportamientos inaceptables en privado al mantenedor:
 

@@ -67,10 +67,10 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 ## ドキュメント
 
-- [USER-GUIDE](USER-GUIDE) - インストール、モード、オプション、トラブルシューティング。
-- [ARCHITECTURE](ARCHITECTURE) - WebUI、helper、worker がどう組み合わさるか。
-- [BINARIES](BINARIES) - 同梱バイナリ、来歴、監査。
-- [AI-AGENTS](AI-AGENTS) - ヘッドレスの JSON コントラクト。
+- [USER-GUIDE](USER-GUIDE), インストール、モード、オプション、トラブルシューティング。
+- [ARCHITECTURE](ARCHITECTURE), WebUI、helper、worker がどう組み合わさるか。
+- [BINARIES](BINARIES), 同梱バイナリ、来歴、監査。
+- [AI-AGENTS](AI-AGENTS), ヘッドレスの JSON コントラクト。
 
 <!-- doc-footer -->
 

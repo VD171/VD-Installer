@@ -40,15 +40,15 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - WebUI w czystym JS (bez frameworka), jasny/ciemny, 22 języki. Wywołuje silnik przez
+- **`webroot/`**, WebUI w czystym JS (bez frameworka), jasny/ciemny, 22 języki. Wywołuje silnik przez
   mostek WebUI KernelSU (`ksu.exec`) i parsuje odpowiedź JSON.
-- **`scripts/common.sh`** - współdzielona biblioteka dołączana przez oba skrypty: rozwiązywanie ABI/PATH,
+- **`scripts/common.sh`**, współdzielona biblioteka dołączana przez oba skrypty: rozwiązywanie ABI/PATH,
   nakładki `pm`/`dumpsys`/`fw` (czyste środowisko, aby dołączone biblioteki Termux nigdy nie przesłaniały
   bibliotek ART), pomocniki JSON i `jq` oraz świadome ABX `xml_edit`.
-- **`scripts/helper.sh`** - kontrakt WebUI: jedna linia JSON na wywołanie. Krótkie czasowniki (version,
+- **`scripts/helper.sh`**, kontrakt WebUI: jedna linia JSON na wywołanie. Krótkie czasowniki (version,
   config, browse, scan) działają w miejscu, długie (install, uninstall) odłączają workera i zwracają
   `opid`.
-- **`scripts/worker.sh`** - odłączony silnik instalacji: cztery tryby instalacji, przełącznik
+- **`scripts/worker.sh`**, odłączony silnik instalacji: cztery tryby instalacji, przełącznik
   weryfikatora, podszycie się pod źródło instalacji oraz API sesji menedżera pakietów. Zapisuje postęp do
   pliku, który odpytuje WebUI, i przeżywa zamknięcie WebUI (`setsid`, i wymyka się zamrażaczowi
   aplikacji).
@@ -67,7 +67,7 @@ WebUI (webroot/)                scripts/                         Android
 - **Bez restartu.** Samowystarczalny moduł WebUI bez niczego do zamontowania: `customize.sh` kopiuje go do
   katalogu aktywnych modułów, więc działa w chwili zainstalowania flashem.
 - **Aktualizacje bez flashowania.** Dołączony silnik **VDLU** aktualizuje moduł, pobierając tylko
-  zmienione, adresowane treścią, podpisane ed25519 pliki - bez pełnego ponownego flashowania.
+  zmienione, adresowane treścią, podpisane ed25519 pliki, bez pełnego ponownego flashowania.
 - **Odłączone.** Długie operacje działają poza widokiem webview, zamknięcie WebUI nigdy ich nie przerywa.
 
 ## Gwarancja kompatybilności

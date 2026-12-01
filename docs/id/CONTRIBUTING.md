@@ -28,14 +28,14 @@
 
 # Berkontribusi
 
-Kontribusi sangat diterima - issues, pull requests, terjemahan dan docs. Proyek ini bertujuan agar
+Kontribusi sangat diterima, issues, pull requests, terjemahan dan docs. Proyek ini bertujuan agar
 mudah dan ramah untuk dikontribusikan.
 
 ## Kontributor AI diterima
 
 Kontribusi AI dan agent diterima dengan standar peninjauan yang sama seperti semua orang. Engine
 berbicara JSON melalui headless contract (`scripts/helper.sh <verb> <base64(JSON)>`), lihat
-[docs/AI-AGENTS.md](docs/AI-AGENTS.md). Jalankan contract-nya, jangan scrape WebUI.
+[docs/AI-AGENTS.md](../AI-AGENTS.md). Jalankan contract-nya, jangan scrape WebUI.
 
 ## Aturan kode
 

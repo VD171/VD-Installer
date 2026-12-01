@@ -28,14 +28,14 @@
 
 # Đóng góp
 
-Hoan nghênh các đóng góp - issues, pull requests, bản dịch và tài liệu. Dự án hướng tới việc dễ dàng và
+Hoan nghênh các đóng góp, issues, pull requests, bản dịch và tài liệu. Dự án hướng tới việc dễ dàng và
 thân thiện để đóng góp.
 
 ## Hoan nghênh người đóng góp là AI
 
 Các đóng góp từ AI và agent được hoan nghênh với cùng một tiêu chuẩn đánh giá như mọi người khác. Engine
 giao tiếp bằng JSON qua một hợp đồng headless (`scripts/helper.sh <verb> <base64(JSON)>`), xem
-[docs/AI-AGENTS.md](docs/AI-AGENTS.md). Hãy điều khiển hợp đồng, đừng cào dữ liệu từ WebUI.
+[docs/AI-AGENTS.md](../AI-AGENTS.md). Hãy điều khiển hợp đồng, đừng cào dữ liệu từ WebUI.
 
 ## Quy tắc mã nguồn
 

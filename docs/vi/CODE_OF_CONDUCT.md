@@ -31,7 +31,7 @@
 Dự án này tuân theo tinh thần của [Contributor Covenant](https://www.contributor-covenant.org/).
 
 Hãy tôn trọng và mang tính xây dựng. Quấy rối, công kích cá nhân và phân biệt đối xử không được hoan
-nghênh. Hãy tập trung vào công việc, giả định thiện chí, và giúp đỡ những người mới - cả con người lẫn AI agent.
+nghênh. Hãy tập trung vào công việc, giả định thiện chí, và giúp đỡ những người mới, cả con người lẫn AI agent.
 
 Hãy báo cáo hành vi không thể chấp nhận một cách riêng tư cho người bảo trì:
 

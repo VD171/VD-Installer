@@ -68,7 +68,7 @@ Instalowalny zip dodatkowo niesie towarzyszący plik `.sha256` obok każdego dos
 
 ## Zgłaszanie
 
-Znalazłeś niezgodność lub obawę co do pochodzenia? Zgłoś to prywatnie - zobacz [SECURITY.md](../SECURITY.md).
+Znalazłeś niezgodność lub obawę co do pochodzenia? Zgłoś to prywatnie, zobacz [SECURITY.md](../../SECURITY.md).
 
 <!-- doc-footer -->
 

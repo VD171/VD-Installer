@@ -67,10 +67,10 @@ ia bertahan melewati pembaruan.
 
 ## Dokumentasi
 
-- [USER-GUIDE](USER-GUIDE) - instalasi, mode-modenya, opsi, pemecahan masalah.
-- [ARCHITECTURE](ARCHITECTURE) - bagaimana WebUI, helper dan worker menyatu.
-- [BINARIES](BINARIES) - biner bawaan, provenans dan audit.
-- [AI-AGENTS](AI-AGENTS) - kontrak JSON headless.
+- [USER-GUIDE](USER-GUIDE), instalasi, mode-modenya, opsi, pemecahan masalah.
+- [ARCHITECTURE](ARCHITECTURE), bagaimana WebUI, helper dan worker menyatu.
+- [BINARIES](BINARIES), biner bawaan, provenans dan audit.
+- [AI-AGENTS](AI-AGENTS), kontrak JSON headless.
 
 <!-- doc-footer -->
 

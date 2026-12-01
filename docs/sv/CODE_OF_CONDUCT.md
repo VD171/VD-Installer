@@ -31,7 +31,7 @@
 Detta projekt följer andan i [Contributor Covenant](https://www.contributor-covenant.org/).
 
 Var respektfull och konstruktiv. Trakasserier, personangrepp och diskriminering är inte välkomna.
-Fokusera på arbetet, utgå från god tro och hjälp nykomlingar - både människor och AI-agenter.
+Fokusera på arbetet, utgå från god tro och hjälp nykomlingar, både människor och AI-agenter.
 
 Rapportera oacceptabelt beteende privat till underhållaren:
 

@@ -31,7 +31,7 @@
 Tento projekt se řídí duchem [Contributor Covenant](https://www.contributor-covenant.org/).
 
 Buďte uctiví a konstruktivní. Obtěžování, osobní útoky a diskriminace nejsou vítány. Soustřeďte se
-na práci, předpokládejte dobrý úmysl a pomáhejte nováčkům - lidem i AI agentům.
+na práci, předpokládejte dobrý úmysl a pomáhejte nováčkům, lidem i AI agentům.
 
 Nepřijatelné chování nahlaste soukromě správci:
 

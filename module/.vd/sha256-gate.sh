@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # ======================================================================
-#  VD-ModuleKit  ::  flash-time .sha256 integrity gate  (STANDARDS 8)
+#  VD-Kit  ::  flash-time .sha256 integrity gate  (STANDARDS 8)
 #
 #  Copyright (C) 2026  VD171
 #  SPDX-License-Identifier: Apache-2.0
@@ -10,18 +10,18 @@
 #
 #  Site           : https://vd171.ru
 #  Site           : https://vd.priv8.ru
-#  Source         : https://github.com/VD171/VD-Installer
+#  Source         : https://github.com/VD171/VD-Kit
 #  GitHub         : @VD171 https://github.com/VD171
 #  XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
-#  XDA thread     : https://xdaforums.com/t/VD-Installer.4809504/
 #  Telegram       : @VD_Priv8 https://t.me/VD_Priv8
 #  Channel        : @Priv8_VD https://t.me/Priv8_VD
 #  Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
 #  E-mail         : vd.priv8@pm.me
-#  Vendored from VD-ModuleKit; the host module fills the contact chain and keeps
-#  its own license and product banner.
+# ======================================================================
 #
-#  Source this from customize.sh AFTER the payload is unpacked at $MODPATH:
+#  Vendored BYTE-IDENTICAL into each module (keeps this kit banner, VD-Kit-Source
+#  form; see tooling/vendor-parity.sh). Source it from customize.sh AFTER the payload is
+#  unpacked at $MODPATH:
 #      . "$MODPATH/.vd/sha256-gate.sh"
 #  Owner decision (19/11): ABORT the flash if any shipped file does not match
 #  its <file>.sha256 companion (a corrupted or truncated zip). If the flash
@@ -46,7 +46,7 @@ vd_sha256_gate() {
 	find "$_d" -type f -name '*.sha256' | while IFS= read -r _s; do
 		( cd "${_s%/*}" && sha256sum -c "${_s##*/}" >/dev/null 2>&1 ) || { ui_print "  ! sha256 mismatch: ${_s#$_d/}"; : >"$_bad"; }
 	done
-	if [ -f "$_bad" ]; then rm -f "$_bad"; abort "! Integrity check failed (.sha256 mismatch). Flash aborted - re-download the zip."; fi
+	if [ -f "$_bad" ]; then rm -f "$_bad"; abort "! Integrity check failed (.sha256 mismatch). Flash aborted, re-download the zip."; fi
 	rm -f "$_bad"
 	ui_print "  - integrity verified (.sha256)"
 }

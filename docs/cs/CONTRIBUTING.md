@@ -28,14 +28,14 @@
 
 # Přispívání
 
-Příspěvky jsou vítány - issues, pull requesty, překlady a dokumentace. Projekt usiluje o to, aby
+Příspěvky jsou vítány, issues, pull requesty, překlady a dokumentace. Projekt usiluje o to, aby
 se do něj přispívalo snadno a příjemně.
 
 ## Přispěvatelé s AI vítáni
 
 Příspěvky od AI a agentů jsou vítány se stejnou laťkou kontroly jako od kohokoli jiného. Engine
 mluví pomocí JSON přes bezhlavý kontrakt (`scripts/helper.sh <verb> <base64(JSON)>`), viz
-[docs/AI-AGENTS.md](docs/AI-AGENTS.md). Řiďte kontrakt, nescrapujte WebUI.
+[docs/AI-AGENTS.md](../AI-AGENTS.md). Řiďte kontrakt, nescrapujte WebUI.
 
 ## Pravidla kódu
 

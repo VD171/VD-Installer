@@ -69,8 +69,8 @@ corrompido ou truncado).
 
 ## Reportando
 
-Encontrou uma divergência ou uma preocupação de procedência? Reporte em privado - veja
-[SECURITY.md](../SECURITY.md).
+Encontrou uma divergência ou uma preocupação de procedência? Reporte em privado, veja
+[SECURITY.md](../../SECURITY.md).
 
 <!-- doc-footer -->
 

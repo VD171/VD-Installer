@@ -32,7 +32,7 @@
 
 O VDInstaller roda como root e instala APKs que o usuário escolhe explicitamente, desligar o
 verificador do Play Protect para uma instalação desativa uma varredura de malware, então é "instalação
-sem atrito", não "instalação segura" - instale apenas APKs em que você confia.
+sem atrito", não "instalação segura", instale apenas APKs em que você confia.
 
 ## O que ele faz e o que não faz
 

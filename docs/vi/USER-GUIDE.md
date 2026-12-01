@@ -57,7 +57,7 @@ nguồn cài đặt là Play Store để một ứng dụng không trông giốn
 1. Tải xuống bản `VD-Installer-vX.XX-universal.zip` mới nhất từ trang
    [Releases](https://github.com/VD171/VD-Installer/releases).
 2. Flash nó như một mô-đun trong trình quản lý root của bạn (*Modules -> Install from storage*).
-3. VDInstaller kích hoạt **mà không cần khởi động lại** - nó khép kín (WebUI + các tệp nhị phân đi kèm),
+3. VDInstaller kích hoạt **mà không cần khởi động lại**, nó khép kín (WebUI + các tệp nhị phân đi kèm),
    nên không có gì để mount.
 4. Mở WebUI **VDInstaller** từ danh sách mô-đun trong trình quản lý root của bạn.
 
@@ -69,10 +69,10 @@ Khi flash, trình cài đặt chỉ giữ lại ABI của thiết bị bạn và
 
 Ba thẻ:
 
-- **Install** - chọn một chế độ, chọn APK hoặc thư mục, cài đặt, theo dõi tiến trình trực tiếp.
-- **Options** - nguồn cài đặt, công tắc trình xác minh của Play Protect, và các cờ cài đặt. Mọi thứ
+- **Install**, chọn một chế độ, chọn APK hoặc thư mục, cài đặt, theo dõi tiến trình trực tiếp.
+- **Options**, nguồn cài đặt, công tắc trình xác minh của Play Protect, và các cờ cài đặt. Mọi thứ
   được lưu tự động.
-- **About** - phiên bản, nó làm gì, yêu cầu, liên kết và giấy phép.
+- **About**, phiên bản, nó làm gì, yêu cầu, liên kết và giấy phép.
 
 ## 5. Cài đặt APK
 
@@ -115,9 +115,9 @@ Mọi thứ ở đây được lưu tự động và áp dụng cho lần cài �
 Một ứng dụng vừa được sideload sẽ thông báo cho mọi ứng dụng đọc nó (và cho chứng thực) rằng nó đã được
 sideload. VDInstaller có thể trình bày nguồn là Play Store thay vào đó.
 
-- **Show the Play Store as installer** (mặc định bật) - đặt `installerPackageName` qua
+- **Show the Play Store as installer** (mặc định bật), đặt `installerPackageName` qua
   `pm install-create -i com.android.vending`. Áp dụng ngay lập tức.
-- **Also spoof the initiator** (mặc định bật) - đặt `installInitiator` và `packageSource` bằng cách
+- **Also spoof the initiator** (mặc định bật), đặt `installInitiator` và `packageSource` bằng cách
   chỉnh sửa `/data/system/packages.xml`. Việc này **nhận biết ABX** (giải mã -> chỉnh sửa -> mã hóa
   lại, với một bản sao lưu chính xác từng byte và một lần hoán đổi nguyên tử) và áp dụng **sau lần khởi
   động lại kế tiếp**, vì trình quản lý gói lưu cache `packages.xml`.
@@ -127,11 +127,11 @@ sideload. VDInstaller có thể trình bày nguồn là Play Store thay vào đ�
 Một lần cài đặt sideload có thể bị từ chối với `INSTALL_FAILED_VERIFICATION_FAILURE` bởi trình xác minh
 gói của Play Protect. Một công tắc 3 trạng thái:
 
-- **Keep as it was** (mặc định) - chỉ tắt cho lần cài đặt, sau đó khôi phục về trạng thái trước đó
+- **Keep as it was** (mặc định), chỉ tắt cho lần cài đặt, sau đó khôi phục về trạng thái trước đó
   **chính xác** (lại bị xóa nếu trước đó không có giá trị rõ ràng, vì một `0`/`1` ở nơi vốn không có gì
   chính nó đã là một dấu hiệu lộ trên thiết bị ẩn danh).
-- **Always on** - buộc bật và giữ nguyên.
-- **Always off** - buộc tắt và giữ nguyên. WebUI cảnh báo: để nó tắt là một dấu hiệu lộ ẩn danh và vô
+- **Always on**, buộc bật và giữ nguyên.
+- **Always off**, buộc tắt và giữ nguyên. WebUI cảnh báo: để nó tắt là một dấu hiệu lộ ẩn danh và vô
   hiệu hóa việc quét phần mềm độc hại cho mọi lần cài đặt.
 
 ### 6.3 Developer Verification
@@ -155,7 +155,7 @@ bật một công tắc chẳng làm gì.
 ### 6.5 Giữ ẩn
 
 Để ẩn danh, hãy cân nhắc ẩn trình quản lý root và các ứng dụng nhạy cảm của bạn bằng HMA-OSS.
-VDInstaller **không bao giờ đụng đến thiết lập HMA-OSS của bạn** - gợi ý chỉ là một lời nhắc, bạn tự
+VDInstaller **không bao giờ đụng đến thiết lập HMA-OSS của bạn**, gợi ý chỉ là một lời nhắc, bạn tự
 thực hiện thay đổi đó trong HMA-OSS.
 
 ## 7. Điều khiển VDInstaller từ trợ lý AI
@@ -172,16 +172,16 @@ phục, nên điều đó không xảy ra.
 **Tôi đã bật nguồn Play Store nhưng ứng dụng vẫn trông giống được sideload.** Phần trình cài đặt áp dụng
 ngay lập tức, phần trình khởi tạo (`packages.xml`) áp dụng **sau lần khởi động lại kế tiếp**.
 
-**Nó có vượt qua Developer Verification của Google không?** Nó không cần - một lần cài đặt bằng root
+**Nó có vượt qua Developer Verification của Google không?** Nó không cần, một lần cài đặt bằng root
 được miễn (xem 6.3). Không có công tắc giả nào cho nó.
 
 **Nó có cần khởi động lại không?** Không, trừ việc giả mạo trình khởi tạo tùy chọn.
 
-**Gỡ cài đặt VDInstaller có xóa các ứng dụng tôi đã cài không?** Không - đó là những lần cài đặt thật sự
+**Gỡ cài đặt VDInstaller có xóa các ứng dụng tôi đã cài không?** Không, đó là những lần cài đặt thật sự
 do hệ thống sở hữu, gỡ mô-đun chỉ dọn dẹp trạng thái riêng của VDInstaller.
 
 **Nó có an toàn không?** Nó cài các APK mà bạn chọn và, khi tắt trình xác minh, bỏ qua một lần quét phần
-mềm độc hại - chỉ cài những APK mà bạn tin tưởng. Nó không bao giờ âm thầm làm yếu bất cứ thứ gì.
+mềm độc hại, chỉ cài những APK mà bạn tin tưởng. Nó không bao giờ âm thầm làm yếu bất cứ thứ gì.
 
 <!-- doc-footer -->
 

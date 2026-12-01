@@ -26,6 +26,18 @@
 
 All notable changes to VDInstaller are documented here. This file is English only.
 
+## v1.05
+
+- Spoof the install-source of an app that is already installed, not only at install time, so an existing sideloaded app can be made to look Play-installed. It is reversible from Restore and applies after the next reboot.
+- Mount an already-installed app as a system app: a systemless overlay that never touches /system, optionally privileged (priv-app) with its permission allowlist generated automatically, applied live or after the next reboot. A new Verify action audits every mount (SELinux context, install-source cleared to the system-app pattern, priv-app allowlist present).
+- Restore the install-source from a selectable backup history, with the current state snapshotted first so every change is reversible.
+- A target-user selector for multi-user devices, honored when listing and installing apps.
+- Richer install result: it now names the installer and initiator, flags an in-place update, and counts the APKs written, and the stray "unknown" source is fixed.
+- A confirmation dialog before spoofing an app's source or mounting it as system, so a mis-tap never changes a package silently.
+- Install-source writes are now uid-0-safe, edited directly in an ABX-aware packages.xml (Android refuses a root UID through the normal installer path) and applied across every user on the device.
+- Reworked the About tab so each contact and related project is described, and fixed the Updates tab contrast in the light theme.
+- All 22 languages updated for the new strings.
+
 ## v1.04
 
 - Updated the VDLU self-update engine to v8: incremental updates are now ABI-aware (the plan skips files for ABIs this device does not use, so updates download less and apply faster), and a stale or out-of-order update plan self-heals on boot instead of risking a downgrade.

@@ -30,7 +30,7 @@
 
 Dit project volgt de geest van het [Contributor Covenant](https://www.contributor-covenant.org/).
 
-Wees respectvol en constructief. Intimidatie, persoonlijke aanvallen en discriminatie zijn niet welkom. Richt je op het werk, ga uit van goede trouw en help nieuwkomers - mensen en AI-agents evengoed.
+Wees respectvol en constructief. Intimidatie, persoonlijke aanvallen en discriminatie zijn niet welkom. Richt je op het werk, ga uit van goede trouw en help nieuwkomers, mensen en AI-agents evengoed.
 
 Meld onaanvaardbaar gedrag privé aan de maintainer:
 

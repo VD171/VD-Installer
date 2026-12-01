@@ -64,7 +64,7 @@
 
 ## 报告
 
-发现不匹配或对来源的疑虑？请私下报告 - 参见 [SECURITY.md](../SECURITY.md)。
+发现不匹配或对来源的疑虑？请私下报告, 参见 [SECURITY.md](../../SECURITY.md)。
 
 <!-- doc-footer -->
 

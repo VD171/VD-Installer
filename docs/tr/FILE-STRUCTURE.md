@@ -67,10 +67,10 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 ## Belgeler
 
-- [USER-GUIDE](USER-GUIDE) - kurulum, modlar, seçenekler, sorun giderme.
-- [ARCHITECTURE](ARCHITECTURE) - WebUI, helper ve worker'ın nasıl bir araya geldiği.
-- [BINARIES](BINARIES) - paketlenmiş ikili dosyalar, köken ve denetim.
-- [AI-AGENTS](AI-AGENTS) - başlıksız JSON sözleşmesi.
+- [USER-GUIDE](USER-GUIDE), kurulum, modlar, seçenekler, sorun giderme.
+- [ARCHITECTURE](ARCHITECTURE), WebUI, helper ve worker'ın nasıl bir araya geldiği.
+- [BINARIES](BINARIES), paketlenmiş ikili dosyalar, köken ve denetim.
+- [AI-AGENTS](AI-AGENTS), başlıksız JSON sözleşmesi.
 
 <!-- doc-footer -->
 

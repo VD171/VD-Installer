@@ -40,15 +40,15 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - バニラ JS の WebUI（フレームワークなし）、ライト/ダーク、22 言語。KernelSU WebUI
+- **`webroot/`**, バニラ JS の WebUI（フレームワークなし）、ライト/ダーク、22 言語。KernelSU WebUI
   ブリッジ（`ksu.exec`）を介してエンジンを呼び出し、JSON の応答を解析します。
-- **`scripts/common.sh`** - 両方のスクリプトが読み込む共有ライブラリ: ABI/PATH の解決、
+- **`scripts/common.sh`**, 両方のスクリプトが読み込む共有ライブラリ: ABI/PATH の解決、
   `pm`/`dumpsys`/`fw` のラッパー（同梱の Termux ライブラリが ART のものを決して覆い隠さないように
   クリーンな環境で）、JSON と `jq` のヘルパー、そして ABX 対応の `xml_edit`。
-- **`scripts/helper.sh`** - WebUI コントラクト: 1 回の呼び出しにつき 1 行の JSON。短い verb（version、
+- **`scripts/helper.sh`**, WebUI コントラクト: 1 回の呼び出しにつき 1 行の JSON。短い verb（version、
   config、browse、scan）はインラインで実行され、長いもの（install、uninstall）はワーカーをデタッチ
   して `opid` を返します。
-- **`scripts/worker.sh`** - デタッチされたインストールエンジン: 4 つのインストールモード、verifier の
+- **`scripts/worker.sh`**, デタッチされたインストールエンジン: 4 つのインストールモード、verifier の
   トグル、インストール元の偽装、そしてパッケージマネージャーのセッション API。WebUI がポーリングする
   ファイルに進行状況を書き込み、WebUI が閉じられても生き続けます（`setsid`、そしてアプリフリーザーから
   逃れます）。

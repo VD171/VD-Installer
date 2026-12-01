@@ -40,13 +40,13 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - 原生 JS WebUI（无框架），明/暗主题，22 种语言。它通过 KernelSU WebUI 桥接（`ksu.exec`）调用
+- **`webroot/`**, 原生 JS WebUI（无框架），明/暗主题，22 种语言。它通过 KernelSU WebUI 桥接（`ksu.exec`）调用
   引擎并解析 JSON 回复。
-- **`scripts/common.sh`** - 两个脚本都会引入的共享库：ABI/PATH 解析，`pm`/`dumpsys`/`fw` 包装器（干净的环境，
+- **`scripts/common.sh`**, 两个脚本都会引入的共享库：ABI/PATH 解析，`pm`/`dumpsys`/`fw` 包装器（干净的环境，
   使捆绑的 Termux 库永不遮蔽 ART 的库），JSON 与 `jq` 辅助函数，以及支持 ABX 的 `xml_edit`。
-- **`scripts/helper.sh`** - WebUI 契约：每次调用一行 JSON。短 verb（version、config、browse、scan）内联运行；
+- **`scripts/helper.sh`**, WebUI 契约：每次调用一行 JSON。短 verb（version、config、browse、scan）内联运行；
   长 verb（install、uninstall）会分离出一个 worker 并返回一个 `opid`。
-- **`scripts/worker.sh`** - 分离的安装引擎：四种安装模式、验证器开关、安装来源伪装，以及包管理器的会话 API。它把
+- **`scripts/worker.sh`**, 分离的安装引擎：四种安装模式、验证器开关、安装来源伪装，以及包管理器的会话 API。它把
   进度写入一个供 WebUI 轮询的文件，并在 WebUI 被关闭后仍然存活（`setsid`，并且它会逃离应用冻结器）。
 
 ## 要点
@@ -59,7 +59,7 @@ WebUI (webroot/)                scripts/                         Android
   逐字节备份并原子交换；只有在每一步都通过时才会触碰活动文件。
 - **免重启。** 一个没有任何需要挂载内容的自包含 WebUI 模块：`customize.sh` 把它复制到活动的模块目录，因此它在被
   刷入的那一刻就能工作。
-- **免刷更新。** 内置的 **VDLU** 引擎通过只下载改动过的、按内容寻址的、ed25519 签名的文件来更新模块 - 无需完整
+- **免刷更新。** 内置的 **VDLU** 引擎通过只下载改动过的、按内容寻址的、ed25519 签名的文件来更新模块, 无需完整
   重刷。
 - **分离运行。** 长操作在 webview 之外运行；关闭 WebUI 从不会中断它们。
 

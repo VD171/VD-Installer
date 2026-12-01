@@ -32,7 +32,7 @@
 
 VDInstaller se ejecuta como root e instala APKs que el usuario elige explicitamente, apagar el verificador
 de Play Protect para una instalacion desactiva un analisis de malware, por lo que es "instalacion sin
-friccion", no "instalacion segura" - instala solo APKs en los que confies.
+friccion", no "instalacion segura", instala solo APKs en los que confies.
 
 ## Lo que hace y lo que no hace
 

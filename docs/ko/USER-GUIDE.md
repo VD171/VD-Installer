@@ -57,7 +57,7 @@ VDInstaller는 사이드로드한 APK를 루트 권한으로 마찰 없이 설�
 1. [Releases](https://github.com/VD171/VD-Installer/releases) 페이지에서 최신
    `VD-Installer-vX.XX-universal.zip` 를 다운로드합니다.
 2. 루트 관리자에서 모듈로 플래시합니다(*Modules -> Install from storage*).
-3. VDInstaller는 **재부팅 없이** 활성화됩니다 - 자체 완결형(WebUI + 번들 바이너리)이므로 마운트할 것이
+3. VDInstaller는 **재부팅 없이** 활성화됩니다, 자체 완결형(WebUI + 번들 바이너리)이므로 마운트할 것이
    없습니다.
 4. 루트 관리자의 모듈 목록에서 **VDInstaller** WebUI를 엽니다.
 
@@ -69,9 +69,9 @@ zip이 손상되었거나 잘렸으면 **중단** 합니다. 설정은 `/data/ad
 
 세 개의 탭:
 
-- **Install** - 모드를 고르고, APK나 폴더를 선택하고, 설치하고, 실시간 진행 상황을 봅니다.
-- **Options** - 설치 출처, Play Protect verifier 토글, 설치 플래그. 모든 것이 자동으로 저장됩니다.
-- **About** - 버전, 기능, 요구 사항, 링크, 라이선스.
+- **Install**, 모드를 고르고, APK나 폴더를 선택하고, 설치하고, 실시간 진행 상황을 봅니다.
+- **Options**, 설치 출처, Play Protect verifier 토글, 설치 플래그. 모든 것이 자동으로 저장됩니다.
+- **About**, 버전, 기능, 요구 사항, 링크, 라이선스.
 
 ## 5. APK 설치
 
@@ -111,9 +111,9 @@ zip이 손상되었거나 잘렸으면 **중단** 합니다. 설정은 `/data/ad
 막 사이드로드한 앱은 그것을 읽는 모든 앱(그리고 증명)에게 사이드로드되었음을 알립니다. VDInstaller는
 대신 출처를 Play Store로 표시할 수 있습니다.
 
-- **Play Store를 설치 프로그램으로 표시**(기본값 켜짐) - `pm install-create -i com.android.vending` 를
+- **Play Store를 설치 프로그램으로 표시**(기본값 켜짐), `pm install-create -i com.android.vending` 를
   통해 `installerPackageName` 을 설정합니다. 즉시 적용됩니다.
-- **initiator도 스푸핑**(기본값 켜짐) - `/data/system/packages.xml` 을 편집하여 `installInitiator` 와
+- **initiator도 스푸핑**(기본값 켜짐), `/data/system/packages.xml` 을 편집하여 `installInitiator` 와
   `packageSource` 를 설정합니다. 이는 **ABX 인식** 방식입니다(디코드 -> 편집 -> 재인코드, 바이트 단위로
   정확한 백업과 원자적 스왑 포함). 패키지 관리자가 `packages.xml` 을 캐시하므로 **다음 재부팅 후** 에
   적용됩니다.
@@ -123,11 +123,11 @@ zip이 손상되었거나 잘렸으면 **중단** 합니다. 설정은 `/data/ad
 사이드로드 설치는 Play Protect의 패키지 verifier에 의해 `INSTALL_FAILED_VERIFICATION_FAILURE` 로
 거부될 수 있습니다. 3단계 토글:
 
-- **원래대로 유지**(기본값) - 설치 동안만 끄고, 그 뒤 이전 상태로 **정확히** 복원합니다(명시적 값이
+- **원래대로 유지**(기본값), 설치 동안만 끄고, 그 뒤 이전 상태로 **정확히** 복원합니다(명시적 값이
   없었다면 다시 삭제합니다. 왜냐하면 아무것도 없던 자리의 `0`/`1` 자체가 스텔스 기기에서 하나의
   단서이기 때문입니다).
-- **항상 켜짐** - 강제로 켜고 유지합니다.
-- **항상 꺼짐** - 강제로 끄고 유지합니다. WebUI가 경고합니다: 꺼둔 채로 두는 것은 스텔스 단서이며, 모든
+- **항상 켜짐**, 강제로 켜고 유지합니다.
+- **항상 꺼짐**, 강제로 끄고 유지합니다. WebUI가 경고합니다: 꺼둔 채로 두는 것은 스텔스 단서이며, 모든
   설치에서 멀웨어 검사를 비활성화합니다.
 
 ### 6.3 Developer Verification
@@ -150,7 +150,7 @@ Android의 2026년 Developer Verification은 인증된 기기에서 등록되지
 ### 6.5 숨은 채로 유지하기
 
 스텔스를 위해, 루트 관리자와 민감한 앱을 HMA-OSS로 숨기는 것을 고려하세요. VDInstaller는 **여러분의
-HMA-OSS 설정을 결코 건드리지 않습니다** - 이 힌트는 단지 알림일 뿐이며, 변경은 여러분이 직접 HMA-OSS에서
+HMA-OSS 설정을 결코 건드리지 않습니다**, 이 힌트는 단지 알림일 뿐이며, 변경은 여러분이 직접 HMA-OSS에서
 합니다.
 
 ## 7. AI 어시스턴트에서 VDInstaller 구동하기
@@ -168,15 +168,15 @@ verifier 토글을 **원래대로 유지**(기본값)로 두면, VDInstaller가 
 **Play Store 출처를 켰는데도 앱이 여전히 사이드로드된 것처럼 보입니다.** 설치 프로그램 부분은 즉시
 적용됩니다. initiator 부분(`packages.xml`)은 **다음 재부팅 후** 에 적용됩니다.
 
-**Google의 Developer Verification을 우회합니까?** 그럴 필요가 없습니다 - 루트 설치는 면제되어
+**Google의 Developer Verification을 우회합니까?** 그럴 필요가 없습니다, 루트 설치는 면제되어
 있습니다(6.3 참조). 그것을 위한 가짜 스위치는 없습니다.
 
 **재부팅이 필요합니까?** 아니요, 선택적인 initiator 스푸핑을 제외하면 필요 없습니다.
 
-**VDInstaller를 제거하면 설치한 앱도 삭제됩니까?** 아니요 - 그것들은 시스템이 소유한 실제 설치입니다.
+**VDInstaller를 제거하면 설치한 앱도 삭제됩니까?** 아니요, 그것들은 시스템이 소유한 실제 설치입니다.
 모듈을 제거해도 VDInstaller 자신의 상태만 정리됩니다.
 
-**안전합니까?** 여러분이 고른 APK를 설치하며, verifier를 끄면 멀웨어 검사를 건너뜁니다 - 신뢰하는 APK만
+**안전합니까?** 여러분이 고른 APK를 설치하며, verifier를 끄면 멀웨어 검사를 건너뜁니다, 신뢰하는 APK만
 설치하세요. 무언가를 조용히 약화시키는 일은 결코 없습니다.
 
 <!-- doc-footer -->

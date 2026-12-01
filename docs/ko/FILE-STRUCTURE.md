@@ -67,10 +67,10 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 ## 문서
 
-- [USER-GUIDE](USER-GUIDE) - 설치, 모드, 옵션, 문제 해결.
-- [ARCHITECTURE](ARCHITECTURE) - WebUI, helper, worker가 어떻게 맞물리는가.
-- [BINARIES](BINARIES) - 번들 바이너리, 출처, 감사.
-- [AI-AGENTS](AI-AGENTS) - 헤드리스 JSON 계약.
+- [USER-GUIDE](USER-GUIDE), 설치, 모드, 옵션, 문제 해결.
+- [ARCHITECTURE](ARCHITECTURE), WebUI, helper, worker가 어떻게 맞물리는가.
+- [BINARIES](BINARIES), 번들 바이너리, 출처, 감사.
+- [AI-AGENTS](AI-AGENTS), 헤드리스 JSON 계약.
 
 <!-- doc-footer -->
 

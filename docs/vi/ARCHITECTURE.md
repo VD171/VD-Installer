@@ -40,14 +40,14 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - WebUI bằng JS thuần (không framework), sáng/tối, 22 ngôn ngữ. Nó gọi engine qua cầu
+- **`webroot/`**, WebUI bằng JS thuần (không framework), sáng/tối, 22 ngôn ngữ. Nó gọi engine qua cầu
   nối WebUI của KernelSU (`ksu.exec`) và phân tích phản hồi JSON.
-- **`scripts/common.sh`** - thư viện dùng chung được cả hai script nạp vào: phân giải ABI/PATH, các lớp
+- **`scripts/common.sh`**, thư viện dùng chung được cả hai script nạp vào: phân giải ABI/PATH, các lớp
   bọc `pm`/`dumpsys`/`fw` (môi trường sạch để các thư viện Termux đi kèm không bao giờ che khuất thư
   viện của ART), các hàm trợ giúp JSON và `jq`, và `xml_edit` nhận biết ABX.
-- **`scripts/helper.sh`** - hợp đồng WebUI: một dòng JSON mỗi lệnh gọi. Các verb ngắn (version, config,
+- **`scripts/helper.sh`**, hợp đồng WebUI: một dòng JSON mỗi lệnh gọi. Các verb ngắn (version, config,
   browse, scan) chạy trực tiếp, các verb dài (install, uninstall) tách một worker và trả về một `opid`.
-- **`scripts/worker.sh`** - engine cài đặt tách rời: bốn chế độ cài đặt, công tắc trình xác minh, việc
+- **`scripts/worker.sh`**, engine cài đặt tách rời: bốn chế độ cài đặt, công tắc trình xác minh, việc
   giả mạo nguồn cài đặt, và API phiên của trình quản lý gói. Nó ghi tiến trình vào một tập tin mà WebUI
   thăm dò, và tồn tại khi WebUI bị đóng (`setsid`, và nó thoát khỏi bộ đóng băng ứng dụng).
 
@@ -63,7 +63,7 @@ WebUI (webroot/)                scripts/                         Android
 - **Không cần khởi động lại.** Một mô-đun WebUI khép kín không có gì để mount: `customize.sh` sao chép
   nó vào thư mục mô-đun đang hoạt động nên nó hoạt động ngay khoảnh khắc được flash.
 - **Cập nhật không cần flash.** Engine **VDLU** đi kèm cập nhật mô-đun bằng cách chỉ tải về các tập tin
-  đã thay đổi, được định địa chỉ theo nội dung, ký bằng ed25519 - không cần reflash toàn bộ.
+  đã thay đổi, được định địa chỉ theo nội dung, ký bằng ed25519, không cần reflash toàn bộ.
 - **Tách rời.** Các thao tác dài chạy bên ngoài webview, đóng WebUI không bao giờ làm gián đoạn chúng.
 
 ## Bảo đảm tương thích

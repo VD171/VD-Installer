@@ -67,10 +67,10 @@ katalogiem modułu, więc przeżywa aktualizacje.
 
 ## Dokumentacja
 
-- [USER-GUIDE](USER-GUIDE) - instalacja, tryby, opcje, rozwiązywanie problemów.
-- [ARCHITECTURE](ARCHITECTURE) - jak WebUI, helper i worker składają się w całość.
-- [BINARIES](BINARIES) - dołączone binaria, pochodzenie i audyt.
-- [AI-AGENTS](AI-AGENTS) - bezgłowy kontrakt JSON.
+- [USER-GUIDE](USER-GUIDE), instalacja, tryby, opcje, rozwiązywanie problemów.
+- [ARCHITECTURE](ARCHITECTURE), jak WebUI, helper i worker składają się w całość.
+- [BINARIES](BINARIES), dołączone binaria, pochodzenie i audyt.
+- [AI-AGENTS](AI-AGENTS), bezgłowy kontrakt JSON.
 
 <!-- doc-footer -->
 

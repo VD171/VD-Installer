@@ -40,15 +40,15 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - WebUI en JS pur (sans framework), clair/sombre, 22 langues. Elle appelle le moteur via
+- **`webroot/`**, WebUI en JS pur (sans framework), clair/sombre, 22 langues. Elle appelle le moteur via
   le pont WebUI de KernelSU (`ksu.exec`) et analyse la réponse JSON.
-- **`scripts/common.sh`** - la bibliothèque partagée sourcée par les deux scripts : résolution de
+- **`scripts/common.sh`**, la bibliothèque partagée sourcée par les deux scripts : résolution de
   l'ABI/PATH, les enveloppes `pm`/`dumpsys`/`fw` (environnement propre pour que les libs Termux intégrées
   n'éclipsent jamais celles d'ART), les aides JSON et `jq`, et le `xml_edit` compatible ABX.
-- **`scripts/helper.sh`** - le contrat de la WebUI : une ligne JSON par appel. Les verbes courts
+- **`scripts/helper.sh`**, le contrat de la WebUI : une ligne JSON par appel. Les verbes courts
   (version, config, browse, scan) s'exécutent en ligne, les longs (install, uninstall) détachent un
   worker et renvoient un `opid`.
-- **`scripts/worker.sh`** - le moteur d'installation détaché : les quatre modes d'installation,
+- **`scripts/worker.sh`**, le moteur d'installation détaché : les quatre modes d'installation,
   l'interrupteur du vérificateur, la falsification de la source d'installation et l'API de session du
   gestionnaire de paquets. Il écrit la progression dans un fichier que la WebUI interroge, et survit à la
   fermeture de la WebUI (`setsid`, et il échappe au gel des applis).
@@ -67,7 +67,7 @@ WebUI (webroot/)                scripts/                         Android
 - **Sans redémarrage.** Un module WebUI autonome sans rien à monter : `customize.sh` le copie dans le
   répertoire des modules actifs pour qu'il fonctionne dès qu'il est flashé.
 - **Mises à jour sans flash.** Le moteur **VDLU** intégré met à jour le module en ne téléchargeant que
-  les fichiers modifiés, adressés par contenu et signés ed25519 - sans reflash complet.
+  les fichiers modifiés, adressés par contenu et signés ed25519, sans reflash complet.
 - **Détaché.** Les opérations longues s'exécutent hors de la webview, fermer la WebUI ne les interrompt
   jamais.
 

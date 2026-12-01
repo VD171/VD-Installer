@@ -28,11 +28,11 @@
 
 # Bijdragen
 
-Bijdragen zijn welkom - issues, pull requests, vertalingen en documentatie. Het project wil gemakkelijk en uitnodigend zijn om aan bij te dragen.
+Bijdragen zijn welkom, issues, pull requests, vertalingen en documentatie. Het project wil gemakkelijk en uitnodigend zijn om aan bij te dragen.
 
 ## AI-bijdragers welkom
 
-Bijdragen van AI en agents zijn welkom op dezelfde reviewlat als die van iedereen. De engine spreekt JSON over een headless contract (`scripts/helper.sh <verb> <base64(JSON)>`), zie [docs/AI-AGENTS.md](docs/AI-AGENTS.md). Stuur het contract aan, scrape de WebUI niet.
+Bijdragen van AI en agents zijn welkom op dezelfde reviewlat als die van iedereen. De engine spreekt JSON over een headless contract (`scripts/helper.sh <verb> <base64(JSON)>`), zie [docs/AI-AGENTS.md](../AI-AGENTS.md). Stuur het contract aan, scrape de WebUI niet.
 
 ## Coderegels
 

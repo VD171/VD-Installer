@@ -32,7 +32,7 @@
 
 VDInstaller s'execute en tant que root et installe des APKs que l'utilisateur choisit explicitement, couper
 le verificateur Play Protect pour une installation desactive une analyse antimalware, c'est donc une
-"installation sans friction", pas une "installation sure" - n'installez que des APKs de confiance.
+"installation sans friction", pas une "installation sure", n'installez que des APKs de confiance.
 
 ## Ce qu'il fait et ne fait pas
 

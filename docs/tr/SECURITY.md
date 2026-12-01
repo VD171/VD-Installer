@@ -32,7 +32,7 @@
 
 VDInstaller root olarak çalışır ve kullanıcının açıkça seçtiği APK'leri yükler, bir yükleme için Play
 Protect doğrulayıcısını kapatmak bir kötü amaçlı yazılım taramasını devre dışı bırakır, bu nedenle bu
-"güvenli yükleme" değil, "sürtünmesiz yükleme"dir - yalnızca güvendiğiniz APK'leri yükleyin.
+"güvenli yükleme" değil, "sürtünmesiz yükleme"dir, yalnızca güvendiğiniz APK'leri yükleyin.
 
 ## Ne yapar ve ne yapmaz
 

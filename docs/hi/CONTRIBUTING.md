@@ -28,14 +28,14 @@
 
 # योगदान
 
-योगदान का स्वागत है - issues, pull requests, अनुवाद और docs. परियोजना का लक्ष्य योगदान करना आसान और
+योगदान का स्वागत है, issues, pull requests, अनुवाद और docs. परियोजना का लक्ष्य योगदान करना आसान और
 आमंत्रित करने वाला बनाना है।
 
 ## AI योगदानकर्ताओं का स्वागत है
 
 AI और agent योगदानों का स्वागत उसी समीक्षा मानक पर है जो सबके लिए है। इंजन एक headless contract पर JSON
 बोलता है (`scripts/helper.sh <verb> <base64(JSON)>`), देखें
-[docs/AI-AGENTS.md](docs/AI-AGENTS.md)। contract को चलाएं, WebUI को scrape न करें।
+[docs/AI-AGENTS.md](../AI-AGENTS.md)। contract को चलाएं, WebUI को scrape न करें।
 
 ## कोड नियम
 

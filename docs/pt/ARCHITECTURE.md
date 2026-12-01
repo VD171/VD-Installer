@@ -40,15 +40,15 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - WebUI em JS puro (sem framework), claro/escuro, 22 idiomas. Chama o motor pela ponte
+- **`webroot/`**, WebUI em JS puro (sem framework), claro/escuro, 22 idiomas. Chama o motor pela ponte
   WebUI do KernelSU (`ksu.exec`) e analisa a resposta JSON.
-- **`scripts/common.sh`** - a biblioteca compartilhada carregada por ambos os scripts: resolução de
+- **`scripts/common.sh`**, a biblioteca compartilhada carregada por ambos os scripts: resolução de
   ABI/PATH, os wrappers `pm`/`dumpsys`/`fw` (ambiente limpo para que as libs embutidas do Termux nunca
   encubram as do ART), os auxiliares de JSON e `jq`, e o `xml_edit` ciente de ABX.
-- **`scripts/helper.sh`** - o contrato da WebUI: uma linha JSON por chamada. Verbos curtos (version,
+- **`scripts/helper.sh`**, o contrato da WebUI: uma linha JSON por chamada. Verbos curtos (version,
   config, browse, scan) rodam inline, os longos (install, uninstall) destacam um worker e retornam um
   `opid`.
-- **`scripts/worker.sh`** - o motor de instalação destacado: os quatro modos de instalação, o botão do
+- **`scripts/worker.sh`**, o motor de instalação destacado: os quatro modos de instalação, o botão do
   verificador, a falsificação da origem de instalação e a API de sessão do gerenciador de pacotes. Ele
   escreve o progresso em um arquivo que a WebUI consulta e sobrevive ao fechamento da WebUI (`setsid`, e
   escapa do congelador de apps).
@@ -66,7 +66,7 @@ WebUI (webroot/)                scripts/                         Android
 - **Sem reinicialização.** Um módulo WebUI autocontido sem nada para montar: `customize.sh` o copia para o
   diretório de módulos ativos, então funciona no momento em que é instalado por flash.
 - **Atualizações sem flash.** O motor **VDLU** embutido atualiza o módulo baixando apenas os arquivos
-  alterados, endereçados por conteúdo e assinados com ed25519 - sem reflash completo.
+  alterados, endereçados por conteúdo e assinados com ed25519, sem reflash completo.
 - **Destacado.** Operações longas rodam fora da webview, fechar a WebUI nunca as interrompe.
 
 ## Garantia de compatibilidade

@@ -68,8 +68,8 @@ verifica al momento del flash e **interrompe** su qualsiasi discordanza (uno zip
 
 ## Segnalazione
 
-Hai trovato una discordanza o un dubbio sulla provenienza? Segnalalo in privato - vedi
-[SECURITY.md](../SECURITY.md).
+Hai trovato una discordanza o un dubbio sulla provenienza? Segnalalo in privato, vedi
+[SECURITY.md](../../SECURITY.md).
 
 <!-- doc-footer -->
 

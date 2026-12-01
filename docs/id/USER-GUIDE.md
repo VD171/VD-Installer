@@ -57,7 +57,7 @@ sehingga sebuah aplikasi tidak tampak hasil sideload.
 1. Unduh `VD-Installer-vX.XX-universal.zip` terbaru dari halaman
    [Releases](https://github.com/VD171/VD-Installer/releases).
 2. Pasang sebagai modul di pengelola root Anda (*Modules -> Install from storage*).
-3. VDInstaller aktif **tanpa reboot** - ia mandiri (WebUI + biner bawaan), jadi tidak ada yang perlu
+3. VDInstaller aktif **tanpa reboot**, ia mandiri (WebUI + biner bawaan), jadi tidak ada yang perlu
    dimuat (mount).
 4. Buka WebUI **VDInstaller** dari daftar modul pengelola root Anda.
 
@@ -69,10 +69,10 @@ dan bertahan melewati pembaruan.
 
 Tiga tab:
 
-- **Install** - pilih sebuah mode, pilih APK atau folder, pasang, pantau progres langsung.
-- **Options** - sumber pemasangan, sakelar verifikator Play Protect, dan flag pemasangan. Semuanya
+- **Install**, pilih sebuah mode, pilih APK atau folder, pasang, pantau progres langsung.
+- **Options**, sumber pemasangan, sakelar verifikator Play Protect, dan flag pemasangan. Semuanya
   disimpan otomatis.
-- **About** - versi, apa yang dilakukannya, persyaratan, tautan dan lisensi.
+- **About**, versi, apa yang dilakukannya, persyaratan, tautan dan lisensi.
 
 ## 5. Memasang APK
 
@@ -114,9 +114,9 @@ Semua di sini disimpan otomatis dan berlaku untuk pemasangan berikutnya.
 Aplikasi yang baru di-sideload mengumumkan ke setiap aplikasi yang membacanya (dan ke atestasi) bahwa ia
 di-sideload. VDInstaller dapat menampilkan sumbernya sebagai Play Store sebagai gantinya.
 
-- **Tampilkan Play Store sebagai installer** (aktif secara default) - menyetel `installerPackageName`
+- **Tampilkan Play Store sebagai installer** (aktif secara default), menyetel `installerPackageName`
   lewat `pm install-create -i com.android.vending`. Berlaku segera.
-- **Palsukan juga inisiator** (aktif secara default) - menyetel `installInitiator` dan `packageSource`
+- **Palsukan juga inisiator** (aktif secara default), menyetel `installInitiator` dan `packageSource`
   dengan menyunting `/data/system/packages.xml`. Ini **ABX-aware** (dekode -> sunting -> enkode ulang,
   dengan cadangan byte-persis dan pertukaran atomik) dan berlaku **setelah reboot berikutnya**, karena
   pengelola paket menyimpan `packages.xml` dalam cache.
@@ -126,11 +126,11 @@ di-sideload. VDInstaller dapat menampilkan sumbernya sebagai Play Store sebagai 
 Pemasangan hasil sideload dapat ditolak dengan `INSTALL_FAILED_VERIFICATION_FAILURE` oleh verifikator paket
 Play Protect. Sebuah sakelar 3-arah:
 
-- **Biarkan apa adanya** (default) - mati hanya untuk pemasangan, lalu dipulihkan ke keadaan sebelumnya
+- **Biarkan apa adanya** (default), mati hanya untuk pemasangan, lalu dipulihkan ke keadaan sebelumnya
   yang **persis** (dihapus lagi jika semula tak ada nilai eksplisit, karena `0`/`1` di tempat yang semula
   kosong itu sendiri adalah petunjuk pada perangkat stealth).
-- **Selalu aktif** - paksa aktif dan pertahankan.
-- **Selalu mati** - paksa mati dan pertahankan. WebUI memperingatkan: membiarkannya mati adalah petunjuk
+- **Selalu aktif**, paksa aktif dan pertahankan.
+- **Selalu mati**, paksa mati dan pertahankan. WebUI memperingatkan: membiarkannya mati adalah petunjuk
   stealth dan menonaktifkan pemindaian malware untuk setiap pemasangan.
 
 ### 6.3 Developer Verification
@@ -154,7 +154,7 @@ melakukan apa-apa.
 ### 6.5 Tetap tersembunyi
 
 Untuk stealth, pertimbangkan menyembunyikan pengelola root dan aplikasi sensitif Anda dengan HMA-OSS.
-VDInstaller **tidak pernah menyentuh pengaturan HMA-OSS Anda** - petunjuk ini hanya pengingat, perubahannya
+VDInstaller **tidak pernah menyentuh pengaturan HMA-OSS Anda**, petunjuk ini hanya pengingat, perubahannya
 Anda lakukan sendiri di HMA-OSS.
 
 ## 7. Mengendalikan VDInstaller dari asisten AI
@@ -172,12 +172,12 @@ memulihkannya, jadi hal itu tidak terjadi.
 **Saya mengaktifkan sumber Play Store tetapi aplikasi masih tampak hasil sideload.** Bagian installer
 berlaku segera, bagian inisiator (`packages.xml`) berlaku **setelah reboot berikutnya**.
 
-**Apakah ia melewati Developer Verification Google?** Tidak perlu - pemasangan sebagai root dikecualikan
+**Apakah ia melewati Developer Verification Google?** Tidak perlu, pemasangan sebagai root dikecualikan
 (lihat 6.3). Tidak ada sakelar palsu untuknya.
 
 **Apakah perlu reboot?** Tidak, kecuali pemalsuan inisiator yang opsional.
 
-**Apakah menghapus VDInstaller akan menghapus aplikasi yang saya pasang?** Tidak - itu adalah pemasangan
+**Apakah menghapus VDInstaller akan menghapus aplikasi yang saya pasang?** Tidak, itu adalah pemasangan
 nyata milik sistem, menghapus modul hanya membersihkan keadaan internal VDInstaller sendiri.
 
 **Apakah aman?** Ia memasang APK yang Anda pilih dan, dengan verifikator mati, melewati pemindaian malware -

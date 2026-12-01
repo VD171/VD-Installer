@@ -57,7 +57,7 @@ instalacji jako Play Store, dzięki czemu aplikacja nie wygląda na zainstalowan
 1. Pobierz najnowszy plik `VD-Installer-vX.XX-universal.zip` ze strony
    [Releases](https://github.com/VD171/VD-Installer/releases).
 2. Zainstaluj go jako moduł w swoim menedżerze root (*Moduły -> Zainstaluj z pamięci*).
-3. VDInstaller aktywuje się **bez restartu** - jest samowystarczalny (WebUI + dołączone binaria), więc
+3. VDInstaller aktywuje się **bez restartu**, jest samowystarczalny (WebUI + dołączone binaria), więc
    nie ma nic do zamontowania.
 4. Otwórz WebUI **VDInstaller** z listy modułów swojego menedżera root.
 
@@ -69,10 +69,10 @@ niepełne. Ustawienia znajdują się w `/data/adb/vdinstaller` i przetrwają akt
 
 Trzy karty:
 
-- **Install** - wybierz tryb, wskaż plik APK lub folder, zainstaluj, obserwuj postęp na żywo.
-- **Options** - źródło instalacji, przełącznik weryfikatora Play Protect i flagi instalacji. Wszystko
+- **Install**, wybierz tryb, wskaż plik APK lub folder, zainstaluj, obserwuj postęp na żywo.
+- **Options**, źródło instalacji, przełącznik weryfikatora Play Protect i flagi instalacji. Wszystko
   zapisuje się automatycznie.
-- **About** - wersja, co robi, wymagania, linki i licencja.
+- **About**, wersja, co robi, wymagania, linki i licencja.
 
 ## 5. Instalowanie APK
 
@@ -114,9 +114,9 @@ Wszystko tutaj zapisuje się automatycznie i obowiązuje przy następnej instala
 atestacji), że została zainstalowana sideloadem. VDInstaller może zamiast tego przedstawić źródło jako
 Play Store.
 
-- **Show the Play Store as installer** (domyślnie włączone) - ustawia `installerPackageName` przez
+- **Show the Play Store as installer** (domyślnie włączone), ustawia `installerPackageName` przez
   `pm install-create -i com.android.vending`. Działa natychmiast.
-- **Also spoof the initiator** (domyślnie włączone) - ustawia `installInitiator` i `packageSource`
+- **Also spoof the initiator** (domyślnie włączone), ustawia `installInitiator` i `packageSource`
   poprzez edycję `/data/system/packages.xml`. Jest to **świadome ABX** (dekoduj -> edytuj -> zakoduj
   ponownie, z kopią zapasową co do bajtu i atomową podmianą) i działa **po następnym restarcie**,
   ponieważ menedżer pakietów buforuje `packages.xml`.
@@ -126,11 +126,11 @@ Play Store.
 Instalacja spoza sklepu może zostać odrzucona przez weryfikator pakietów Play Protect z błędem
 `INSTALL_FAILED_VERIFICATION_FAILURE`. Przełącznik 3-stanowy:
 
-- **Keep as it was** (domyślnie) - wyłączony tylko na czas instalacji, potem przywrócony do **dokładnie**
+- **Keep as it was** (domyślnie), wyłączony tylko na czas instalacji, potem przywrócony do **dokładnie**
   poprzedniego stanu (ponownie usunięty, jeśli nie było jawnej wartości, ponieważ `0`/`1` tam, gdzie go
   nie było, samo w sobie zdradza urządzenie w trybie stealth).
-- **Always on** - wymuś włączenie i zachowaj.
-- **Always off** - wymuś wyłączenie i zachowaj. WebUI ostrzega: pozostawienie go wyłączonego zdradza
+- **Always on**, wymuś włączenie i zachowaj.
+- **Always off**, wymuś wyłączenie i zachowaj. WebUI ostrzega: pozostawienie go wyłączonego zdradza
   tryb stealth i wyłącza skanowanie w poszukiwaniu złośliwego oprogramowania przy każdej instalacji.
 
 ### 6.3 Weryfikacja deweloperska
@@ -154,7 +154,7 @@ istnieje, i nigdy nie udaje, że przełącza coś, co nic nie robi.
 ### 6.5 Pozostawanie w ukryciu
 
 Dla trybu stealth rozważ ukrycie menedżera root i wrażliwych aplikacji za pomocą HMA-OSS. VDInstaller
-**nigdy nie dotyka twojej konfiguracji HMA-OSS** - wskazówka jest tylko przypomnieniem, zmianę
+**nigdy nie dotyka twojej konfiguracji HMA-OSS**, wskazówka jest tylko przypomnieniem, zmianę
 wprowadzasz sam w HMA-OSS.
 
 ## 7. Sterowanie VDInstaller z asystenta AI
@@ -172,16 +172,16 @@ instalacji i przywraca, więc to się nie dzieje.
 dotycząca instalatora działa natychmiast, część dotycząca inicjatora (`packages.xml`) działa **po
 następnym restarcie**.
 
-**Czy omija Weryfikację deweloperską Google?** Nie musi - instalacja z roota jest zwolniona (zobacz
+**Czy omija Weryfikację deweloperską Google?** Nie musi, instalacja z roota jest zwolniona (zobacz
 6.3). Nie ma dla niej fałszywego przełącznika.
 
 **Czy wymaga restartu?** Nie, poza opcjonalnym podszyciem się pod inicjatora.
 
-**Czy odinstalowanie VDInstaller usunie zainstalowane przeze mnie aplikacje?** Nie - to są prawdziwe
+**Czy odinstalowanie VDInstaller usunie zainstalowane przeze mnie aplikacje?** Nie, to są prawdziwe
 instalacje należące do systemu, usunięcie modułu czyści tylko własny stan VDInstaller.
 
 **Czy to bezpieczne?** Instaluje wybrane przez ciebie pliki APK i, przy wyłączonym weryfikatorze,
-pomija skanowanie w poszukiwaniu złośliwego oprogramowania - instaluj tylko APK, którym ufasz. Nigdy
+pomija skanowanie w poszukiwaniu złośliwego oprogramowania, instaluj tylko APK, którym ufasz. Nigdy
 niczego nie osłabia po cichu.
 
 <!-- doc-footer -->

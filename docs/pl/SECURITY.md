@@ -32,7 +32,7 @@
 
 VDInstaller działa jako root i instaluje pliki APK, które użytkownik wyraźnie wybiera, wyłączenie
 weryfikatora Play Protect na czas instalacji wyłącza skanowanie w poszukiwaniu złośliwego
-oprogramowania, więc jest to "instalacja bez tarcia", a nie "instalacja bezpieczna" - instaluj tylko te
+oprogramowania, więc jest to "instalacja bez tarcia", a nie "instalacja bezpieczna", instaluj tylko te
 pliki APK, którym ufasz.
 
 ## Co robi, a czego nie robi

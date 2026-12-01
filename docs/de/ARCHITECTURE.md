@@ -40,15 +40,15 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - reine JS-WebUI (kein Framework), hell/dunkel, 22 Sprachen. Sie ruft die Engine über die
+- **`webroot/`**, reine JS-WebUI (kein Framework), hell/dunkel, 22 Sprachen. Sie ruft die Engine über die
   KernelSU-WebUI-Brücke (`ksu.exec`) auf und parst die JSON-Antwort.
-- **`scripts/common.sh`** - die geteilte Bibliothek, die von beiden Skripten geladen wird:
+- **`scripts/common.sh`**, die geteilte Bibliothek, die von beiden Skripten geladen wird:
   ABI/PATH-Auflösung, die `pm`/`dumpsys`/`fw`-Wrapper (saubere Umgebung, damit die mitgelieferten
   Termux-Libs niemals ARTs Libs überdecken), die JSON- und `jq`-Helfer und das ABX-bewusste `xml_edit`.
-- **`scripts/helper.sh`** - der WebUI-Vertrag: eine JSON-Zeile pro Aufruf. Kurze Verben (version, config,
+- **`scripts/helper.sh`**, der WebUI-Vertrag: eine JSON-Zeile pro Aufruf. Kurze Verben (version, config,
   browse, scan) laufen inline, lange (install, uninstall) koppeln einen Worker ab und geben eine `opid`
   zurück.
-- **`scripts/worker.sh`** - die abgekoppelte Installations-Engine: die vier Installationsmodi, der
+- **`scripts/worker.sh`**, die abgekoppelte Installations-Engine: die vier Installationsmodi, der
   Verifizierer-Schalter, die Fälschung der Installationsquelle und die Session-API des Package-Managers.
   Sie schreibt den Fortschritt in eine Datei, die die WebUI abfragt, und übersteht das Schließen der WebUI
   (`setsid`, und sie entkommt dem App-Freezer).
@@ -66,7 +66,7 @@ WebUI (webroot/)                scripts/                         Android
 - **Neustartfrei.** Ein eigenständiges WebUI-Modul mit nichts zu mounten: `customize.sh` kopiert es in das
   aktive Modulverzeichnis, sodass es in dem Moment funktioniert, in dem es geflasht wird.
 - **Flashlose Updates.** Die mitgelieferte **VDLU**-Engine aktualisiert das Modul, indem sie nur die
-  geänderten, inhaltsadressierten, ed25519-signierten Dateien herunterlädt - kein vollständiges
+  geänderten, inhaltsadressierten, ed25519-signierten Dateien herunterlädt, kein vollständiges
   Neu-Flashen.
 - **Abgekoppelt.** Lange Operationen laufen außerhalb der Webview, das Schließen der WebUI unterbricht sie
   nie.

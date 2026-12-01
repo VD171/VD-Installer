@@ -34,7 +34,7 @@ VDInstaller керується одним контрактом оболонки.
 sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 ```
 
-і читає рівно один об'єкт JSON у stdout. Успіх - це `{"ok":true,...}`, невдача -
+і читає рівно один об'єкт JSON у stdout. Успіх, це `{"ok":true,...}`, невдача -
 `{"ok":false,"code":"ERR_...","message":"..."}`. Довгі операції повертають `opid`, який ви опитуєте.
 Не скрапте WebUI, користуйтеся цим контрактом.
 
@@ -80,7 +80,7 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 
 - Перемикач верифікатора та редагування `packages.xml` оборотні й аудитовані (`logs/audit.jsonl`).
 - `install`/`uninstall` змінюють стан пристрою, підтвердьте намір перед викликом, як це робить WebUI.
-- Ніколи не скрапте й не автоматизуйте сам WebUI, цей контракт - підтримувана поверхня.
+- Ніколи не скрапте й не автоматизуйте сам WebUI, цей контракт, підтримувана поверхня.
 
 <!-- doc-footer -->
 

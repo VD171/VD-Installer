@@ -67,10 +67,10 @@ survives updates.
 
 ## Documentation
 
-- [USER-GUIDE](USER-GUIDE) - install, the modes, options, troubleshooting.
-- [ARCHITECTURE](ARCHITECTURE) - how the WebUI, helper and worker fit together.
-- [BINARIES](BINARIES) - bundled binaries, provenance and auditing.
-- [AI-AGENTS](AI-AGENTS) - the headless JSON contract.
+- [USER-GUIDE](USER-GUIDE), install, the modes, options, troubleshooting.
+- [ARCHITECTURE](ARCHITECTURE), how the WebUI, helper and worker fit together.
+- [BINARIES](BINARIES), bundled binaries, provenance and auditing.
+- [AI-AGENTS](AI-AGENTS), the headless JSON contract.
 
 <!-- doc-footer -->
 

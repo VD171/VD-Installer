@@ -28,14 +28,14 @@
 
 # Mitwirken
 
-Beiträge sind willkommen - Issues, Pull Requests, Übersetzungen und Dokumentation. Das Projekt
+Beiträge sind willkommen, Issues, Pull Requests, Übersetzungen und Dokumentation. Das Projekt
 möchte einfach und einladend zum Mitwirken sein.
 
 ## KI-Mitwirkende willkommen
 
 Beiträge von KI und Agenten sind mit derselben Prüflatte wie bei allen anderen willkommen. Die
 Engine spricht JSON über einen Headless-Kontrakt (`scripts/helper.sh <verb> <base64(JSON)>`), siehe
-[docs/AI-AGENTS.md](docs/AI-AGENTS.md). Steuere den Kontrakt an, scrape nicht die WebUI.
+[docs/AI-AGENTS.md](../AI-AGENTS.md). Steuere den Kontrakt an, scrape nicht die WebUI.
 
 ## Code-Regeln
 

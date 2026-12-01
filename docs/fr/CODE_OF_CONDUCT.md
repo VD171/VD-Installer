@@ -31,7 +31,7 @@
 Ce projet suit l'esprit du [Contributor Covenant](https://www.contributor-covenant.org/).
 
 Soyez respectueux et constructif. Le harcelement, les attaques personnelles et la discrimination ne sont pas
-les bienvenus. Concentrez-vous sur le travail, presumez la bonne foi et aidez les nouveaux venus - humains
+les bienvenus. Concentrez-vous sur le travail, presumez la bonne foi et aidez les nouveaux venus, humains
 comme agents IA.
 
 Signalez tout comportement inacceptable en prive au mainteneur:

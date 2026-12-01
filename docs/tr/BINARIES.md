@@ -69,8 +69,8 @@ kesik bir zip).
 
 ## Raporlama
 
-Bir uyuşmazlık veya bir köken endişesi mi buldunuz? Bunu özel olarak bildirin - bkz.
-[SECURITY.md](../SECURITY.md).
+Bir uyuşmazlık veya bir köken endişesi mi buldunuz? Bunu özel olarak bildirin, bkz.
+[SECURITY.md](../../SECURITY.md).
 
 <!-- doc-footer -->
 

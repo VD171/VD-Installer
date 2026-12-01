@@ -57,7 +57,7 @@ sideloadovaně.
 1. Stáhněte nejnovější `VD-Installer-vX.XX-universal.zip` ze stránky
    [Releases](https://github.com/VD171/VD-Installer/releases).
 2. Flashněte jej jako modul ve svém root manageru (*Moduly -> Instalovat z úložiště*).
-3. VDInstaller se aktivuje **bez restartu** - je soběstačný (WebUI + přibalené binárky), takže není co
+3. VDInstaller se aktivuje **bez restartu**, je soběstačný (WebUI + přibalené binárky), takže není co
    mountovat.
 4. Otevřete WebUI **VDInstaller** ze seznamu modulů svého root manageru.
 
@@ -69,10 +69,10 @@ Při flashnutí si instalátor ponechá pouze ABI vašeho zařízení a provede 
 
 Tři záložky:
 
-- **Install** - vyberte režim, zvolte APK nebo složku, nainstalujte, sledujte živý průběh.
-- **Options** - zdroj instalace, přepínač verifikátoru Play Protect a instalační příznaky. Vše se ukládá
+- **Install**, vyberte režim, zvolte APK nebo složku, nainstalujte, sledujte živý průběh.
+- **Options**, zdroj instalace, přepínač verifikátoru Play Protect a instalační příznaky. Vše se ukládá
   automaticky.
-- **About** - verze, co to dělá, požadavky, odkazy a licence.
+- **About**, verze, co to dělá, požadavky, odkazy a licence.
 
 ## 5. Instalace APK
 
@@ -113,9 +113,9 @@ Vše zde se ukládá automaticky a platí pro příští instalaci.
 Čerstvě sideloadovaná aplikace oznamuje každé aplikaci, která ji čte (a atestaci), že byla sideloadovaná.
 VDInstaller může místo toho prezentovat zdroj jako Play Store.
 
-- **Zobrazit Play Store jako instalátor** (ve výchozím stavu zapnuto) - nastaví `installerPackageName`
+- **Zobrazit Play Store jako instalátor** (ve výchozím stavu zapnuto), nastaví `installerPackageName`
   přes `pm install-create -i com.android.vending`. Platí okamžitě.
-- **Také podvrhnout iniciátora** (ve výchozím stavu zapnuto) - nastaví `installInitiator` a
+- **Také podvrhnout iniciátora** (ve výchozím stavu zapnuto), nastaví `installInitiator` a
   `packageSource` úpravou `/data/system/packages.xml`. Toto je **ABX-aware** (dekódovat -> upravit ->
   znovu zakódovat, se zálohou přesně po bajtech a atomickou výměnou) a platí **po příštím restartu**,
   protože správce balíčků `packages.xml` kešuje.
@@ -125,11 +125,11 @@ VDInstaller může místo toho prezentovat zdroj jako Play Store.
 Sideloadovaná instalace může být odmítnuta s `INSTALL_FAILED_VERIFICATION_FAILURE` verifikátorem balíčků
 Play Protect. Třístavový přepínač:
 
-- **Ponechat tak, jak bylo** (výchozí) - vypnuto jen pro instalaci, poté obnoveno do **přesného**
+- **Ponechat tak, jak bylo** (výchozí), vypnuto jen pro instalaci, poté obnoveno do **přesného**
   předchozího stavu (znovu smazáno, pokud nebyla žádná explicitní hodnota, protože `0`/`1` tam, kde žádná
   nebyla, je sama o sobě prozrazením na stealth zařízení).
-- **Vždy zapnuto** - vynutit zapnuto a ponechat.
-- **Vždy vypnuto** - vynutit vypnuto a ponechat. WebUI varuje: ponechat to vypnuté je stealth prozrazení a
+- **Vždy zapnuto**, vynutit zapnuto a ponechat.
+- **Vždy vypnuto**, vynutit vypnuto a ponechat. WebUI varuje: ponechat to vypnuté je stealth prozrazení a
   vypíná kontrolu malwaru pro každou instalaci.
 
 ### 6.3 Developer Verification
@@ -152,7 +152,7 @@ tehdy, pokud nějaký existuje, a nikdy nepředstírá přepnutí přepínače, 
 ### 6.5 Zůstat skrytý
 
 Pro stealth zvažte skrytí svého root manageru a citlivých aplikací pomocí HMA-OSS. VDInstaller **nikdy
-nesahá na vaše nastavení HMA-OSS** - nápověda je jen připomínka, změnu provedete sami v HMA-OSS.
+nesahá na vaše nastavení HMA-OSS**, nápověda je jen připomínka, změnu provedete sami v HMA-OSS.
 
 ## 7. Ovládání VDInstaller z AI asistenta
 
@@ -168,12 +168,12 @@ obnoví, takže se to nestane.
 **Zapnul jsem zdroj Play Store, ale aplikace stále vypadá sideloadovaně.** Část instalátoru platí
 okamžitě, část iniciátora (`packages.xml`) platí **po příštím restartu**.
 
-**Obchází to Developer Verification od Googlu?** Nemusí - root instalace je vyňata (viz 6.3). Není pro to
+**Obchází to Developer Verification od Googlu?** Nemusí, root instalace je vyňata (viz 6.3). Není pro to
 žádný falešný přepínač.
 
 **Vyžaduje to restart?** Ne, kromě volitelného podvrhu iniciátora.
 
-**Odstraní odinstalace VDInstaller aplikace, které jsem nainstaloval?** Ne - to jsou skutečné instalace
+**Odstraní odinstalace VDInstaller aplikace, které jsem nainstaloval?** Ne, to jsou skutečné instalace
 vlastněné systémem, odstranění modulu pouze uklidí vlastní stav VDInstaller.
 
 **Je to bezpečné?** Instaluje APK, která zvolíte, a s vypnutým verifikátorem přeskakuje kontrolu malwaru -

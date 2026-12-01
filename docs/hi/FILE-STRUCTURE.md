@@ -67,10 +67,10 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 ## दस्तावेज़ीकरण
 
-- [USER-GUIDE](USER-GUIDE) - इंस्टॉल, मोड, विकल्प, समस्या निवारण।
-- [ARCHITECTURE](ARCHITECTURE) - WebUI, helper और worker कैसे एक साथ जुड़ते हैं।
-- [BINARIES](BINARIES) - बंडल की गई बाइनरी, प्रामाणिकता और ऑडिट।
-- [AI-AGENTS](AI-AGENTS) - हेडलेस JSON अनुबंध।
+- [USER-GUIDE](USER-GUIDE), इंस्टॉल, मोड, विकल्प, समस्या निवारण।
+- [ARCHITECTURE](ARCHITECTURE), WebUI, helper और worker कैसे एक साथ जुड़ते हैं।
+- [BINARIES](BINARIES), बंडल की गई बाइनरी, प्रामाणिकता और ऑडिट।
+- [AI-AGENTS](AI-AGENTS), हेडलेस JSON अनुबंध।
 
 <!-- doc-footer -->
 

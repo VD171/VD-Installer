@@ -67,10 +67,10 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 ## Документация
 
-- [USER-GUIDE](USER-GUIDE) - установка, режимы, параметры, устранение неполадок.
-- [ARCHITECTURE](ARCHITECTURE) - как WebUI, helper и worker сочетаются вместе.
-- [BINARIES](BINARIES) - встроенные бинарные файлы, происхождение и аудит.
-- [AI-AGENTS](AI-AGENTS) - безголовый контракт JSON.
+- [USER-GUIDE](USER-GUIDE), установка, режимы, параметры, устранение неполадок.
+- [ARCHITECTURE](ARCHITECTURE), как WebUI, helper и worker сочетаются вместе.
+- [BINARIES](BINARIES), встроенные бинарные файлы, происхождение и аудит.
+- [AI-AGENTS](AI-AGENTS), безголовый контракт JSON.
 
 <!-- doc-footer -->
 

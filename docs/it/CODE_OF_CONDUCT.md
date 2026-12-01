@@ -31,7 +31,7 @@
 Questo progetto segue lo spirito del [Contributor Covenant](https://www.contributor-covenant.org/).
 
 Sii rispettoso e costruttivo. Molestie, attacchi personali e discriminazioni non sono benvenuti.
-Concentrati sul lavoro, presumi la buona fede, e aiuta i nuovi arrivati - umani e AI agents allo stesso modo.
+Concentrati sul lavoro, presumi la buona fede, e aiuta i nuovi arrivati, umani e AI agents allo stesso modo.
 
 Segnala comportamenti inaccettabili in privato al maintainer:
 

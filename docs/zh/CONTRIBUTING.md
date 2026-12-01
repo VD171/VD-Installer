@@ -28,13 +28,13 @@
 
 # 贡献指南
 
-欢迎贡献 - issues、pull requests、翻译和文档。本项目力求让贡献变得简单而友好。
+欢迎贡献, issues、pull requests、翻译和文档。本项目力求让贡献变得简单而友好。
 
 ## 欢迎 AI 贡献者
 
 欢迎 AI 和智能体的贡献，其审核标准与所有人相同。引擎通过一个无界面契约以 JSON 通信
 （`scripts/helper.sh <verb> <base64(JSON)>`）；参见
-[docs/AI-AGENTS.md](docs/AI-AGENTS.md)。请驱动该契约，不要抓取 WebUI。
+[docs/AI-AGENTS.md](../AI-AGENTS.md)。请驱动该契约，不要抓取 WebUI。
 
 ## 代码规则
 

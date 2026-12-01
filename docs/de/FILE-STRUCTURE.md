@@ -67,10 +67,10 @@ Modulverzeichnisses, sodass er Updates übersteht.
 
 ## Dokumentation
 
-- [USER-GUIDE](USER-GUIDE) - Installation, die Modi, Optionen, Fehlerbehebung.
-- [ARCHITECTURE](ARCHITECTURE) - wie WebUI, Helper und Worker zusammenpassen.
-- [BINARIES](BINARIES) - mitgelieferte Binaries, Herkunft und Prüfung.
-- [AI-AGENTS](AI-AGENTS) - der headless JSON-Vertrag.
+- [USER-GUIDE](USER-GUIDE), Installation, die Modi, Optionen, Fehlerbehebung.
+- [ARCHITECTURE](ARCHITECTURE), wie WebUI, Helper und Worker zusammenpassen.
+- [BINARIES](BINARIES), mitgelieferte Binaries, Herkunft und Prüfung.
+- [AI-AGENTS](AI-AGENTS), der headless JSON-Vertrag.
 
 <!-- doc-footer -->
 

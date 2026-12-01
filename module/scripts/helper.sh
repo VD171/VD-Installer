@@ -104,10 +104,73 @@ case "$VERB" in
     _o="$(new_opid)"; detach "$_o" uninstall "$ARGS_B64" && ok "\"opid\":\"$_o\"" || err ERR_DETACH "failed to start" ;;
   restore-source)
     _o="$(new_opid)"; detach "$_o" restore-source "$ARGS_B64" && ok "\"opid\":\"$_o\"" || err ERR_DETACH "failed to start" ;;
+  spoof-source)
+    _o="$(new_opid)"; detach "$_o" spoof-existing "$ARGS_B64" && ok "\"opid\":\"$_o\"" || err ERR_DETACH "failed to start" ;;
+  make-system)
+    _o="$(new_opid)"; detach "$_o" make-system "$ARGS_B64" && ok "\"opid\":\"$_o\"" || err ERR_DETACH "failed to start" ;;
+  sysmount-status)
+    _nm=false; command -v nm >/dev/null 2>&1 && _nm=true
+    _ksu=false; { [ -e /data/adb/ksud ] || [ -d /data/adb/ksu ]; } && _ksu=true
+    _live=false; [ "$_nm" = true ] && [ "$_ksu" = true ] && _live=true
+    ok "\"nm\":$_nm,\"ksu\":$_ksu,\"live_capable\":$_live" ;;
+  sysmount-list)
+    _mm=/data/adb/modules/vdinstaller_sysmount; _arr=""
+    for _d in "$_mm"/system/app/* "$_mm"/system/priv-app/*; do
+      [ -d "$_d" ] || continue
+      _p="$(basename "$_d")"; _s="$(basename "$(dirname "$_d")")"
+      _arr="${_arr:+$_arr,}{\"package\":\"$(jstr "$_p")\",\"sub\":\"$_s\"}"
+    done
+    ok "\"mounts\":[$_arr]" ;;
+  sysmount-del)
+    _pkg="$(jget "$ARGS" '.pkg')"; case "$_pkg" in ''|*[!A-Za-z0-9._-]*) err ERR_PKG "invalid name"; exit 0 ;; esac
+    _mm=/data/adb/modules/vdinstaller_sysmount; _any=0
+    for _sub in app priv-app; do
+      _d="$_mm/system/$_sub/$_pkg"; [ -d "$_d" ] || continue
+      _any=1
+      if command -v nm >/dev/null 2>&1; then
+        for _apk in "$_d"/*.apk; do [ -f "$_apk" ] && nm rule del "/system/$_sub/$_pkg/$(basename "$_apk")" >/dev/null 2>&1; done
+      fi
+      rm -rf "$_d"
+    done
+    audit "sysmount-del $_pkg found=$_any"
+    ok "\"removed\":\"$(jstr "$_pkg")\",\"found\":$([ "$_any" = 1 ] && echo true || echo false)" ;;
+
+  sysmount-verify)
+    _mm=/data/adb/modules/vdinstaller_sysmount; _arr=""
+    for _d in "$_mm"/system/app/* "$_mm"/system/priv-app/*; do
+      [ -d "$_d" ] || continue
+      _vn="$(basename "$_d")"; _vs="$(basename "$(dirname "$_d")")"; _vi=""
+      _vapk="$(ls -1 "$_d"/*.apk 2>/dev/null | head -1)"
+      if [ -n "$_vapk" ]; then
+        [ "$(head -c2 "$_vapk" 2>/dev/null)" = "PK" ] || _vi="${_vi}bad-apk "
+        ls -Zd "$_vapk" 2>/dev/null | grep -q 'system_file' || _vi="${_vi}bad-context "
+      else _vi="${_vi}no-apk "; fi
+      [ "$_vs" = priv-app ] && [ ! -f "$_mm/system/etc/permissions/privapp-permissions-$_vn.xml" ] && _vi="${_vi}no-allowlist "
+      _vsrc="$(dumpsys package "$_vn" 2>/dev/null)"
+      if printf '%s' "$_vsrc" | grep -q "Package \[$_vn\]"; then
+        printf '%s' "$_vsrc" | grep -q 'installerPackageName=com' && _vi="${_vi}has-installer "
+        printf '%s' "$_vsrc" | grep -qE '[iI]nitiatingPackageName=com' && _vi="${_vi}has-initiator "
+      fi
+      _vok=true; [ -n "$_vi" ] && _vok=false
+      _arr="${_arr:+$_arr,}{\"name\":\"$(jstr "$_vn")\",\"sub\":\"$_vs\",\"ok\":$_vok,\"issues\":\"$(jstr "$(printf '%s' "$_vi" | sed 's/ *$//')")\"}"
+    done
+    ok "\"mounts\":[$_arr]" ;;
   history)
     _hn="$(jget "$ARGS" '.n')"; case "$_hn" in ''|*[!0-9]*) _hn=50 ;; esac
     _he="$(tail -n "$_hn" "$LOGS/audit.jsonl" 2>/dev/null | tr '\n' ',' | sed 's/,*$//')"
     ok "\"entries\":[$_he]" ;;
+
+  list-backups)
+    _bd="$STATE/pkgxml_backups"; _al="$LOGS/audit.jsonl"; _arr=""
+    for _f in $(ls -1t "$_bd"/packages.xml_*.bak 2>/dev/null); do
+      _bn="$(basename "$_f")"
+      _ts="$(printf '%s' "$_bn" | sed -n 's/^packages\.xml_\([0-9]\{8\}T[0-9]\{6\}Z\)_.*/\1/p')"
+      _sz="$(stat -c '%s' "$_f" 2>/dev/null)"; case "$_sz" in ''|*[!0-9]*) _sz=0 ;; esac
+      case "$_bn" in *_prerestore.bak) _kind=prerestore ;; *) _kind=spoof ;; esac
+      _note="$(grep -F "$_bn" "$_al" 2>/dev/null | head -1 | "$JQ" -r '.msg // empty' 2>/dev/null)"
+      _arr="${_arr:+$_arr,}{\"name\":\"$(jstr "$_bn")\",\"ts\":\"$(jstr "$_ts")\",\"size\":$_sz,\"kind\":\"$_kind\",\"note\":\"$(jstr "$_note")\"}"
+    done
+    ok "\"backups\":[$_arr]" ;;
 
   progress)
     _o="$(printf '%s' "$ARGS_B64" | base64 -d 2>/dev/null)"
@@ -125,6 +188,11 @@ case "$VERB" in
   list-users)
     _u="$(pm list users 2>/dev/null | sed -n 's/.*UserInfo{\([0-9][0-9]*\):\([^:]*\):.*/{"id":\1,"name":"\2"}/p' | tr '\n' ',' | sed 's/,$//')"
     ok "\"users\":[$_u]" ;;
+
+  list-apps)
+    _u="$(cfg '.target_user')"; case "$_u" in ''|*[!0-9]*) _u=0 ;; esac
+    _a=""; for _p in $(pm list packages -3 --user "$_u" 2>/dev/null | sed 's/^package://' | sort); do _a="${_a:+$_a,}\"$(jstr "$_p")\""; done
+    ok "\"apps\":[$_a]" ;;
 
   hma-hint)
     ok '"recommend":true' ;;

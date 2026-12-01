@@ -28,14 +28,14 @@
 
 # Contribuire
 
-I contributi sono benvenuti - issues, pull requests, traduzioni e docs. Il progetto mira a essere
+I contributi sono benvenuti, issues, pull requests, traduzioni e docs. Il progetto mira a essere
 facile e accogliente per chi vuole contribuire.
 
 ## Contributori AI benvenuti
 
 I contributi di AI e agent sono benvenuti allo stesso standard di revisione di chiunque altro. L'engine
 parla JSON tramite un headless contract (`scripts/helper.sh <verb> <base64(JSON)>`), vedi
-[docs/AI-AGENTS.md](docs/AI-AGENTS.md). Guida il contract, non fare scraping della WebUI.
+[docs/AI-AGENTS.md](../AI-AGENTS.md). Guida il contract, non fare scraping della WebUI.
 
 ## Regole del codice
 

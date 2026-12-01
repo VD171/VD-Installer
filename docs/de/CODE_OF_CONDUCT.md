@@ -31,7 +31,7 @@
 Dieses Projekt folgt dem Geist des [Contributor Covenant](https://www.contributor-covenant.org/).
 
 Sei respektvoll und konstruktiv. Belästigung, persönliche Angriffe und Diskriminierung sind nicht
-willkommen. Konzentriere dich auf die Arbeit, unterstelle guten Willen und hilf Neulingen - Menschen
+willkommen. Konzentriere dich auf die Arbeit, unterstelle guten Willen und hilf Neulingen, Menschen
 wie KI-Agenten gleichermaßen.
 
 Melde inakzeptables Verhalten privat an den Maintainer:

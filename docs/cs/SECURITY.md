@@ -32,7 +32,7 @@
 
 VDInstaller běží jako root a instaluje APK, které si uživatel výslovně zvolí, vypnutí verifikátoru
 Play Protect pro instalaci deaktivuje kontrolu malwaru, takže jde o "instalaci bez tření", nikoli
-o "bezpečnou instalaci" - instalujte pouze APK, kterým důvěřujete.
+o "bezpečnou instalaci", instalujte pouze APK, kterým důvěřujete.
 
 ## Co dělá a co nedělá
 

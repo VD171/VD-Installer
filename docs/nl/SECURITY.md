@@ -30,7 +30,7 @@
 
 ## Dreigingsmodel in één regel
 
-VDInstaller draait als root en installeert APK's die de gebruiker uitdrukkelijk kiest, de Play Protect-verifier uitzetten voor een installatie schakelt een malwarescan uit, dus het is "installatie zonder wrijving", geen "veilige installatie" - installeer alleen APK's die je vertrouwt.
+VDInstaller draait als root en installeert APK's die de gebruiker uitdrukkelijk kiest, de Play Protect-verifier uitzetten voor een installatie schakelt een malwarescan uit, dus het is "installatie zonder wrijving", geen "veilige installatie", installeer alleen APK's die je vertrouwt.
 
 ## Wat het wel en niet doet
 

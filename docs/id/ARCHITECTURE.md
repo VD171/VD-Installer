@@ -40,15 +40,15 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - WebUI JavaScript murni (tanpa framework), terang/gelap, 22 bahasa. Ia memanggil mesin
+- **`webroot/`**, WebUI JavaScript murni (tanpa framework), terang/gelap, 22 bahasa. Ia memanggil mesin
   melalui jembatan WebUI KernelSU (`ksu.exec`) dan mengurai balasan JSON-nya.
-- **`scripts/common.sh`** - pustaka bersama yang di-source oleh kedua skrip: resolusi ABI/PATH, pembungkus
+- **`scripts/common.sh`**, pustaka bersama yang di-source oleh kedua skrip: resolusi ABI/PATH, pembungkus
   `pm`/`dumpsys`/`fw` (lingkungan bersih sehingga pustaka Termux bawaan tidak pernah menutupi pustaka ART),
   helper JSON dan `jq`, serta `xml_edit` yang ABX-aware.
-- **`scripts/helper.sh`** - kontrak WebUI: satu baris JSON per panggilan. Verb pendek (version, config,
+- **`scripts/helper.sh`**, kontrak WebUI: satu baris JSON per panggilan. Verb pendek (version, config,
   browse, scan) berjalan inline, yang panjang (install, uninstall) memisahkan sebuah worker dan
   mengembalikan `opid`.
-- **`scripts/worker.sh`** - mesin pemasangan terpisah: keempat mode pemasangan, sakelar verifikator,
+- **`scripts/worker.sh`**, mesin pemasangan terpisah: keempat mode pemasangan, sakelar verifikator,
   pemalsuan sumber pemasangan, dan API sesi pengelola paket. Ia menulis progres ke sebuah berkas yang
   dipantau WebUI, dan bertahan meski WebUI ditutup (`setsid`, dan ia lolos dari pembeku aplikasi).
 
@@ -64,7 +64,7 @@ WebUI (webroot/)                scripts/                         Android
 - **Tanpa reboot.** Modul WebUI mandiri tanpa ada yang perlu dimuat (mount): `customize.sh` menyalinnya ke
   direktori modul aktif sehingga ia bekerja pada saat ia dipasang.
 - **Pembaruan tanpa flash.** Mesin **VDLU** bawaan memperbarui modul dengan mengunduh hanya berkas yang
-  berubah, dialamatkan berdasarkan konten, dan ditandatangani ed25519 - tanpa flash ulang penuh.
+  berubah, dialamatkan berdasarkan konten, dan ditandatangani ed25519, tanpa flash ulang penuh.
 - **Terpisah (detached).** Operasi panjang berjalan di luar webview, menutup WebUI tidak pernah
   menyelanya.
 

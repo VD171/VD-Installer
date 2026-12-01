@@ -57,7 +57,7 @@ Store så att en app inte ser sidladdad ut.
 1. Ladda ner den senaste `VD-Installer-vX.XX-universal.zip` från sidan
    [Releases](https://github.com/VD171/VD-Installer/releases).
 2. Flasha den som en modul i din root-hanterare (*Modules -> Install from storage*).
-3. VDInstaller aktiveras **utan omstart** - den är fristående (WebUI + medföljande binärer), så det
+3. VDInstaller aktiveras **utan omstart**, den är fristående (WebUI + medföljande binärer), så det
    finns inget att montera.
 4. Öppna WebUI för **VDInstaller** från modullistan i din root-hanterare.
 
@@ -69,10 +69,10 @@ integritetskontroll som **avbryter** om zip-filen är skadad eller trunkerad. In
 
 Tre flikar:
 
-- **Install** - välj ett läge, välj APK-fil eller mapp, installera, följ förloppet live.
-- **Options** - installationskälla, växeln för Play Protect-verifieraren och installationsflaggor.
+- **Install**, välj ett läge, välj APK-fil eller mapp, installera, följ förloppet live.
+- **Options**, installationskälla, växeln för Play Protect-verifieraren och installationsflaggor.
   Allt sparas automatiskt.
-- **About** - version, vad den gör, krav, länkar och licens.
+- **About**, version, vad den gör, krav, länkar och licens.
 
 ## 5. Installera APK-filer
 
@@ -113,9 +113,9 @@ Allt här sparas automatiskt och gäller för nästa installation.
 En nyss sidladdad app meddelar varje app som läser den (och attestering) att den sidladdades.
 VDInstaller kan i stället presentera källan som Play Store.
 
-- **Visa Play Store som installerare** (på som standard) - sätter `installerPackageName` via
+- **Visa Play Store som installerare** (på som standard), sätter `installerPackageName` via
   `pm install-create -i com.android.vending`. Gäller omedelbart.
-- **Förfalska även initiatorn** (på som standard) - sätter `installInitiator` och `packageSource`
+- **Förfalska även initiatorn** (på som standard), sätter `installInitiator` och `packageSource`
   genom att redigera `/data/system/packages.xml`. Detta är **ABX-medvetet** (avkoda -> redigera ->
   omkoda, med en byte-exakt säkerhetskopia och en atomär växling) och gäller **efter nästa omstart**,
   eftersom pakethanteraren cachar `packages.xml`.
@@ -125,11 +125,11 @@ VDInstaller kan i stället presentera källan som Play Store.
 En sidladdad installation kan avvisas med `INSTALL_FAILED_VERIFICATION_FAILURE` av Play Protects
 paketverifierare. En 3-vägs växel:
 
-- **Behåll som det var** (standard) - av endast under installationen, sedan återställd till sitt
+- **Behåll som det var** (standard), av endast under installationen, sedan återställd till sitt
   **exakta** tidigare tillstånd (raderad igen om det inte fanns något uttryckligt värde, eftersom en
   `0`/`1` där det inte fanns något i sig är ett avslöjande tecken på en stealth-enhet).
-- **Alltid på** - tvinga på den och behåll den.
-- **Alltid av** - tvinga av den och behåll den. WebUI varnar: att lämna den av är ett stealth-
+- **Alltid på**, tvinga på den och behåll den.
+- **Alltid av**, tvinga av den och behåll den. WebUI varnar: att lämna den av är ett stealth-
   avslöjande och inaktiverar en skadeprogramskanning för varje installation.
 
 ### 6.3 Utvecklarverifiering
@@ -153,7 +153,7 @@ något.
 ### 6.5 Att förbli dold
 
 För stealth, överväg att dölja din root-hanterare och känsliga appar med HMA-OSS. VDInstaller **rör
-aldrig din HMA-OSS-uppsättning** - tipset är bara en påminnelse, du gör ändringen själv i HMA-OSS.
+aldrig din HMA-OSS-uppsättning**, tipset är bara en påminnelse, du gör ändringen själv i HMA-OSS.
 
 ## 7. Styra VDInstaller från en AI-assistent
 
@@ -169,16 +169,16 @@ installationen och återställer den, så det inträffar inte.
 **Jag slog på Play Store-källan men appen ser fortfarande sidladdad ut.** Installerar-delen gäller
 omedelbart, initiator-delen (`packages.xml`) gäller **efter nästa omstart**.
 
-**Kringgår den Googles Utvecklarverifiering?** Den behöver inte - en root-installation är undantagen
+**Kringgår den Googles Utvecklarverifiering?** Den behöver inte, en root-installation är undantagen
 (se 6.3). Det finns ingen falsk brytare för den.
 
 **Behöver den en omstart?** Nej, förutom den valfria initiator-förfalskningen.
 
-**Tar avinstallation av VDInstaller bort apparna jag installerade?** Nej - de är riktiga
+**Tar avinstallation av VDInstaller bort apparna jag installerade?** Nej, de är riktiga
 installationer som ägs av systemet, att ta bort modulen rensar bara VDInstallers eget tillstånd.
 
 **Är den säker?** Den installerar APK-filer du väljer och, med verifieraren av, hoppar över en
-skadeprogramskanning - installera bara APK-filer du litar på. Den försvagar aldrig något i tysthet.
+skadeprogramskanning, installera bara APK-filer du litar på. Den försvagar aldrig något i tysthet.
 
 <!-- doc-footer -->
 

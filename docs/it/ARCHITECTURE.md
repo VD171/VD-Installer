@@ -40,15 +40,15 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - WebUI in JavaScript puro (nessun framework), chiaro/scuro, 22 lingue. Chiama il motore
+- **`webroot/`**, WebUI in JavaScript puro (nessun framework), chiaro/scuro, 22 lingue. Chiama il motore
   attraverso il ponte WebUI di KernelSU (`ksu.exec`) e analizza la risposta JSON.
-- **`scripts/common.sh`** - la libreria condivisa inclusa da entrambi gli script: risoluzione di ABI/PATH, i
+- **`scripts/common.sh`**, la libreria condivisa inclusa da entrambi gli script: risoluzione di ABI/PATH, i
   wrapper `pm`/`dumpsys`/`fw` (ambiente pulito, così le librerie Termux incluse non oscurano mai quelle di
   ART), gli helper JSON e `jq`, e l'`xml_edit` ABX-aware.
-- **`scripts/helper.sh`** - il contratto della WebUI: una riga JSON per chiamata. I verbi corti (version,
+- **`scripts/helper.sh`**, il contratto della WebUI: una riga JSON per chiamata. I verbi corti (version,
   config, browse, scan) vengono eseguiti inline, quelli lunghi (install, uninstall) distaccano un worker e
   restituiscono un `opid`.
-- **`scripts/worker.sh`** - il motore di installazione distaccato: le quattro modalità di installazione,
+- **`scripts/worker.sh`**, il motore di installazione distaccato: le quattro modalità di installazione,
   l'interruttore del verificatore, la falsificazione dell'origine dell'installazione e l'API di sessione del
   gestore dei pacchetti. Scrive l'avanzamento su un file che la WebUI interroga, e sopravvive alla chiusura
   della WebUI (`setsid`, e sfugge al congelatore delle app).
@@ -66,7 +66,7 @@ WebUI (webroot/)                scripts/                         Android
 - **Senza riavvio.** Un modulo WebUI autonomo senza nulla da montare: `customize.sh` lo copia nella
   directory dei moduli attivi così funziona nell'istante in cui viene installato.
 - **Aggiornamenti senza flash.** Il motore **VDLU** incluso aggiorna il modulo scaricando solo i file
-  modificati, indirizzati per contenuto e firmati con ed25519 - nessun reflash completo.
+  modificati, indirizzati per contenuto e firmati con ed25519, nessun reflash completo.
 - **Distaccato.** Le operazioni lunghe girano al di fuori della webview, chiudere la WebUI non le interrompe
   mai.
 

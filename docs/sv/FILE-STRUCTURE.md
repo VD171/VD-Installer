@@ -67,10 +67,10 @@ så det överlever uppdateringar.
 
 ## Dokumentation
 
-- [USER-GUIDE](USER-GUIDE) - installation, lägena, alternativ, felsökning.
-- [ARCHITECTURE](ARCHITECTURE) - hur WebUI, helper och worker hänger ihop.
-- [BINARIES](BINARIES) - medföljande binärer, proveniens och granskning.
-- [AI-AGENTS](AI-AGENTS) - det huvudlösa JSON-kontraktet.
+- [USER-GUIDE](USER-GUIDE), installation, lägena, alternativ, felsökning.
+- [ARCHITECTURE](ARCHITECTURE), hur WebUI, helper och worker hänger ihop.
+- [BINARIES](BINARIES), medföljande binärer, proveniens och granskning.
+- [AI-AGENTS](AI-AGENTS), det huvudlösa JSON-kontraktet.
 
 <!-- doc-footer -->
 

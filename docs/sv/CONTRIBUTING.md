@@ -28,14 +28,14 @@
 
 # Bidra
 
-Bidrag är välkomna - ärenden (issues), pull requests, översättningar och dokumentation. Projektet strävar
+Bidrag är välkomna, ärenden (issues), pull requests, översättningar och dokumentation. Projektet strävar
 efter att vara enkelt och inbjudande att bidra till.
 
 ## AI-bidragsgivare är välkomna
 
 AI- och agentbidrag är välkomna på samma granskningsnivå som alla andra. Motorn talar JSON över ett
 headless-kontrakt (`scripts/helper.sh <verb> <base64(JSON)>`), se
-[docs/AI-AGENTS.md](docs/AI-AGENTS.md). Driv kontraktet, skrapa inte WebUI:t.
+[docs/AI-AGENTS.md](../AI-AGENTS.md). Driv kontraktet, skrapa inte WebUI:t.
 
 ## Kodregler
 

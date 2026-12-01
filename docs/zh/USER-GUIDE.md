@@ -56,7 +56,7 @@ VDInstaller 是一个用于 KernelSU / APatch / Magisk 的 **WebUI 模块**，�
 1. 从 [Releases](https://github.com/VD171/VD-Installer/releases) 页面下载最新的
    `VD-Installer-vX.XX-universal.zip`。
 2. 在你的 root 管理器中将其作为模块刷入（*Modules -> Install from storage*）。
-3. VDInstaller **无需重启**即可激活 - 它是自包含的（WebUI + 捆绑的二进制文件），因此没有任何需要挂载的东西。
+3. VDInstaller **无需重启**即可激活, 它是自包含的（WebUI + 捆绑的二进制文件），因此没有任何需要挂载的东西。
 4. 从你的 root 管理器的模块列表中打开 **VDInstaller** WebUI。
 
 刷入时，安装程序只保留你设备的 ABI，并运行一道强制的 `.sha256` 完整性校验，如果 zip 损坏或被截断，它会**中止**。
@@ -66,9 +66,9 @@ VDInstaller 是一个用于 KernelSU / APatch / Magisk 的 **WebUI 模块**，�
 
 三个标签页：
 
-- **Install** - 选择一种模式，选取 APK 或文件夹，进行安装，观看实时进度。
-- **Options** - 安装来源、Play Protect 验证器开关，以及安装标志。一切都会自动保存。
-- **About** - 版本、功能说明、要求、链接和许可证。
+- **Install**, 选择一种模式，选取 APK 或文件夹，进行安装，观看实时进度。
+- **Options**, 安装来源、Play Protect 验证器开关，以及安装标志。一切都会自动保存。
+- **About**, 版本、功能说明、要求、链接和许可证。
 
 ## 5. 安装 APK
 
@@ -108,9 +108,9 @@ VDInstaller 是一个用于 KernelSU / APatch / Magisk 的 **WebUI 模块**，�
 一个刚旁加载的应用会向每个读取它的应用（以及向证明机制）宣告它是被旁加载的。VDInstaller 可以改为把来源呈现为
 Play Store。
 
-- **Show the Play Store as installer**（默认开启） - 通过 `pm install-create -i com.android.vending` 设置
+- **Show the Play Store as installer**（默认开启）, 通过 `pm install-create -i com.android.vending` 设置
   `installerPackageName`。立即生效。
-- **Also spoof the initiator**（默认开启） - 通过编辑 `/data/system/packages.xml` 设置 `installInitiator` 和
+- **Also spoof the initiator**（默认开启）, 通过编辑 `/data/system/packages.xml` 设置 `installInitiator` 和
   `packageSource`。这是**支持 ABX 的**（解码 -> 编辑 -> 重新编码，带有逐字节精确的备份和一次原子交换），并在**下次
   重启之后**生效，因为包管理器会缓存 `packages.xml`。
 
@@ -118,10 +118,10 @@ Play Store。
 
 旁加载安装可能被 Play Protect 的包验证器以 `INSTALL_FAILED_VERIFICATION_FAILURE` 拒绝。这是一个三态开关：
 
-- **Keep as it was**（默认） - 仅在安装期间关闭，之后恢复到其**精确的**先前状态（如果原本没有明确的值，则再次删除，
+- **Keep as it was**（默认）, 仅在安装期间关闭，之后恢复到其**精确的**先前状态（如果原本没有明确的值，则再次删除，
   因为在本无任何值的地方留下 `0`/`1` 本身在隐身设备上就是一个破绽）。
-- **Always on** - 强制开启并保持。
-- **Always off** - 强制关闭并保持。WebUI 会警告：让它保持关闭是一个隐身破绽，并会对每次安装都禁用恶意软件扫描。
+- **Always on**, 强制开启并保持。
+- **Always off**, 强制关闭并保持。WebUI 会警告：让它保持关闭是一个隐身破绽，并会对每次安装都禁用恶意软件扫描。
 
 ### 6.3 Developer Verification
 
@@ -141,7 +141,7 @@ Android 2026 的 Developer Verification 会在已认证设备上阻止安装来�
 
 ### 6.5 保持隐藏
 
-为了隐身，考虑用 HMA-OSS 隐藏你的 root 管理器和敏感应用。VDInstaller **绝不触碰你的 HMA-OSS 设置** - 这个提示
+为了隐身，考虑用 HMA-OSS 隐藏你的 root 管理器和敏感应用。VDInstaller **绝不触碰你的 HMA-OSS 设置**, 这个提示
 只是一个提醒；更改由你自己在 HMA-OSS 中进行。
 
 ## 7. 通过 AI 助手驱动 VDInstaller
@@ -157,15 +157,15 @@ Android 2026 的 Developer Verification 会在已认证设备上阻止安装来�
 **我开启了 Play Store 来源，但应用看起来仍像是旁加载的。** 安装程序部分会立即生效；发起方部分（`packages.xml`）
 在**下次重启之后**生效。
 
-**它会绕过 Google 的 Developer Verification 吗？** 它不需要 - root 安装已被免除（见 6.3）。并没有为它准备的
+**它会绕过 Google 的 Developer Verification 吗？** 它不需要, root 安装已被免除（见 6.3）。并没有为它准备的
 假开关。
 
 **它需要重启吗？** 不需要，除了可选的发起方伪装。
 
-**卸载 VDInstaller 会删除我安装的应用吗？** 不会 - 那些是由系统拥有的真实安装；移除模块只会清理 VDInstaller
+**卸载 VDInstaller 会删除我安装的应用吗？** 不会, 那些是由系统拥有的真实安装；移除模块只会清理 VDInstaller
 自身的状态。
 
-**它安全吗？** 它安装你选择的 APK，并且在关闭验证器时会跳过一次恶意软件扫描 - 只安装你信任的 APK。它从不悄悄地
+**它安全吗？** 它安装你选择的 APK，并且在关闭验证器时会跳过一次恶意软件扫描, 只安装你信任的 APK。它从不悄悄地
 削弱任何东西。
 
 <!-- doc-footer -->

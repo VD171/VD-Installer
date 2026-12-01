@@ -40,15 +40,15 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`** - saf JS WebUI (çerçeve yok), açık/koyu, 22 dil. Motora KernelSU WebUI köprüsü
+- **`webroot/`**, saf JS WebUI (çerçeve yok), açık/koyu, 22 dil. Motora KernelSU WebUI köprüsü
   (`ksu.exec`) üzerinden çağrı yapar ve JSON yanıtını ayrıştırır.
-- **`scripts/common.sh`** - her iki betiğin de kaynak olarak aldığı ortak kitaplık: ABI/PATH çözümü,
+- **`scripts/common.sh`**, her iki betiğin de kaynak olarak aldığı ortak kitaplık: ABI/PATH çözümü,
   `pm`/`dumpsys`/`fw` sarmalayıcıları (paketlenmiş Termux kitaplıkları ART'ınkileri asla gölgelemesin
   diye temiz ortam), JSON ve `jq` yardımcıları ve ABX-farkında `xml_edit`.
-- **`scripts/helper.sh`** - WebUI sözleşmesi: çağrı başına bir JSON satırı. Kısa fiiller (version,
+- **`scripts/helper.sh`**, WebUI sözleşmesi: çağrı başına bir JSON satırı. Kısa fiiller (version,
   config, browse, scan) satır içi çalışır, uzun olanlar (install, uninstall) bir worker ayırır ve bir
   `opid` döndürür.
-- **`scripts/worker.sh`** - ayrılmış kurulum motoru: dört kurulum modu, doğrulayıcı anahtarı, kurulum
+- **`scripts/worker.sh`**, ayrılmış kurulum motoru: dört kurulum modu, doğrulayıcı anahtarı, kurulum
   kaynağı taklidi ve paket yöneticisi oturum API'si. WebUI'nin yokladığı bir dosyaya ilerlemeyi yazar
   ve WebUI kapatılsa bile yaşamaya devam eder (`setsid` ve uygulama dondurucusundan kaçar).
 
@@ -65,7 +65,7 @@ WebUI (webroot/)                scripts/                         Android
 - **Yeniden başlatma gerektirmez.** Bağlanacak hiçbir şeyi olmayan kendi kendine yeten bir WebUI
   modülü: `customize.sh` onu etkin modül dizinine kopyalar, böylece flashlanır flashlanmaz çalışır.
 - **Flashsız güncellemeler.** Paketlenmiş **VDLU** motoru, modülü yalnızca değişen, içerik adresli,
-  ed25519 imzalı dosyaları indirerek günceller - tam bir yeniden flash yok.
+  ed25519 imzalı dosyaları indirerek günceller, tam bir yeniden flash yok.
 - **Ayrılmış.** Uzun işlemler webview dışında çalışır, WebUI'yi kapatmak onları asla kesmez.
 
 ## Uyumluluk garantisi

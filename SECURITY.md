@@ -32,7 +32,7 @@
 
 VDInstaller runs as root and installs APKs the user explicitly chooses, turning the Play Protect
 verifier off for an install disables a malware scan, so it is "frictionless install", not "safe
-install" - install only APKs you trust.
+install", install only APKs you trust.
 
 ## What it does and does not do
 

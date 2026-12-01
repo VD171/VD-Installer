@@ -31,7 +31,7 @@
 Ten projekt kieruje się duchem [Contributor Covenant](https://www.contributor-covenant.org/).
 
 Bądź pełen szacunku i konstruktywny. Nękanie, ataki osobiste i dyskryminacja są niemile widziane. Skup
-się na pracy, zakładaj dobrą wolę i pomagaj nowym osobom - zarówno ludziom, jak i agentom AI.
+się na pracy, zakładaj dobrą wolę i pomagaj nowym osobom, zarówno ludziom, jak i agentom AI.
 
 Nieakceptowalne zachowanie zgłaszaj prywatnie do opiekuna projektu:
 

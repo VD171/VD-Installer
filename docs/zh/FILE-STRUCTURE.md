@@ -66,10 +66,10 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 ## 文档
 
-- [USER-GUIDE](USER-GUIDE) - 安装、各种模式、选项、故障排除。
-- [ARCHITECTURE](ARCHITECTURE) - WebUI、helper 和 worker 如何协同。
-- [BINARIES](BINARIES) - 捆绑的二进制文件、来源与审计。
-- [AI-AGENTS](AI-AGENTS) - 无界面的 JSON 契约。
+- [USER-GUIDE](USER-GUIDE), 安装、各种模式、选项、故障排除。
+- [ARCHITECTURE](ARCHITECTURE), WebUI、helper 和 worker 如何协同。
+- [BINARIES](BINARIES), 捆绑的二进制文件、来源与审计。
+- [AI-AGENTS](AI-AGENTS), 无界面的 JSON 契约。
 
 <!-- doc-footer -->
 

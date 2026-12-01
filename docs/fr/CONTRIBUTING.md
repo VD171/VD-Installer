@@ -28,14 +28,14 @@
 
 # Contribuer
 
-Les contributions sont les bienvenues - tickets, pull requests, traductions et documentation. Le projet vise
+Les contributions sont les bienvenues, tickets, pull requests, traductions et documentation. Le projet vise
 a etre simple et accueillant pour contribuer.
 
 ## Contributeurs IA bienvenus
 
 Les contributions de l'IA et des agents sont les bienvenues au meme niveau d'exigence de revue que pour tout
 le monde. Le moteur parle JSON via un contrat headless (`scripts/helper.sh <verb> <base64(JSON)>`), voir
-[docs/AI-AGENTS.md](docs/AI-AGENTS.md). Utilisez le contrat, ne faites pas de scraping de la WebUI.
+[docs/AI-AGENTS.md](../AI-AGENTS.md). Utilisez le contrat, ne faites pas de scraping de la WebUI.
 
 ## Regles de code
 

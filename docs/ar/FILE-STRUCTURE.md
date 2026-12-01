@@ -67,10 +67,10 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 ## التوثيق
 
-- [USER-GUIDE](USER-GUIDE) - التثبيت، الأوضاع، الخيارات، استكشاف الأخطاء.
-- [ARCHITECTURE](ARCHITECTURE) - كيف تتكامل الـ WebUI والـ helper والـ worker.
-- [BINARIES](BINARIES) - الملفات التنفيذية المرفقة، والمصدر، والتدقيق.
-- [AI-AGENTS](AI-AGENTS) - عقد JSON بلا واجهة (headless).
+- [USER-GUIDE](USER-GUIDE), التثبيت، الأوضاع، الخيارات، استكشاف الأخطاء.
+- [ARCHITECTURE](ARCHITECTURE), كيف تتكامل الـ WebUI والـ helper والـ worker.
+- [BINARIES](BINARIES), الملفات التنفيذية المرفقة، والمصدر، والتدقيق.
+- [AI-AGENTS](AI-AGENTS), عقد JSON بلا واجهة (headless).
 
 <!-- doc-footer -->
 

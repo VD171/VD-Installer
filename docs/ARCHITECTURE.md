@@ -48,8 +48,10 @@ WebUI (webroot/)                scripts/                         Android
 - **`scripts/helper.sh`**, the WebUI contract: one JSON line per call. Short verbs (version, config,
   browse, scan) run inline, long ones (install, uninstall) detach a worker and return an `opid`.
 - **`scripts/worker.sh`**, the detached install engine: the four install modes, the verifier toggle,
-  the install-source spoof, and the package-manager session API. It writes progress to a file the
-  WebUI polls, and survives the WebUI being closed (`setsid`, and it escapes the app freezer).
+  the install-source spoof (at install time or on an app already installed), mounting an app as a
+  system app, restoring the install-source, and the package-manager session API. It writes progress to
+  a file the WebUI polls, and survives the WebUI being closed (`setsid`, and it escapes the app
+  freezer).
 
 ## Key points
 
@@ -60,6 +62,12 @@ WebUI (webroot/)                scripts/                         Android
 - **ABX-aware.** The `packages.xml` initiator spoof checks for the `ABX\0` binary-XML magic, decodes,
   edits, re-encodes, round-trips to validate, backs up byte-exact and swaps atomically, the live file
   is never touched unless every step passes.
+- **uid-0-safe install-source.** `pm set-installer` refuses a root UID, so the installer and initiator
+  are written straight into `packages.xml` (ABX-aware), one global element that applies to every user.
+  Clearing them to empty is the system-app pattern, setting them is the Play-install spoof.
+- **System apps, systemless.** Mounting an installed app as a system app copies it into an overlay
+  module under `/data/adb/modules` with the right SELinux context (optionally `priv-app` with a
+  generated permission allowlist) and never touches `/system`. A Verify action audits each mount.
 - **Reboot-free.** A self-contained WebUI module with nothing to mount: `customize.sh` copies it into
   the active modules dir so it works the moment it is flashed.
 - **Flashless updates.** The vendored **VDLU** engine updates the module by downloading only the

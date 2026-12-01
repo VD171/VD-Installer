@@ -49,7 +49,8 @@ WebUI (webroot/)                scripts/                         Android
   config, browse, scan) satır içi çalışır, uzun olanlar (install, uninstall) bir worker ayırır ve bir
   `opid` döndürür.
 - **`scripts/worker.sh`**, ayrılmış kurulum motoru: dört kurulum modu, doğrulayıcı anahtarı, kurulum
-  kaynağı taklidi ve paket yöneticisi oturum API'si. WebUI'nin yokladığı bir dosyaya ilerlemeyi yazar
+  kaynağı taklidi (kurulum sırasında veya zaten kurulu bir uygulamada), bir uygulamayı sistem uygulaması
+  olarak bağlama, kurulum kaynağını geri yükleme ve paket yöneticisi oturum API'si. WebUI'nin yokladığı bir dosyaya ilerlemeyi yazar
   ve WebUI kapatılsa bile yaşamaya devam eder (`setsid` ve uygulama dondurucusundan kaçar).
 
 ## Temel noktalar
@@ -62,6 +63,13 @@ WebUI (webroot/)                scripts/                         Android
 - **ABX-farkında.** `packages.xml` başlatıcı taklidi, `ABX\0` ikili-XML sihirli dizisini kontrol eder,
   çözer, düzenler, yeniden kodlar, doğrulamak için gidip gelir, byte düzeyinde tam yedekler ve atomik
   olarak takas eder, her adım geçmedikçe canlı dosyaya asla dokunulmaz.
+- **uid 0 için güvenli kurulum kaynağı.** `pm set-installer` bir root UID'yi reddeder, bu yüzden kurucu ve
+  başlatıcı doğrudan `packages.xml` içine yazılır (ABX-farkında), her kullanıcıya uygulanan tek bir genel
+  öğe. Onları boşa temizlemek sistem uygulaması desenidir, onları ayarlamak Play-kurulum taklididir.
+- **Sistem uygulamaları, systemless.** Kurulu bir uygulamayı sistem uygulaması olarak bağlamak, onu doğru
+  SELinux bağlamıyla `/data/adb/modules` altındaki bir kaplama modülüne kopyalar (isteğe bağlı olarak
+  üretilmiş bir izin listesiyle `priv-app`) ve `/system` dosyasına asla dokunmaz. Bir Doğrula eylemi her
+  bağlamayı denetler.
 - **Yeniden başlatma gerektirmez.** Bağlanacak hiçbir şeyi olmayan kendi kendine yeten bir WebUI
   modülü: `customize.sh` onu etkin modül dizinine kopyalar, böylece flashlanır flashlanmaz çalışır.
 - **Flashsız güncellemeler.** Paketlenmiş **VDLU** motoru, modülü yalnızca değişen, içerik adresli,

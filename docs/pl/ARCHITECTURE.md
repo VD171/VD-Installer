@@ -49,7 +49,9 @@ WebUI (webroot/)                scripts/                         Android
   config, browse, scan) działają w miejscu, długie (install, uninstall) odłączają workera i zwracają
   `opid`.
 - **`scripts/worker.sh`**, odłączony silnik instalacji: cztery tryby instalacji, przełącznik
-  weryfikatora, podszycie się pod źródło instalacji oraz API sesji menedżera pakietów. Zapisuje postęp do
+  weryfikatora, podszycie się pod źródło instalacji (w czasie instalacji lub na już zainstalowanej
+  aplikacji), montowanie aplikacji jako aplikacji systemowej, przywracanie źródła instalacji, oraz API
+  sesji menedżera pakietów. Zapisuje postęp do
   pliku, który odpytuje WebUI, i przeżywa zamknięcie WebUI (`setsid`, i wymyka się zamrażaczowi
   aplikacji).
 
@@ -64,6 +66,14 @@ WebUI (webroot/)                scripts/                         Android
   XML `ABX\0`, dekoduje, edytuje, koduje ponownie, wykonuje obieg tam i z powrotem w celu walidacji,
   tworzy kopię zapasową co do bajtu i podmienia atomowo, żywy plik nigdy nie jest dotykany, chyba że każdy
   krok się powiedzie.
+- **Źródło instalacji bezpieczne dla uid 0.** `pm set-installer` odrzuca UID roota, więc instalator i
+  inicjator są zapisywane bezpośrednio do `packages.xml` (świadome ABX), jeden globalny element, który
+  obowiązuje dla każdego użytkownika. Wyczyszczenie ich do pustych to wzorzec aplikacji systemowej,
+  ustawienie ich to podszycie się pod instalację z Play.
+- **Aplikacje systemowe, bezsystemowo.** Zamontowanie zainstalowanej aplikacji jako aplikacji
+  systemowej kopiuje ją do modułu nakładki w `/data/adb/modules` z właściwym kontekstem SELinux
+  (opcjonalnie `priv-app` z wygenerowaną listą dozwolonych uprawnień) i nigdy nie dotyka `/system`.
+  Akcja Verify audytuje każde zamontowanie.
 - **Bez restartu.** Samowystarczalny moduł WebUI bez niczego do zamontowania: `customize.sh` kopiuje go do
   katalogu aktywnych modułów, więc działa w chwili zainstalowania flashem.
 - **Aktualizacje bez flashowania.** Dołączony silnik **VDLU** aktualizuje moduł, pobierając tylko

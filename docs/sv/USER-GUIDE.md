@@ -119,6 +119,13 @@ VDInstaller kan i stället presentera källan som Play Store.
   genom att redigera `/data/system/packages.xml`. Detta är **ABX-medvetet** (avkoda -> redigera ->
   omkoda, med en byte-exakt säkerhetskopia och en atomär växling) och gäller **efter nästa omstart**,
   eftersom pakethanteraren cachar `packages.xml`.
+- **Förfalska källan för en installerad app**, få en app som redan är installerad att se Play-installerad
+  ut, inte bara vid installationstillfället. Välj appen, bekräfta, så skriver den om installeraren och
+  initiatorn i `packages.xml` på samma ABX-medvetna sätt, och gäller **efter nästa omstart**. En
+  butiksinstallerare nekas på en systemapp, eftersom det skulle vara ett avslöjande tecken.
+- **Återställ den ursprungliga installationskällan**, granska en säkerhetskopiehistorik och återställ en
+  vald punkt. Den aktuella `packages.xml` ögonblickskopieras först, så varje ändring är reversibel.
+  Gäller efter nästa omstart.
 
 ### 6.2 Play Protect-paketverifierare
 
@@ -154,6 +161,20 @@ något.
 
 För stealth, överväg att dölja din root-hanterare och känsliga appar med HMA-OSS. VDInstaller **rör
 aldrig din HMA-OSS-uppsättning**, tipset är bara en påminnelse, du gör ändringen själv i HMA-OSS.
+
+### 6.6 Systemappar
+
+VDInstaller kan montera en installerad app som en **systemapp** utan att någonsin röra `/system`. Den
+kopierar appen till en systemlös overlay-modul under `/data/adb/modules`, märker den med rätt SELinux-
+kontext och markerar den valfritt som **privilegierad** (`priv-app`) med en genererad
+`privapp-permissions`-tillåtelselista. Dess installationskälla rensas till systemapp-mönstret (tom
+installerare och initiator), så den ser inte butiksinstallerad ut, tillämpat efter nästa omstart.
+Monteringen är systemlös och reversibel: den aktiveras på en hanterare som stöder det eller efter nästa
+omstart, och kan avmonteras.
+
+En **Verify**-åtgärd granskar varje montering, bekräftar SELinux-kontexten, att installationskällan
+saknas för alla användare och att en privilegierad app bär sin tillåtelselista, så att du kan se att
+varje monterad app håller sig inom systemapp-mönstret.
 
 ## 7. Styra VDInstaller från en AI-assistent
 

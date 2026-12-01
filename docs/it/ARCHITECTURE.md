@@ -49,8 +49,9 @@ WebUI (webroot/)                scripts/                         Android
   config, browse, scan) vengono eseguiti inline, quelli lunghi (install, uninstall) distaccano un worker e
   restituiscono un `opid`.
 - **`scripts/worker.sh`**, il motore di installazione distaccato: le quattro modalità di installazione,
-  l'interruttore del verificatore, la falsificazione dell'origine dell'installazione e l'API di sessione del
-  gestore dei pacchetti. Scrive l'avanzamento su un file che la WebUI interroga, e sopravvive alla chiusura
+  l'interruttore del verificatore, la falsificazione dell'origine dell'installazione (al momento
+  dell'installazione o su un'app già installata), il montaggio di un'app come app di sistema, il ripristino
+  dell'origine dell'installazione, e l'API di sessione del gestore dei pacchetti. Scrive l'avanzamento su un file che la WebUI interroga, e sopravvive alla chiusura
   della WebUI (`setsid`, e sfugge al congelatore delle app).
 
 ## Punti chiave
@@ -63,6 +64,13 @@ WebUI (webroot/)                scripts/                         Android
 - **ABX-aware.** La falsificazione dell'iniziatore in `packages.xml` controlla la firma binaria XML `ABX\0`,
   decodifica, modifica, ricodifica, fa un round-trip per validare, esegue un backup byte per byte e scambia
   in modo atomico, il file dal vivo non viene mai toccato se ogni passo non va a buon fine.
+- **Origine dell'installazione uid-0-safe.** `pm set-installer` rifiuta un UID root, quindi l'installatore e
+  l'iniziatore vengono scritti direttamente in `packages.xml` (ABX-aware), un singolo elemento globale che si
+  applica a ogni utente. Azzerarli a vuoto è il pattern dell'app di sistema, impostarli è la falsificazione
+  dell'installazione dal Play.
+- **App di sistema, systemless.** Montare un'app installata come app di sistema la copia in un modulo di
+  overlay sotto `/data/adb/modules` con il contesto SELinux corretto (facoltativamente `priv-app` con una
+  allowlist di permessi generata) e non tocca mai `/system`. Un'azione **Verifica** controlla ogni montaggio.
 - **Senza riavvio.** Un modulo WebUI autonomo senza nulla da montare: `customize.sh` lo copia nella
   directory dei moduli attivi così funziona nell'istante in cui viene installato.
 - **Aggiornamenti senza flash.** Il motore **VDLU** incluso aggiorna il modulo scaricando solo i file

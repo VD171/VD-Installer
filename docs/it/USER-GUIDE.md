@@ -120,6 +120,13 @@ caricata manualmente. VDInstaller può invece presentare l'origine come il Play 
   modificando `/data/system/packages.xml`. È **ABX-aware** (decodifica -> modifica -> ricodifica, con un
   backup byte per byte e uno scambio atomico) e si applica **dopo il prossimo riavvio**, perché il gestore
   dei pacchetti mette in cache `packages.xml`.
+- **Falsifica l'origine di un'app installata**, fai in modo che un'app già installata sembri installata dal
+  Play, non solo al momento dell'installazione. Scegli l'app, conferma, e riscrive l'installatore e
+  l'iniziatore in `packages.xml` nello stesso modo ABX-aware, applicandosi **dopo il prossimo riavvio**. Un
+  installatore di store viene rifiutato su un'app di sistema, poiché sarebbe una spia.
+- **Ripristina l'origine dell'installazione originale**, esamina una cronologia di backup e ripristina un
+  punto scelto. Il `packages.xml` attuale viene prima salvato come snapshot, così ogni modifica è
+  reversibile. Si applica dopo il prossimo riavvio.
 
 ### 6.2 Verificatore di pacchetti di Play Protect
 
@@ -156,6 +163,20 @@ non fa nulla.
 Per la stealth, valuta di nascondere il tuo gestore root e le app sensibili con HMA-OSS. VDInstaller **non
 tocca mai la tua configurazione di HMA-OSS**, il suggerimento è solo un promemoria, la modifica la fai tu
 stesso in HMA-OSS.
+
+### 6.6 App di sistema
+
+VDInstaller può montare un'app installata come **app di sistema** senza mai toccare `/system`. Copia l'app
+in un modulo di overlay systemless sotto `/data/adb/modules`, la etichetta con il contesto SELinux corretto
+e, facoltativamente, la contrassegna come **privilegiata** (`priv-app`) con una allowlist
+`privapp-permissions` generata. La sua origine di installazione viene azzerata al pattern dell'app di sistema
+(installatore e iniziatore vuoti), così non sembra installata da uno store, applicato dopo il prossimo
+riavvio. Il montaggio è systemless e reversibile: entra in vigore su un gestore compatibile o dopo il
+prossimo riavvio, e può essere smontato.
+
+Un'azione **Verifica** controlla ogni montaggio, confermando il contesto SELinux, che l'origine di
+installazione sia assente per tutti gli utenti e che un'app privilegiata porti la sua allowlist, così puoi
+vedere che ogni app montata resta all'interno del pattern dell'app di sistema.
 
 ## 7. Pilotare VDInstaller da un assistente IA
 

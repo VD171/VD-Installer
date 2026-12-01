@@ -49,8 +49,9 @@ WebUI (webroot/)                scripts/                         Android
   (version, config, browse, scan) s'exécutent en ligne, les longs (install, uninstall) détachent un
   worker et renvoient un `opid`.
 - **`scripts/worker.sh`**, le moteur d'installation détaché : les quatre modes d'installation,
-  l'interrupteur du vérificateur, la falsification de la source d'installation et l'API de session du
-  gestionnaire de paquets. Il écrit la progression dans un fichier que la WebUI interroge, et survit à la
+  l'interrupteur du vérificateur, la falsification de la source d'installation (au moment de
+  l'installation ou sur une appli déjà installée), le montage d'une appli en tant qu'appli système, la
+  restauration de la source d'installation, et l'API de session du gestionnaire de paquets. Il écrit la progression dans un fichier que la WebUI interroge, et survit à la
   fermeture de la WebUI (`setsid`, et il échappe au gel des applis).
 
 ## Points clés
@@ -64,6 +65,14 @@ WebUI (webroot/)                scripts/                         Android
   XML binaire `ABX\0`, décode, édite, ré-encode, fait un aller-retour pour valider, sauvegarde à l'octet
   près et échange de façon atomique, le fichier en direct n'est jamais touché tant que chaque étape ne
   passe pas.
+- **Source d'installation sûre pour l'uid 0.** `pm set-installer` refuse un UID root, donc l'installateur
+  et l'initiateur sont écrits directement dans `packages.xml` (compatible ABX), un seul élément global
+  qui s'applique à chaque utilisateur. Les vider est le motif d'appli système, les définir est la
+  falsification d'installation Play.
+- **Applis système, systemless.** Monter une appli installée en tant qu'appli système la copie dans un
+  module overlay sous `/data/adb/modules` avec le bon contexte SELinux (facultativement `priv-app` avec
+  une liste d'autorisations générée) et ne touche jamais à `/system`. Une action Verify audite chaque
+  montage.
 - **Sans redémarrage.** Un module WebUI autonome sans rien à monter : `customize.sh` le copie dans le
   répertoire des modules actifs pour qu'il fonctionne dès qu'il est flashé.
 - **Mises à jour sans flash.** Le moteur **VDLU** intégré met à jour le module en ne téléchargeant que

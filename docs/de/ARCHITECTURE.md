@@ -49,7 +49,9 @@ WebUI (webroot/)                scripts/                         Android
   browse, scan) laufen inline, lange (install, uninstall) koppeln einen Worker ab und geben eine `opid`
   zurück.
 - **`scripts/worker.sh`**, die abgekoppelte Installations-Engine: die vier Installationsmodi, der
-  Verifizierer-Schalter, die Fälschung der Installationsquelle und die Session-API des Package-Managers.
+  Verifizierer-Schalter, die Fälschung der Installationsquelle (zum Installationszeitpunkt oder bei einer
+  bereits installierten App), das Mounten einer App als System-App, das Wiederherstellen der
+  Installationsquelle, und die Session-API des Package-Managers.
   Sie schreibt den Fortschritt in eine Datei, die die WebUI abfragt, und übersteht das Schließen der WebUI
   (`setsid`, und sie entkommt dem App-Freezer).
 
@@ -63,6 +65,14 @@ WebUI (webroot/)                scripts/                         Android
 - **ABX-bewusst.** Die `packages.xml`-Initiator-Fälschung prüft auf das `ABX\0`-Binär-XML-Magic,
   dekodiert, bearbeitet, kodiert erneut, führt einen Round-Trip zur Validierung durch, sichert byte-genau
   und tauscht atomar, die Live-Datei wird nie angerührt, wenn nicht jeder Schritt gelingt.
+- **uid-0-sichere Installationsquelle.** `pm set-installer` verweigert eine root-UID, daher werden der
+  Installer und Initiator direkt in `packages.xml` geschrieben (ABX-bewusst), ein einziges globales
+  Element, das für jeden Benutzer gilt. Sie auf leer zu setzen ist das System-App-Muster, sie zu setzen
+  ist die Play-Installations-Fälschung.
+- **System-Apps, systemless.** Das Mounten einer installierten App als System-App kopiert sie in ein
+  Overlay-Modul unter `/data/adb/modules` mit dem richtigen SELinux-Kontext (optional `priv-app` mit
+  einer generierten Berechtigungs-Allowlist) und rührt `/system` nie an. Eine Verify-Aktion prüft jeden
+  Mount.
 - **Neustartfrei.** Ein eigenständiges WebUI-Modul mit nichts zu mounten: `customize.sh` kopiert es in das
   aktive Modulverzeichnis, sodass es in dem Moment funktioniert, in dem es geflasht wird.
 - **Flashlose Updates.** Die mitgelieferte **VDLU**-Engine aktualisiert das Modul, indem sie nur die

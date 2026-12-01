@@ -119,6 +119,13 @@ was. VDInstaller kan in plaats daarvan de bron als de Play Store presenteren.
   `/data/system/packages.xml` te bewerken. Dit is **ABX-bewust** (decoderen -> bewerken -> opnieuw
   coderen, met een byte-exacte back-up en een atomische wissel) en wordt **na de volgende herstart**
   toegepast, omdat de package manager `packages.xml` cachet.
+- **Spoof de bron van een geinstalleerde app**, laat een app die al geinstalleerd is Play-geinstalleerd
+  lijken, niet alleen tijdens de installatie. Kies de app, bevestig, en het herschrijft de installer en
+  initiator in `packages.xml` op dezelfde ABX-bewuste manier, met toepassing **na de volgende herstart**.
+  Een store-installer wordt geweigerd op een systeem-app, aangezien dat een verklikker zou zijn.
+- **Herstel de oorspronkelijke installatiebron**, bekijk een back-upgeschiedenis en herstel een gekozen
+  punt. De huidige `packages.xml` wordt eerst als snapshot vastgelegd, zodat elke wijziging omkeerbaar
+  is. Wordt toegepast na de volgende herstart.
 
 ### 6.2 Play Protect-pakketverifier
 
@@ -155,6 +162,20 @@ een schakelaar omzet die niets doet.
 Overweeg voor stealth om je root-manager en gevoelige apps met HMA-OSS te verbergen. VDInstaller **raakt
 je HMA-OSS-opzet nooit aan**, de hint is slechts een herinnering, je brengt de wijziging zelf aan in
 HMA-OSS.
+
+### 6.6 Systeem-apps
+
+VDInstaller kan een geinstalleerde app als **systeem-app** mounten zonder ooit `/system` aan te raken.
+Het kopieert de app naar een systemless overlay-module onder `/data/adb/modules`, labelt het met de
+juiste SELinux-context, en markeert het optioneel als **bevoorrecht** (`priv-app`) met een gegenereerde
+`privapp-permissions`-allowlist. De installatiebron wordt gewist naar het systeem-app-patroon (lege
+installer en initiator), zodat het er niet store-geinstalleerd uitziet, toegepast na de volgende
+herstart. De mount is systemless en omkeerbaar, het wordt actief op een ondersteunende manager of na de
+volgende herstart, en kan worden ontkoppeld.
+
+Een **Verify**-actie controleert elke mount, bevestigt de SELinux-context, dat de installatiebron
+afwezig is voor alle gebruikers, en dat een bevoorrechte app zijn allowlist draagt, zodat je kunt zien
+dat elke gemounte app binnen het systeem-app-patroon blijft.
 
 ## 7. VDInstaller aansturen vanuit een AI-assistent
 

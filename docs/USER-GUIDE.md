@@ -119,6 +119,13 @@ sideloaded. VDInstaller can present the source as the Play Store instead.
   `/data/system/packages.xml`. This is **ABX-aware** (decode -> edit -> re-encode, with a byte-exact
   backup and an atomic swap) and applies **after the next reboot**, because the package manager
   caches `packages.xml`.
+- **Spoof an installed app's source**, make an app that is already installed look Play-installed, not
+  only at install time. Pick the app, confirm, and it rewrites the installer and initiator in
+  `packages.xml` the same ABX-aware way, applying **after the next reboot**. A store installer is
+  refused on a system app, since it would be a tell.
+- **Restore the original install-source**, review a backup history and restore a chosen point. The
+  current `packages.xml` is snapshotted first, so every change is reversible. Applies after the next
+  reboot.
 
 ### 6.2 Play Protect package verifier
 
@@ -153,6 +160,19 @@ exists and never pretends to flip a switch that does nothing.
 
 For stealth, consider hiding your root manager and sensitive apps with HMA-OSS. VDInstaller **never
 touches your HMA-OSS setup**, the hint is only a reminder, you make the change yourself in HMA-OSS.
+
+### 6.6 System apps
+
+VDInstaller can mount an installed app as a **system app** without ever touching `/system`. It copies
+the app into a systemless overlay module under `/data/adb/modules`, labels it with the right SELinux
+context, and optionally marks it **privileged** (`priv-app`) with a generated `privapp-permissions`
+allowlist. Its install-source is cleared to the system-app pattern (empty installer and initiator), so
+it does not look store-installed, applied after the next reboot. The mount is systemless and
+reversible: it goes live on a supporting manager or after the next reboot, and can be unmounted.
+
+A **Verify** action audits every mount, confirming the SELinux context, that the install-source is
+absent for all users, and that a privileged app carries its allowlist, so you can see each mounted app
+stays within the system-app pattern.
 
 ## 7. Driving VDInstaller from an AI assistant
 

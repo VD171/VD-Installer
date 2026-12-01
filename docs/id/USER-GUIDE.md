@@ -120,6 +120,13 @@ di-sideload. VDInstaller dapat menampilkan sumbernya sebagai Play Store sebagai 
   dengan menyunting `/data/system/packages.xml`. Ini **ABX-aware** (dekode -> sunting -> enkode ulang,
   dengan cadangan byte-persis dan pertukaran atomik) dan berlaku **setelah reboot berikutnya**, karena
   pengelola paket menyimpan `packages.xml` dalam cache.
+- **Palsukan sumber aplikasi yang sudah terpasang**, buat aplikasi yang sudah terpasang tampak dipasang
+  lewat Play, bukan hanya saat pemasangan. Pilih aplikasinya, konfirmasi, dan ia menulis ulang installer
+  dan inisiator di `packages.xml` dengan cara ABX-aware yang sama, berlaku **setelah reboot berikutnya**.
+  Installer toko ditolak pada aplikasi sistem, karena itu akan menjadi petunjuk.
+- **Pulihkan sumber pemasangan asli**, tinjau riwayat cadangan dan pulihkan titik yang dipilih.
+  `packages.xml` saat ini di-snapshot terlebih dahulu, sehingga setiap perubahan dapat dibatalkan. Berlaku
+  setelah reboot berikutnya.
 
 ### 6.2 Verifikator paket Play Protect
 
@@ -156,6 +163,20 @@ melakukan apa-apa.
 Untuk stealth, pertimbangkan menyembunyikan pengelola root dan aplikasi sensitif Anda dengan HMA-OSS.
 VDInstaller **tidak pernah menyentuh pengaturan HMA-OSS Anda**, petunjuk ini hanya pengingat, perubahannya
 Anda lakukan sendiri di HMA-OSS.
+
+### 6.6 Aplikasi sistem
+
+VDInstaller dapat memuat (mount) aplikasi terpasang sebagai **aplikasi sistem** tanpa pernah menyentuh
+`/system`. Ia menyalin aplikasi ke sebuah modul overlay tanpa sistem (systemless) di bawah
+`/data/adb/modules`, memberinya konteks SELinux yang tepat, dan secara opsional menandainya **berhak
+istimewa** (`priv-app`) dengan daftar izin `privapp-permissions` yang dihasilkan. Sumber pemasangannya
+dikosongkan ke pola aplikasi sistem (installer dan inisiator kosong), sehingga ia tidak tampak dipasang
+dari toko, berlaku setelah reboot berikutnya. Mount ini tanpa sistem (systemless) dan dapat dibatalkan,
+ia aktif pada pengelola yang mendukung atau setelah reboot berikutnya, dan dapat dilepas (unmount).
+
+Tindakan **Verify** mengaudit setiap mount, memastikan konteks SELinux, bahwa sumber pemasangan tidak
+ada untuk semua pengguna, dan bahwa aplikasi berhak istimewa membawa daftar izinnya, sehingga Anda dapat
+melihat tiap aplikasi yang di-mount tetap berada dalam pola aplikasi sistem.
 
 ## 7. Mengendalikan VDInstaller dari asisten AI
 

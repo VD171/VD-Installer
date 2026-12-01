@@ -121,6 +121,14 @@ bildirir. VDInstaller bunun yerine kaynağı Play Store olarak gösterebilir.
   `installInitiator` ve `packageSource` ayarlar. Bu **ABX-farkındadır** (çöz -> düzenle -> yeniden
   kodla, byte düzeyinde tam bir yedek ve atomik bir takasla) ve paket yöneticisi `packages.xml`
   dosyasını önbelleğe aldığı için **bir sonraki yeniden başlatmadan sonra** uygulanır.
+- **Kurulu bir uygulamanın kaynağını taklit et**, zaten kurulu olan bir uygulamanın yalnızca kurulum
+  sırasında değil Play'den kurulmuş gibi görünmesini sağlar. Uygulamayı seçin, onaylayın ve
+  `packages.xml` içindeki kurucuyu ve başlatıcıyı aynı ABX-farkında şekilde yeniden yazar, **bir sonraki
+  yeniden başlatmadan sonra** uygulanır. Bir mağaza kurucusu, ele veren bir işaret olacağından bir sistem
+  uygulamasında reddedilir.
+- **Özgün kurulum kaynağını geri yükle**, bir yedek geçmişini inceler ve seçilen bir noktayı geri yükler.
+  Önce mevcut `packages.xml` anlık görüntüsü alınır, böylece her değişiklik geri alınabilir. Bir sonraki
+  yeniden başlatmadan sonra uygulanır.
 
 ### 6.2 Play Protect paket doğrulayıcısı
 
@@ -157,6 +165,20 @@ yapan ve dürüsttür**: gerçek bir düğme yalnızca varsa uygular ve hiçbir 
 Stealth için root yöneticinizi ve hassas uygulamalarınızı HMA-OSS ile gizlemeyi düşünün. VDInstaller
 **HMA-OSS kurulumunuza asla dokunmaz**, bu ipucu yalnızca bir hatırlatmadır, değişikliği HMA-OSS
 içinde kendiniz yaparsınız.
+
+### 6.6 Sistem uygulamaları
+
+VDInstaller, `/system` dosyasına hiç dokunmadan kurulu bir uygulamayı **sistem uygulaması** olarak
+bağlayabilir. Uygulamayı `/data/adb/modules` altındaki systemless bir kaplama modülüne kopyalar, doğru
+SELinux bağlamıyla etiketler ve isteğe bağlı olarak üretilmiş bir `privapp-permissions` izin listesiyle
+**ayrıcalıklı** (`priv-app`) olarak işaretler. Kurulum kaynağı sistem uygulaması desenine (boş kurucu ve
+başlatıcı) temizlenir, böylece mağazadan kurulmuş gibi görünmez, bir sonraki yeniden başlatmadan sonra
+uygulanır. Bağlama systemless ve geri alınabilirdir: destekleyen bir yöneticide veya bir sonraki yeniden
+başlatmadan sonra etkinleşir ve bağlantısı kaldırılabilir.
+
+Bir **Doğrula** eylemi her bağlamayı denetler, SELinux bağlamını, kurulum kaynağının tüm kullanıcılar
+için yok olduğunu ve ayrıcalıklı bir uygulamanın izin listesini taşıdığını doğrular, böylece her bağlı
+uygulamanın sistem uygulaması deseni içinde kaldığını görebilirsiniz.
 
 ## 7. VDInstaller'ı bir yapay zeka asistanıyla kullanma
 

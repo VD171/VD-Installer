@@ -113,6 +113,11 @@ Play Store。
 - **Also spoof the initiator**（默认开启）, 通过编辑 `/data/system/packages.xml` 设置 `installInitiator` 和
   `packageSource`。这是**支持 ABX 的**（解码 -> 编辑 -> 重新编码，带有逐字节精确的备份和一次原子交换），并在**下次
   重启之后**生效，因为包管理器会缓存 `packages.xml`。
+- **Spoof an installed app's source**, 让一个已经安装的应用看起来像是从 Play 安装的，而不仅是在安装时。选择该应用
+  并确认，它会以同样支持 ABX 的方式重写 `packages.xml` 中的 installer 和 initiator，并在**下次重启之后**生效。对系统
+  应用会拒绝设置商店安装程序，因为那会是一个破绽。
+- **Restore the original install-source**, 查看备份历史并恢复到选定的时间点。当前的 `packages.xml` 会先被快照，
+  因此每一次更改都可逆。在下次重启之后生效。
 
 ### 6.2 Play Protect 包验证器
 
@@ -143,6 +148,16 @@ Android 2026 的 Developer Verification 会在已认证设备上阻止安装来�
 
 为了隐身，考虑用 HMA-OSS 隐藏你的 root 管理器和敏感应用。VDInstaller **绝不触碰你的 HMA-OSS 设置**, 这个提示
 只是一个提醒；更改由你自己在 HMA-OSS 中进行。
+
+### 6.6 系统应用
+
+VDInstaller 可以把一个已安装的应用挂载为**系统应用**，而完全不触碰 `/system`。它把该应用复制到 `/data/adb/modules`
+下的一个无系统叠加模块中，为其打上正确的 SELinux 上下文，并可选地以生成的 `privapp-permissions` 允许列表将其标记为
+**特权**（`priv-app`）。它的安装来源会被清空为系统应用模式（空的 installer 和 initiator），因此看起来不像是从商店
+安装的，这在下次重启之后应用。该挂载是无系统且可逆的。它会在支持的管理器上或下次重启之后生效，并且可以被卸载。
+
+**Verify** 操作会审计每一个挂载，确认 SELinux 上下文、确认对所有用户而言安装来源都不存在，以及确认特权应用带有它的
+允许列表，这样你就能看到每个被挂载的应用都保持在系统应用模式之内。
 
 ## 7. 通过 AI 助手驱动 VDInstaller
 

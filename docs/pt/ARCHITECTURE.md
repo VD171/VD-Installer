@@ -49,7 +49,9 @@ WebUI (webroot/)                scripts/                         Android
   config, browse, scan) rodam inline, os longos (install, uninstall) destacam um worker e retornam um
   `opid`.
 - **`scripts/worker.sh`**, o motor de instalação destacado: os quatro modos de instalação, o botão do
-  verificador, a falsificação da origem de instalação e a API de sessão do gerenciador de pacotes. Ele
+  verificador, a falsificação da origem de instalação (no momento da instalação ou em um app já instalado),
+  a montagem de um app como app de sistema, a restauração da origem de instalação, e a API de sessão do
+  gerenciador de pacotes. Ele
   escreve o progresso em um arquivo que a WebUI consulta e sobrevive ao fechamento da WebUI (`setsid`, e
   escapa do congelador de apps).
 
@@ -63,6 +65,13 @@ WebUI (webroot/)                scripts/                         Android
 - **Ciente de ABX.** A falsificação do iniciador em `packages.xml` verifica o magic de XML binário
   `ABX\0`, decodifica, edita, recodifica, faz a ida e volta para validar, cria backup byte a byte e troca
   atomicamente, o arquivo ativo nunca é tocado a menos que cada passo passe.
+- **Origem de instalação uid-0-safe.** `pm set-installer` recusa um UID root, então o instalador e o
+  iniciador são escritos direto no `packages.xml` (ciente de ABX), um único elemento global que se aplica a
+  todos os usuários. Limpá-los para vazio é o padrão de app de sistema, defini-los é a falsificação de
+  instalação pela Play.
+- **Apps de sistema, systemless.** Montar um app instalado como app de sistema o copia para um módulo de
+  overlay em `/data/adb/modules` com o contexto SELinux correto (opcionalmente `priv-app` com uma allowlist
+  de permissões gerada) e nunca toca em `/system`. Uma ação **Verify** audita cada montagem.
 - **Sem reinicialização.** Um módulo WebUI autocontido sem nada para montar: `customize.sh` o copia para o
   diretório de módulos ativos, então funciona no momento em que é instalado por flash.
 - **Atualizações sem flash.** O motor **VDLU** embutido atualiza o módulo baixando apenas os arquivos

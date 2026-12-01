@@ -122,6 +122,14 @@ qu'elle a été chargée latéralement. VDInstaller peut présenter la source co
   en éditant `/data/system/packages.xml`. C'est **compatible ABX** (décoder -> éditer -> ré-encoder, avec
   une sauvegarde identique à l'octet près et un échange atomique) et s'applique **après le prochain
   redémarrage**, car le gestionnaire de paquets met `packages.xml` en cache.
+- **Falsifier la source d'une appli installée**, faire qu'une appli déjà installée paraisse installée
+  par Play, pas seulement au moment de l'installation. Choisissez l'appli, confirmez, et il réécrit
+  l'installateur et l'initiateur dans `packages.xml` de la même façon compatible ABX, s'appliquant
+  **après le prochain redémarrage**. Un installateur de boutique est refusé sur une appli système, car
+  ce serait un indice.
+- **Restaurer la source d'installation d'origine**, passez en revue un historique de sauvegardes et
+  restaurez un point choisi. Le `packages.xml` courant est capturé d'abord, de sorte que chaque
+  changement est réversible. S'applique après le prochain redémarrage.
 
 ### 6.2 Vérificateur de paquets de Play Protect
 
@@ -158,6 +166,21 @@ interrupteur qui ne fait rien.
 Pour la furtivité, envisagez de masquer votre gestionnaire de root et les applis sensibles avec HMA-OSS.
 VDInstaller **ne touche jamais à votre configuration HMA-OSS**, l'indication n'est qu'un rappel, vous
 faites le changement vous-même dans HMA-OSS.
+
+### 6.6 Applis système
+
+VDInstaller peut monter une appli installée en tant qu'**appli système** sans jamais toucher à
+`/system`. Il copie l'appli dans un module overlay systemless sous `/data/adb/modules`, l'étiquette avec
+le bon contexte SELinux, et la marque facultativement comme **privilégiée** (`priv-app`) avec une liste
+d'autorisations `privapp-permissions` générée. Sa source d'installation est remise au motif d'appli
+système (installateur et initiateur vides), de sorte qu'elle ne paraît pas installée depuis une
+boutique, appliqué après le prochain redémarrage. Le montage est systemless et réversible, il devient
+actif sur un gestionnaire compatible ou après le prochain redémarrage, et peut être démonté.
+
+Une action **Verify** audite chaque montage, confirmant le contexte SELinux, que la source
+d'installation est absente pour tous les utilisateurs, et qu'une appli privilégiée porte sa liste
+d'autorisations, de sorte que vous pouvez voir que chaque appli montée reste dans le motif d'appli
+système.
 
 ## 7. Piloter VDInstaller depuis un assistant IA
 

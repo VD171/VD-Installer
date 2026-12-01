@@ -49,7 +49,9 @@ WebUI (webroot/)                scripts/                         Android
   browse, scan) draaien inline, lange (install, uninstall) koppelen een worker los en geven een `opid`
   terug.
 - **`scripts/worker.sh`**, de losgekoppelde installatie-engine: de vier installatiemodi, de
-  verifier-schakelaar, de installatiebron-spoof, en de sessie-API van de package manager. Het schrijft
+  verifier-schakelaar, de installatiebron-spoof (tijdens de installatie of op een al geinstalleerde app),
+  het mounten van een app als systeem-app, het herstellen van de installatiebron, en de sessie-API van de
+  package manager. Het schrijft
   voortgang naar een bestand dat de WebUI pollt, en overleeft het sluiten van de WebUI (`setsid`, en het
   ontsnapt aan de app-freezer).
 
@@ -62,6 +64,14 @@ WebUI (webroot/)                scripts/                         Android
 - **ABX-bewust.** De `packages.xml`-initiator-spoof controleert op de `ABX\0` binaire-XML-magic,
   decodeert, bewerkt, hercodeert, doet een round-trip ter validatie, maakt een byte-exacte back-up en
   wisselt atomisch, het live bestand wordt nooit aangeraakt tenzij elke stap slaagt.
+- **uid-0-veilige installatiebron.** `pm set-installer` weigert een root-UID, dus de installer en
+  initiator worden rechtstreeks in `packages.xml` geschreven (ABX-bewust), een enkel globaal element dat
+  voor elke gebruiker geldt. Ze leegmaken is het systeem-app-patroon, ze instellen is de
+  Play-installatie-spoof.
+- **Systeem-apps, systemless.** Het mounten van een geinstalleerde app als systeem-app kopieert het naar
+  een overlay-module onder `/data/adb/modules` met de juiste SELinux-context (optioneel `priv-app` met
+  een gegenereerde permissie-allowlist) en raakt `/system` nooit aan. Een Verify-actie controleert elke
+  mount.
 - **Herstartvrij.** Een zelfstandige WebUI-module met niets om te mounten: `customize.sh` kopieert het in
   de actieve modulesmap zodat het werkt op het moment dat het geflasht wordt.
 - **Flashless updates.** De meegeleverde **VDLU**-engine werkt de module bij door alleen de gewijzigde,

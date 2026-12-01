@@ -48,7 +48,8 @@ WebUI (webroot/)                scripts/                         Android
 - **`scripts/helper.sh`**, hợp đồng WebUI: một dòng JSON mỗi lệnh gọi. Các verb ngắn (version, config,
   browse, scan) chạy trực tiếp, các verb dài (install, uninstall) tách một worker và trả về một `opid`.
 - **`scripts/worker.sh`**, engine cài đặt tách rời: bốn chế độ cài đặt, công tắc trình xác minh, việc
-  giả mạo nguồn cài đặt, và API phiên của trình quản lý gói. Nó ghi tiến trình vào một tập tin mà WebUI
+  giả mạo nguồn cài đặt (vào lúc cài đặt hoặc trên một ứng dụng đã được cài), mount một ứng dụng làm ứng
+  dụng hệ thống, khôi phục nguồn cài đặt, và API phiên của trình quản lý gói. Nó ghi tiến trình vào một tập tin mà WebUI
   thăm dò, và tồn tại khi WebUI bị đóng (`setsid`, và nó thoát khỏi bộ đóng băng ứng dụng).
 
 ## Những điểm chính
@@ -60,6 +61,13 @@ WebUI (webroot/)                scripts/                         Android
 - **Nhận biết ABX.** Việc giả mạo trình khởi tạo trong `packages.xml` kiểm tra số kỳ diệu XML nhị phân
   `ABX\0`, giải mã, chỉnh sửa, mã hóa lại, đi vòng để xác thực, sao lưu chính xác từng byte và hoán đổi
   nguyên tử, tập tin đang hoạt động không bao giờ bị đụng đến trừ khi mọi bước đều qua.
+- **Nguồn cài đặt an toàn với uid-0.** `pm set-installer` từ chối một UID root, nên trình cài đặt và trình
+  khởi tạo được ghi thẳng vào `packages.xml` (nhận biết ABX), một phần tử toàn cục áp dụng cho mọi người
+  dùng. Xóa chúng về rỗng là mẫu ứng dụng hệ thống, đặt chúng là việc giả mạo cài đặt Play.
+- **Ứng dụng hệ thống, không cần hệ thống.** Việc mount một ứng dụng đã cài làm ứng dụng hệ thống sao chép
+  nó vào một mô-đun overlay dưới `/data/adb/modules` với ngữ cảnh SELinux đúng (tùy chọn `priv-app` với
+  một danh sách cho phép quyền được tạo ra) và không bao giờ đụng đến `/system`. Một hành động Verify kiểm
+  tra mỗi mount.
 - **Không cần khởi động lại.** Một mô-đun WebUI khép kín không có gì để mount: `customize.sh` sao chép
   nó vào thư mục mô-đun đang hoạt động nên nó hoạt động ngay khoảnh khắc được flash.
 - **Cập nhật không cần flash.** Engine **VDLU** đi kèm cập nhật mô-đun bằng cách chỉ tải về các tập tin

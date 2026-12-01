@@ -119,6 +119,12 @@ VDInstaller může místo toho prezentovat zdroj jako Play Store.
   `packageSource` úpravou `/data/system/packages.xml`. Toto je **ABX-aware** (dekódovat -> upravit ->
   znovu zakódovat, se zálohou přesně po bajtech a atomickou výměnou) a platí **po příštím restartu**,
   protože správce balíčků `packages.xml` kešuje.
+- **Podvrhnout zdroj instalace nainstalované aplikace**, aby aplikace, která už je nainstalovaná,
+  vypadala jako nainstalovaná z Play, nejen v okamžiku instalace. Vyberte aplikaci, potvrďte a přepíše
+  instalátora a iniciátora v `packages.xml` stejným ABX-aware způsobem, což platí **po příštím
+  restartu**. Instalátor z obchodu je u systémové aplikace odmítnut, protože by to bylo prozrazení.
+- **Obnovit původní zdroj instalace**, projděte historii záloh a obnovte zvolený bod. Aktuální
+  `packages.xml` se nejprve uloží jako snímek, takže každá změna je vratná. Platí po příštím restartu.
 
 ### 6.2 Verifikátor balíčků Play Protect
 
@@ -153,6 +159,20 @@ tehdy, pokud nějaký existuje, a nikdy nepředstírá přepnutí přepínače, 
 
 Pro stealth zvažte skrytí svého root manageru a citlivých aplikací pomocí HMA-OSS. VDInstaller **nikdy
 nesahá na vaše nastavení HMA-OSS**, nápověda je jen připomínka, změnu provedete sami v HMA-OSS.
+
+### 6.6 Systémové aplikace
+
+VDInstaller dokáže namountovat nainstalovanou aplikaci jako **systémovou aplikaci**, aniž by se kdy
+dotkl `/system`. Zkopíruje aplikaci do systemless overlay modulu v `/data/adb/modules`, označí ji
+správným SELinux kontextem a volitelně ji označí jako **privilegovanou** (`priv-app`) s vygenerovaným
+seznamem povolených `privapp-permissions`. Její zdroj instalace se vyčistí na vzor systémové aplikace
+(prázdný instalátor a iniciátor), takže nevypadá nainstalovaně z obchodu, což se použije po příštím
+restartu. Mount je systemless a vratný: aktivuje se na manageru, který to podporuje, nebo po příštím
+restartu, a lze jej odpojit.
+
+Akce **Verify** audituje každý mount, potvrzuje SELinux kontext, že zdroj instalace chybí pro všechny
+uživatele a že privilegovaná aplikace nese svůj seznam povolených, takže vidíte, že každá namountovaná
+aplikace zůstává v rámci vzoru systémové aplikace.
 
 ## 7. Ovládání VDInstaller z AI asistenta
 

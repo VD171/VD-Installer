@@ -49,8 +49,9 @@ WebUI (webroot/)                scripts/                         Android
   (version, config, browse, scan) se ejecutan en línea, los largos (install, uninstall) desacoplan un
   worker y devuelven un `opid`.
 - **`scripts/worker.sh`**, el motor de instalación desacoplado: los cuatro modos de instalación, el
-  interruptor del verificador, el falseo del origen de instalación y la API de sesión del gestor de
-  paquetes. Escribe el progreso en un archivo que la WebUI consulta, y sobrevive al cierre de la WebUI
+  interruptor del verificador, el falseo del origen de instalación (en el momento de la instalación o en una
+  app ya instalada), el montaje de una app como app del sistema, la restauración del origen de instalación,
+  y la API de sesión del gestor de paquetes. Escribe el progreso en un archivo que la WebUI consulta, y sobrevive al cierre de la WebUI
   (`setsid`, y escapa del congelador de apps).
 
 ## Puntos clave
@@ -63,6 +64,13 @@ WebUI (webroot/)                scripts/                         Android
 - **Compatible con ABX.** El falseo del iniciador en `packages.xml` comprueba el número mágico de
   XML binario `ABX\0`, decodifica, edita, re-codifica, hace un round-trip para validar, respalda byte a
   byte e intercambia de forma atómica, el archivo en vivo nunca se toca a menos que cada paso pase.
+- **Origen de instalación uid-0-safe.** `pm set-installer` rechaza un UID root, así que el instalador y el
+  iniciador se escriben directamente en `packages.xml` (compatible con ABX), un único elemento global que se
+  aplica a cada usuario. Limpiarlos a vacío es el patrón de app del sistema, establecerlos es el falseo de
+  instalación desde Play.
+- **Apps del sistema, systemless.** Montar una app instalada como app del sistema la copia en un módulo de
+  superposición bajo `/data/adb/modules` con el contexto SELinux correcto (opcionalmente `priv-app` con una
+  allowlist de permisos generada) y nunca toca `/system`. Una acción **Verify** audita cada montaje.
 - **Sin reinicio.** Un módulo WebUI autónomo sin nada que montar: `customize.sh` lo copia en el
   directorio de módulos activos para que funcione en el momento en que se flashea.
 - **Actualizaciones sin flasheo.** El motor **VDLU** incluido actualiza el módulo descargando solo los

@@ -49,7 +49,8 @@ WebUI (webroot/)                scripts/                         Android
   browse, scan) berjalan inline, yang panjang (install, uninstall) memisahkan sebuah worker dan
   mengembalikan `opid`.
 - **`scripts/worker.sh`**, mesin pemasangan terpisah: keempat mode pemasangan, sakelar verifikator,
-  pemalsuan sumber pemasangan, dan API sesi pengelola paket. Ia menulis progres ke sebuah berkas yang
+  pemalsuan sumber pemasangan (saat pemasangan atau pada aplikasi yang sudah terpasang), memuat sebuah
+  aplikasi sebagai aplikasi sistem, memulihkan sumber pemasangan, dan API sesi pengelola paket. Ia menulis progres ke sebuah berkas yang
   dipantau WebUI, dan bertahan meski WebUI ditutup (`setsid`, dan ia lolos dari pembeku aplikasi).
 
 ## Poin penting
@@ -61,6 +62,13 @@ WebUI (webroot/)                scripts/                         Android
 - **ABX-aware.** Pemalsuan inisiator di `packages.xml` memeriksa magic XML biner `ABX\0`, mendekode,
   menyunting, mengenkode ulang, melakukan round-trip untuk validasi, mencadangkan byte-persis dan menukar
   secara atomik, berkas yang hidup tidak pernah disentuh kecuali setiap langkah berhasil.
+- **Sumber pemasangan aman-uid-0.** `pm set-installer` menolak UID root, jadi installer dan inisiator
+  ditulis langsung ke `packages.xml` (ABX-aware), satu elemen global yang berlaku untuk setiap pengguna.
+  Mengosongkannya adalah pola aplikasi sistem, menyetelnya adalah pemalsuan pemasangan Play.
+- **Aplikasi sistem, tanpa sistem (systemless).** Memuat aplikasi terpasang sebagai aplikasi sistem
+  menyalinnya ke sebuah modul overlay di bawah `/data/adb/modules` dengan konteks SELinux yang tepat
+  (secara opsional `priv-app` dengan daftar izin yang dihasilkan) dan tidak pernah menyentuh `/system`.
+  Tindakan Verify mengaudit setiap mount.
 - **Tanpa reboot.** Modul WebUI mandiri tanpa ada yang perlu dimuat (mount): `customize.sh` menyalinnya ke
   direktori modul aktif sehingga ia bekerja pada saat ia dipasang.
 - **Pembaruan tanpa flash.** Mesin **VDLU** bawaan memperbarui modul dengan mengunduh hanya berkas yang

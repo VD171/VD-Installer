@@ -120,6 +120,14 @@ Play Store.
   poprzez edycję `/data/system/packages.xml`. Jest to **świadome ABX** (dekoduj -> edytuj -> zakoduj
   ponownie, z kopią zapasową co do bajtu i atomową podmianą) i działa **po następnym restarcie**,
   ponieważ menedżer pakietów buforuje `packages.xml`.
+- **Spoof an installed app's source**, spraw, by aplikacja, która jest już zainstalowana, wyglądała na
+  zainstalowaną z Play, a nie tylko w chwili instalacji. Wybierz aplikację, potwierdź, a przepisze
+  instalatora i inicjatora w `packages.xml` w ten sam, świadomy ABX sposób, co działa **po następnym
+  restarcie**. Instalator sklepu jest odrzucany na aplikacji systemowej, ponieważ byłby zdradliwym
+  sygnałem.
+- **Restore the original install-source**, przejrzyj historię kopii zapasowych i przywróć wybrany
+  punkt. Bieżący `packages.xml` jest najpierw zapisywany jako migawka, więc każda zmiana jest
+  odwracalna. Działa po następnym restarcie.
 
 ### 6.2 Weryfikator pakietów Play Protect
 
@@ -156,6 +164,20 @@ istnieje, i nigdy nie udaje, że przełącza coś, co nic nie robi.
 Dla trybu stealth rozważ ukrycie menedżera root i wrażliwych aplikacji za pomocą HMA-OSS. VDInstaller
 **nigdy nie dotyka twojej konfiguracji HMA-OSS**, wskazówka jest tylko przypomnieniem, zmianę
 wprowadzasz sam w HMA-OSS.
+
+### 6.6 Aplikacje systemowe
+
+VDInstaller może zamontować zainstalowaną aplikację jako **aplikację systemową**, nigdy nie dotykając
+`/system`. Kopiuje aplikację do bezsystemowego modułu nakładki w `/data/adb/modules`, oznacza ją
+właściwym kontekstem SELinux i opcjonalnie oznacza ją jako **uprzywilejowaną** (`priv-app`) z
+wygenerowaną listą dozwolonych `privapp-permissions`. Jej źródło instalacji jest czyszczone do wzorca
+aplikacji systemowej (pusty instalator i inicjator), więc nie wygląda na zainstalowaną ze sklepu, co
+jest stosowane po następnym restarcie. Montowanie jest bezsystemowe i odwracalne: staje się aktywne w
+menedżerze, który to obsługuje, lub po następnym restarcie, i można je odmontować.
+
+Akcja **Verify** audytuje każde zamontowanie, potwierdzając kontekst SELinux, że źródło instalacji jest
+nieobecne dla wszystkich użytkowników oraz że uprzywilejowana aplikacja niesie swoją listę dozwolonych,
+dzięki czemu widzisz, że każda zamontowana aplikacja pozostaje w ramach wzorca aplikacji systemowej.
 
 ## 7. Sterowanie VDInstaller z asystenta AI
 

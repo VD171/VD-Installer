@@ -119,6 +119,13 @@ VDInstaller pode apresentar a origem como a Play Store em vez disso.
   `/data/system/packages.xml`. Isso é **ciente de ABX** (decodifica -> edita -> recodifica, com um backup
   byte a byte e uma troca atômica) e aplica-se **após a próxima reinicialização**, porque o gerenciador de
   pacotes mantém `packages.xml` em cache.
+- **Spoof an installed app's source**, faz um app que já está instalado parecer instalado pela Play, não
+  apenas no momento da instalação. Escolha o app, confirme, e ele reescreve o instalador e o iniciador em
+  `packages.xml` da mesma forma ciente de ABX, aplicando-se **após a próxima reinicialização**. Um
+  instalador de loja é recusado em um app de sistema, pois seria uma pista.
+- **Restore the original install-source**, revise um histórico de backups e restaure um ponto escolhido. O
+  `packages.xml` atual é capturado em snapshot primeiro, então toda mudança é reversível. Aplica-se após a
+  próxima reinicialização.
 
 ### 6.2 Verificador de pacotes do Play Protect
 
@@ -155,6 +162,19 @@ faz nada.
 Para furtividade, considere ocultar seu gerenciador de root e apps sensíveis com o HMA-OSS. O VDInstaller
 **nunca mexe na sua configuração do HMA-OSS**, a dica é apenas um lembrete, você mesmo faz a mudança no
 HMA-OSS.
+
+### 6.6 Apps de sistema
+
+O VDInstaller pode montar um app instalado como **app de sistema** sem nunca tocar em `/system`. Ele copia
+o app para um módulo de overlay systemless em `/data/adb/modules`, rotula-o com o contexto SELinux correto
+e, opcionalmente, marca-o como **privilegiado** (`priv-app`) com uma allowlist `privapp-permissions` gerada.
+Sua origem de instalação é limpa para o padrão de app de sistema (instalador e iniciador vazios), então não
+parece instalado por loja, aplicado após a próxima reinicialização. A montagem é systemless e reversível:
+entra em vigor em um gerenciador compatível ou após a próxima reinicialização, e pode ser desmontada.
+
+Uma ação **Verify** audita cada montagem, confirmando o contexto SELinux, que a origem de instalação está
+ausente para todos os usuários e que um app privilegiado carrega sua allowlist, para que você possa ver que
+cada app montado permanece dentro do padrão de app de sistema.
 
 ## 7. Controlando o VDInstaller a partir de um assistente de IA
 

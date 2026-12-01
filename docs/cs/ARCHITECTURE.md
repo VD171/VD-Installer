@@ -48,7 +48,8 @@ WebUI (webroot/)                scripts/                         Android
 - **`scripts/helper.sh`**, WebUI smlouva: jeden JSON řádek na volání. Krátká slovesa (version, config,
   browse, scan) běží inline, dlouhá (install, uninstall) oddělí workera a vrátí `opid`.
 - **`scripts/worker.sh`**, oddělený instalační engine: čtyři instalační režimy, přepínač verifikátoru,
-  podvrh zdroje instalace a session API správce balíčků. Zapisuje průběh do souboru, který WebUI dotazuje,
+  podvrh zdroje instalace (v čase instalace nebo na již nainstalované aplikaci), mountování aplikace jako
+  systémové aplikace, obnovení zdroje instalace, a session API správce balíčků. Zapisuje průběh do souboru, který WebUI dotazuje,
   a přežije zavření WebUI (`setsid`, a uniká zmrazovači aplikací).
 
 ## Klíčové body
@@ -61,6 +62,14 @@ WebUI (webroot/)                scripts/                         Android
 - **ABX-aware.** Podvrh iniciátora v `packages.xml` kontroluje binární XML magic `ABX\0`, dekóduje,
   upravuje, znovu zakóduje, provede round-trip pro ověření, zálohuje přesně po bajtech a vymění atomicky;
   živý soubor se nikdy nedotkne, pokud neprojde každý krok.
+- **Zdroj instalace bezpečný pro uid 0.** `pm set-installer` odmítá root UID, takže instalátor a
+  iniciátor se zapisují přímo do `packages.xml` (ABX-aware), jeden globální prvek, který platí pro
+  každého uživatele. Vyčištění na prázdné je vzor systémové aplikace, nastavení je podvrh instalace z
+  Play.
+- **Systémové aplikace, systemless.** Namountování nainstalované aplikace jako systémové aplikace ji
+  zkopíruje do overlay modulu v `/data/adb/modules` se správným SELinux kontextem (volitelně `priv-app`
+  s vygenerovaným seznamem povolených oprávnění) a nikdy se nedotkne `/system`. Akce Verify audituje
+  každý mount.
 - **Bez restartu.** Soběstačný WebUI modul, u kterého není co mountovat: `customize.sh` jej zkopíruje do
   adresáře aktivních modulů, takže funguje v okamžiku, kdy je flashnut.
 - **Flashless aktualizace.** Přibalený engine **VDLU** aktualizuje modul stažením pouze změněných,

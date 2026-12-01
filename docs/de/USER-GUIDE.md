@@ -121,6 +121,13 @@ dass sie per Sideload installiert wurde. VDInstaller kann die Quelle stattdessen
   Bearbeiten von `/data/system/packages.xml`. Dies ist **ABX-bewusst** (dekodieren -> bearbeiten ->
   erneut kodieren, mit einem byte-genauen Backup und einem atomaren Austausch) und gilt **nach dem
   nächsten Neustart**, weil der Package-Manager `packages.xml` zwischenspeichert.
+- **Die Quelle einer installierten App fälschen**, eine bereits installierte App Play-installiert
+  aussehen lassen, nicht nur zum Installationszeitpunkt. Wähle die App, bestätige, und es schreibt den
+  Installer und Initiator in `packages.xml` auf dieselbe ABX-bewusste Weise um, wirksam **nach dem
+  nächsten Neustart**. Ein Store-Installer wird bei einer System-App abgelehnt, da er ein Verräter wäre.
+- **Die ursprüngliche Installationsquelle wiederherstellen**, einen Backup-Verlauf durchsehen und einen
+  gewählten Punkt wiederherstellen. Die aktuelle `packages.xml` wird zuerst als Snapshot gesichert,
+  sodass jede Änderung umkehrbar ist. Gilt nach dem nächsten Neustart.
 
 ### 6.2 Play Protect Paket-Verifizierer
 
@@ -157,6 +164,20 @@ täuscht nie vor, einen Schalter umzulegen, der nichts bewirkt.
 Für Stealth kannst du in Betracht ziehen, deinen Root-Manager und sensible Apps mit HMA-OSS zu
 verstecken. VDInstaller **rührt deine HMA-OSS-Einrichtung niemals an**, der Hinweis ist nur eine
 Erinnerung, die Änderung nimmst du selbst in HMA-OSS vor.
+
+### 6.6 System-Apps
+
+VDInstaller kann eine installierte App als **System-App** mounten, ohne jemals `/system` anzurühren. Es
+kopiert die App in ein systemless Overlay-Modul unter `/data/adb/modules`, kennzeichnet sie mit dem
+richtigen SELinux-Kontext und markiert sie optional als **privilegiert** (`priv-app`) mit einer
+generierten `privapp-permissions`-Allowlist. Ihre Installationsquelle wird auf das System-App-Muster
+geleert (leerer Installer und Initiator), sodass sie nicht store-installiert aussieht, wirksam nach dem
+nächsten Neustart. Der Mount ist systemless und umkehrbar, er wird auf einem unterstützenden Manager
+oder nach dem nächsten Neustart aktiv und kann ausgehängt werden.
+
+Eine **Verify**-Aktion prüft jeden Mount, bestätigt den SELinux-Kontext, dass die Installationsquelle
+für alle Benutzer fehlt, und dass eine privilegierte App ihre Allowlist trägt, sodass du sehen kannst,
+dass jede gemountete App innerhalb des System-App-Musters bleibt.
 
 ## 7. VDInstaller über einen KI-Assistenten steuern
 

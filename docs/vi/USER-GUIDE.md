@@ -121,6 +121,13 @@ sideload. VDInstaller có thể trình bày nguồn là Play Store thay vào đ�
   chỉnh sửa `/data/system/packages.xml`. Việc này **nhận biết ABX** (giải mã -> chỉnh sửa -> mã hóa
   lại, với một bản sao lưu chính xác từng byte và một lần hoán đổi nguyên tử) và áp dụng **sau lần khởi
   động lại kế tiếp**, vì trình quản lý gói lưu cache `packages.xml`.
+- **Spoof an installed app's source**, làm cho một ứng dụng đã được cài trông như được cài từ Play, không
+  chỉ vào lúc cài đặt. Chọn ứng dụng, xác nhận, và nó ghi lại trình cài đặt và trình khởi tạo trong
+  `packages.xml` theo cùng cách nhận biết ABX, áp dụng **sau lần khởi động lại kế tiếp**. Một trình cài
+  đặt cửa hàng bị từ chối trên ứng dụng hệ thống, vì nó sẽ là một dấu hiệu lộ.
+- **Restore the original install-source**, xem lại lịch sử sao lưu và khôi phục một điểm đã chọn.
+  `packages.xml` hiện tại được chụp ảnh (snapshot) trước, nên mọi thay đổi đều có thể đảo ngược. Áp dụng
+  sau lần khởi động lại kế tiếp.
 
 ### 6.2 Trình xác minh gói của Play Protect
 
@@ -157,6 +164,20 @@ bật một công tắc chẳng làm gì.
 Để ẩn danh, hãy cân nhắc ẩn trình quản lý root và các ứng dụng nhạy cảm của bạn bằng HMA-OSS.
 VDInstaller **không bao giờ đụng đến thiết lập HMA-OSS của bạn**, gợi ý chỉ là một lời nhắc, bạn tự
 thực hiện thay đổi đó trong HMA-OSS.
+
+### 6.6 Ứng dụng hệ thống
+
+VDInstaller có thể mount một ứng dụng đã cài làm **ứng dụng hệ thống** mà không bao giờ đụng đến `/system`.
+Nó sao chép ứng dụng vào một mô-đun overlay không cần hệ thống (systemless) dưới `/data/adb/modules`, gán
+cho nó ngữ cảnh SELinux đúng, và tùy chọn đánh dấu nó **có đặc quyền** (`priv-app`) với một danh sách cho
+phép `privapp-permissions` được tạo ra. Nguồn cài đặt của nó được xóa về mẫu ứng dụng hệ thống (trình cài
+đặt và trình khởi tạo rỗng), nên nó không trông như được cài từ cửa hàng, áp dụng sau lần khởi động lại kế
+tiếp. Việc mount là không cần hệ thống (systemless) và có thể đảo ngược, nó hoạt động trên một trình quản
+lý hỗ trợ hoặc sau lần khởi động lại kế tiếp, và có thể được unmount.
+
+Hành động **Verify** kiểm tra mọi mount, xác nhận ngữ cảnh SELinux, rằng nguồn cài đặt vắng mặt đối với
+mọi người dùng, và rằng một ứng dụng có đặc quyền mang theo danh sách cho phép của nó, nên bạn có thể thấy
+mỗi ứng dụng được mount vẫn nằm trong mẫu ứng dụng hệ thống.
 
 ## 7. Điều khiển VDInstaller từ trợ lý AI
 

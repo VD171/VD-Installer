@@ -48,7 +48,9 @@ WebUI (webroot/)                scripts/                         Android
 - **`scripts/helper.sh`**, WebUI-kontraktet: en JSON-rad per anrop. Korta verb (version, config,
   browse, scan) körs inline, långa (install, uninstall) frikopplar en worker och returnerar ett `opid`.
 - **`scripts/worker.sh`**, den frikopplade installationsmotorn: de fyra installationslägena,
-  verifierarväxeln, installationskälleförfalskningen och pakethanterarens sessions-API. Den skriver
+  verifierarväxeln, installationskälleförfalskningen (vid installationstillfället eller på en redan
+  installerad app), montering av en app som systemapp, återställning av installationskällan och
+  pakethanterarens sessions-API. Den skriver
   förlopp till en fil som WebUI pollar, och överlever att WebUI stängs (`setsid`, och den undgår
   appfrysaren).
 
@@ -62,6 +64,13 @@ WebUI (webroot/)                scripts/                         Android
 - **ABX-medveten.** Initiator-förfalskningen i `packages.xml` kontrollerar efter den binära XML-
   magin `ABX\0`, avkodar, redigerar, omkodar, går tur och retur för att validera, säkerhetskopierar
   byte-exakt och växlar atomärt, den aktiva filen rörs aldrig om inte varje steg lyckas.
+- **uid-0-säker installationskälla.** `pm set-installer` nekar en root-UID, så installeraren och
+  initiatorn skrivs rakt in i `packages.xml` (ABX-medvetet), ett globalt element som gäller för varje
+  användare. Att rensa dem till tomma är systemapp-mönstret, att sätta dem är
+  Play-installationsförfalskningen.
+- **Systemappar, systemlöst.** Att montera en installerad app som systemapp kopierar den till en
+  overlay-modul under `/data/adb/modules` med rätt SELinux-kontext (valfritt `priv-app` med en genererad
+  behörighetstillåtelselista) och rör aldrig `/system`. En Verify-åtgärd granskar varje montering.
 - **Omstartsfri.** En fristående WebUI-modul utan något att montera: `customize.sh` kopierar in den i
   den aktiva modulkatalogen så att den fungerar i samma ögonblick den flashas.
 - **Flashlösa uppdateringar.** Den medföljande **VDLU**-motorn uppdaterar modulen genom att bara

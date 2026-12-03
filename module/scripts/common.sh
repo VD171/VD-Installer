@@ -28,6 +28,7 @@ STATE=/data/adb/vdinstaller
 LOGS="$STATE/logs"
 STAGING="$STATE/staging"
 CONFIG="$STATE/config.json"
+STAGEREG="$STATE/.staging"
 
 # --- resolve ABI and bundled-binary PATH --------------------------------
 abi="$(getprop ro.product.cpu.abi)"
@@ -64,6 +65,32 @@ ok()   { printf '{"ok":true,%s}\n'  "$1"; }
 err()  { printf '{"ok":false,"code":"%s","message":"%s"}\n' "$1" "$(jstr "$2")"; }
 jget() { printf '%s' "$1" | "$JQ" -r "$2" 2>/dev/null; }
 cfg()  { "$JQ" -r "$1 // empty" "$CONFIG" 2>/dev/null; }
+valid_pkg() { case "$1" in ''|null|.*|*.|*..*|*[!A-Za-z0-9._]*) return 1 ;; *.*) return 0 ;; *) return 1 ;; esac; }
+SMMOD=/data/adb/modules/vdsysmount
+_sysmount_seed() {
+  [ -f "$SMMOD/module.prop" ] && return 0
+  mkdir -p "$SMMOD"
+  printf 'id=vdsysmount\nname=System app mounts\nversion=v1.0\nversionCode=1\nauthor=VD\ndescription=Systemless system-app mounts. Never changes the real /system partition.\n' > "$SMMOD/module.prop"
+}
+_sysmount_meta() {
+  mkdir -p "$SMMOD/.vdmeta/$1" 2>/dev/null
+  printf 'by=vdinstaller\nts=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$SMMOD/.vdmeta/$1/$2" 2>/dev/null
+}
+_sysmount_prune_if_empty() {
+  [ -d "$SMMOD" ] || return 0
+  for _spd in "$SMMOD"/system/app/* "$SMMOD"/system/priv-app/*; do [ -d "$_spd" ] && return 0; done
+  rm -rf "$SMMOD"; audit "sysmount-prune removed vdsysmount"; return 1
+}
+# Already mounted? echo "<by> <sub>" and return 0 if <pkg> has a .vdmeta marker (either sub), else 1.
+# by = the tool that mounted it (vdinstaller or vdbackup); the collision guard warns before a re-mount.
+_sysmount_collision() {   # <pkg>
+  for _csub in app priv-app; do
+    [ -f "$SMMOD/.vdmeta/$_csub/$1" ] || continue
+    _cby="$(sed -n 's/^by=//p' "$SMMOD/.vdmeta/$_csub/$1" 2>/dev/null)"; [ -n "$_cby" ] || _cby=unknown
+    printf '%s %s' "$_cby" "$_csub"; return 0
+  done
+  return 1
+}
 new_opid() { printf 'op-%s-%s' "$(date +%s)" "$$"; }
 audit() { printf '{"ts":"%s","msg":"%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(jstr "$1")" >> "$LOGS/audit.jsonl" 2>/dev/null; }
 # Keep only the newest <keep> *.bak in <dir>; prune the rest (XML backups accumulate otherwise).
@@ -71,6 +98,20 @@ prune_backups() {   # <dir> <keep>
   _pk="${2:-10}"
   ls -1t "$1"/*.bak 2>/dev/null | tail -n +"$((_pk+1))" | while IFS= read -r _f; do rm -f "$_f"; done
 }
+
+# Opaque, fully random /data/local/tmp staging. A fixed name is a learnable tell and /data/local/tmp is
+# syscall-readable user-side, so the dir name is never constant. A dotless marker is registered under the
+# root-only registry BEFORE the mkdir, so a boot-sweep reclaims the dir even after a crash between the two.
+_stage_new() {
+  mkdir -p "$STAGEREG" 2>/dev/null; chmod 700 "$STAGEREG" 2>/dev/null
+  _tok="$(tr -dc 'a-z0-9' </dev/urandom | head -c "$((6 + RANDOM % 13))")"
+  [ -n "$_tok" ] || return 1
+  : > "$STAGEREG/$_tok" 2>/dev/null
+  _sp="/data/local/tmp/.$_tok"; rm -rf "$_sp" 2>/dev/null
+  mkdir -p "$_sp" 2>/dev/null || { rm -f "$STAGEREG/$_tok" 2>/dev/null; return 1; }
+  printf '%s' "$_sp"
+}
+_stage_free() { [ -n "$1" ] || return 0; rm -rf "$1" 2>/dev/null; rm -f "$STAGEREG/${1##*/.}" 2>/dev/null; }
 
 # --- ABX-aware system-XML editing (SSAID, packages.xml, netpolicy ...) ---
 # HARD house rule: EVERY Android XML the module touches is checked for ABX (ABX\0 magic) and

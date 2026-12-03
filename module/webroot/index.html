@@ -72,7 +72,7 @@
 
         <label class="field" id="path-label" data-i18n="lbl_path_file">APK path</label>
         <div class="row">
-          <input type="text" id="path" data-i18n-ph="ph_path_file" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <input type="text" id="path" data-i18n-ph="ph_path_file" autocomplete="off" autocapitalize="none" spellcheck="false" readonly>
           <button class="btn sec" id="browse-btn" data-i18n="btn_browse">Browse</button>
         </div>
         <div id="scan-out" class="muted" style="font-size:12px;margin-top:6px;"></div>
@@ -145,8 +145,10 @@
       <div class="card">
         <h2 data-i18n="opt_system_head">System apps</h2>
         <div class="hint" data-i18n="opt_system_hint"></div>
+        <div class="hint" data-i18n="ui_mount_hide_note" style="margin-top:6px"></div>
         <button class="btn sec block" id="make-system-btn" data-i18n="opt_make_system">Mount an installed app as system</button>
         <div class="muted" id="make-system-status" style="font-size:12px;margin-top:6px"></div>
+        <div class="hint" id="sysmount-cap" style="margin-top:8px"></div>
         <button class="btn sec block" id="sysmount-verify-btn" data-i18n="opt_sysmount_verify" style="margin-top:8px">Verify mounts</button>
         <div id="sysmount-verify-out" style="margin-top:8px"></div>
         <div id="sysmount-list" style="margin-top:10px"></div>

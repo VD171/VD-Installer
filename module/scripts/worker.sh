@@ -164,21 +164,21 @@ install_apks() {   # <apk...>  installs as ONE package; 0 = Success
   [ -n "$SESSION" ] || { INSTALL_MSG="install-create failed"; return 1; }
   # pm runs as system_server, which SELinux bars from reading our staging or /sdcard; it can read
   # /data/local/tmp (shell_data_file). Stage each apk there, install-write from it, then wipe.
-  _wtmp="/data/local/tmp/vdinstaller.${OPID:-$$}"; rm -rf "$_wtmp"
-  mkdir -p "$_wtmp" || { INSTALL_MSG="cannot create /data/local/tmp staging"; fw pm install-abandon "$SESSION" >/dev/null 2>&1; return 1; }
+  _wtmp="$(_stage_new)" || { INSTALL_MSG="cannot create /data/local/tmp staging"; fw pm install-abandon "$SESSION" >/dev/null 2>&1; return 1; }
+  trap '_stage_free "$_wtmp"' EXIT INT TERM HUP
   _n=0
   for _apk in "$@"; do
     [ -f "$_apk" ] || continue
     _st="$_wtmp/s$_n.apk"
-    cp "$_apk" "$_st" 2>/dev/null || { INSTALL_MSG="staging copy failed: $(basename "$_apk")"; fw pm install-abandon "$SESSION" >/dev/null 2>&1; rm -rf "$_wtmp"; return 1; }
+    cp "$_apk" "$_st" 2>/dev/null || { INSTALL_MSG="staging copy failed: $(basename "$_apk")"; fw pm install-abandon "$SESSION" >/dev/null 2>&1; _stage_free "$_wtmp"; return 1; }
     restorecon "$_st" 2>/dev/null
     if _werr="$(fw pm install-write "$SESSION" "s$_n" "$_st" 2>&1)"; then :; else
       INSTALL_MSG="install-write failed: $(basename "$_apk")${_werr:+: $(printf '%s' "$_werr" | tr '\n' ' ' | sed 's/  */ /g')}"
-      fw pm install-abandon "$SESSION" >/dev/null 2>&1; rm -rf "$_wtmp"; return 1
+      fw pm install-abandon "$SESSION" >/dev/null 2>&1; _stage_free "$_wtmp"; return 1
     fi
     _n=$((_n+1))
   done
-  rm -rf "$_wtmp"
+  _stage_free "$_wtmp"; trap - EXIT INT TERM HUP
   [ "$_n" -gt 0 ] || { INSTALL_MSG="no apk to write"; fw pm install-abandon "$SESSION" >/dev/null 2>&1; return 1; }
   CMT="$(fw pm install-commit "$SESSION" 2>&1)"
   case "$CMT" in *Success*) return 0 ;; *) INSTALL_MSG="$(printf '%s' "$CMT" | tr '\n' ' ' | sed 's/  */ /g')"; return 1 ;; esac
@@ -201,16 +201,16 @@ install_hint() {
 # installed, it is placed under /system and the system integrates it on reboot. Echoes a result object.
 _mount_apks() {   # <apk...>
   _msub=app; [ "$(jget "$ARGS" '.sys_priv')" = true ] && _msub=priv-app
-  _mfolder="$(basename "$1" | sed -e 's/\.[Aa][Pp][Kk]$//' -e 's/[^A-Za-z0-9._-]/_/g')"; [ -n "$_mfolder" ] || _mfolder="app-$OPID"
-  _mmm=/data/adb/modules/vdinstaller_sysmount; _mdir="$_mmm/system/$_msub/$_mfolder"
-  mkdir -p "$_mdir" || { printf '{"ok":false,"message":"cannot create mount dir"}'; return 1; }
-  if [ ! -f "$_mmm/module.prop" ]; then
-    _mver="$(sed -n 's/^version=//p' "$MODDIR/module.prop")"; _mvc="$(sed -n 's/^versionCode=//p' "$MODDIR/module.prop")"
-    { printf 'id=vdinstaller_sysmount\nname=VD Installer system-app mounts\n'
-      printf 'version=%s\nversionCode=%s\nauthor=VD171\n' "${_mver:-v1.00}" "${_mvc:-100}"
-      printf 'description=System-app mounts created by VD Installer (systemless; never changes the /system partition).\n'; } > "$_mmm/module.prop"
-    rm -f "$_mmm/skip_mount" 2>/dev/null
+  _mpkg="$(jget "$ARGS" '.package')"
+  if valid_pkg "$_mpkg"; then _mfolder="$_mpkg"
+  else _mfolder="$(basename "$1" | sed -e 's/\.[Aa][Pp][Kk]$//' -e 's/[^A-Za-z0-9._-]/_/g')"; [ -n "$_mfolder" ] || _mfolder="app-$OPID"; fi
+  if [ "$(jget "$ARGS" '.force')" != true ] && _mcol="$(_sysmount_collision "$_mfolder")"; then
+    printf '{"ok":false,"code":"ERR_ALREADY_MOUNTED","by":"%s","sub":"%s"}' "${_mcol%% *}" "${_mcol##* }"; return 1
   fi
+  _mmm="$SMMOD"; _mdir="$_mmm/system/$_msub/$_mfolder"
+  _sysmount_seed
+  mkdir -p "$_mdir" || { printf '{"ok":false,"message":"cannot create mount dir"}'; return 1; }
+  _sysmount_meta "$_msub" "$_mfolder"
   _mn=0
   for _ma in "$@"; do [ -f "$_ma" ] && cp -f "$_ma" "$_mdir/$(basename "$_ma")" 2>/dev/null && _mn=$((_mn+1)); done
   [ "$_mn" -gt 0 ] || { printf '{"ok":false,"message":"no apk to mount"}'; return 1; }
@@ -227,7 +227,7 @@ _mount_apks() {   # <apk...>
     [ "$_mok" = 1 ] && _mlive=true
   fi
   audit "install-as-system $_mfolder sub=$_msub apks=$_mn live=$_mlive (integrated on reboot)"
-  printf '{"ok":true,"systemed":true,"location":"/system/%s/%s","live":%s,"apks":%s,"reboot_needed":%s}' "$_msub" "$(jstr "$_mfolder")" "$_mlive" "$_mn" "$([ "$_mlive" = true ] && echo false || echo true)"
+  printf '{"ok":true,"systemed":true,"hide_hint":true,"location":"/system/%s/%s","live":%s,"apks":%s,"reboot_needed":%s}' "$_msub" "$(jstr "$_mfolder")" "$_mlive" "$_mn" "$([ "$_mlive" = true ] && echo false || echo true)"
   return 0
 }
 install_one() {   # <apk...>
@@ -351,19 +351,17 @@ do_spoof_existing() {
 do_make_system() {
   _pkg="$(jget "$ARGS" '.pkg')"; case "$_pkg" in ''|*[!A-Za-z0-9._]*) finish_prog false 100 done '"error":"ERR_PKG","message":"invalid package"'; return ;; esac
   _priv="$(jget "$ARGS" '.priv')"; _sub=app; [ "$_priv" = true ] && _sub=priv-app
+  if [ "$(jget "$ARGS" '.force')" != true ] && _col="$(_sysmount_collision "$_pkg")"; then
+    finish_prog false 100 done "\"code\":\"ERR_ALREADY_MOUNTED\",\"by\":\"${_col%% *}\",\"sub\":\"${_col##* }\""; return
+  fi
   _base="$(fw pm path "$_pkg" 2>/dev/null | sed -n 's/^package://p' | grep '/base\.apk$' | head -1)"
   [ -n "$_base" ] || _base="$(fw pm path "$_pkg" 2>/dev/null | sed -n 's/^package://p' | head -1)"
   [ -n "$_base" ] || { finish_prog false 100 done '"error":"ERR_NO_APK","message":"not installed or no apk path"'; return; }
-  _mm=/data/adb/modules/vdinstaller_sysmount; _dir="$_mm/system/$_sub/$_pkg"
+  _mm="$SMMOD"; _dir="$_mm/system/$_sub/$_pkg"
   set_prog 20 mounting "$_pkg" false
+  _sysmount_seed
   mkdir -p "$_dir" || { finish_prog false 100 done '"error":"ERR_SYSMOUNT","message":"cannot create module dir"'; return; }
-  if [ ! -f "$_mm/module.prop" ]; then
-    _ver="$(sed -n 's/^version=//p' "$MODDIR/module.prop")"; _vc="$(sed -n 's/^versionCode=//p' "$MODDIR/module.prop")"
-    { printf 'id=vdinstaller_sysmount\nname=VD Installer system-app mounts\n'
-      printf 'version=%s\nversionCode=%s\nauthor=VD171\n' "${_ver:-v1.00}" "${_vc:-100}"
-      printf 'description=System-app mounts created by VD Installer (systemless; never changes the /system partition).\n'; } > "$_mm/module.prop"
-    rm -f "$_mm/skip_mount" 2>/dev/null
-  fi
+  _sysmount_meta "$_sub" "$_pkg"
   set_prog 40 mounting "$_pkg" false
   cp -f "$_base" "$_dir/$_pkg.apk" || { finish_prog false 100 done '"error":"ERR_SYSMOUNT","message":"could not stage apk"'; return; }
   fw pm path "$_pkg" 2>/dev/null | sed -n 's/^package://p' | grep '/split_' | while IFS= read -r _sp; do
@@ -393,7 +391,7 @@ do_make_system() {
     [ "$_ok" = 1 ] && _live=true
   fi
   audit "make-system $_pkg sub=$_sub live=$_live source_cleared=$_cleared priv=$_priv (applies after reboot; run verify to confirm)"
-  finish_prog true 100 done "\"package\":\"$(jstr "$_pkg")\",\"location\":\"/system/$_sub/$_pkg\",\"live\":$_live,\"source_cleared\":$_cleared,\"reboot_needed\":$([ "$_live" = true ] && echo false || echo true)"
+  finish_prog true 100 done "\"package\":\"$(jstr "$_pkg")\",\"hide_hint\":true,\"location\":\"/system/$_sub/$_pkg\",\"live\":$_live,\"source_cleared\":$_cleared,\"reboot_needed\":$([ "$_live" = true ] && echo false || echo true)"
 }
 
 rm -f "$PKGS_BEFORE" 2>/dev/null

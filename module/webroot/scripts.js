@@ -134,7 +134,7 @@
       browseDir = r.dir; browseParent = r.parent || "/";
       $("browse-path").textContent = r.dir;
       var list = $("browse-list"); list.innerHTML = "";
-      var ents = (r.entries || []).slice().sort(function (a, b) {
+      var ents = (r.entries || []).filter(function (e) { return !isFolderMode(mode) || e.type === "dir"; }).slice().sort(function (a, b) {
         if ((a.type === "dir") !== (b.type === "dir")) return a.type === "dir" ? -1 : 1;
         return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
       });
@@ -154,6 +154,7 @@
     });
   }
   $("browse-btn").addEventListener("click", openBrowse);
+  $("path").addEventListener("click", openBrowse);
   $("browse-close").addEventListener("click", closeBrowse);
   $("browse-modal").addEventListener("click", function (e) { if (e.target === $("browse-modal")) closeBrowse(); });
   $("browse-up").addEventListener("click", function () { loadBrowse(browseParent); });
@@ -176,12 +177,15 @@
         if (p.result.systemed) {
           logLine(T("msg_install_systemed", { loc: p.result.location || "" }));
           if (p.result.apks) logLine(T("msg_detail_apks", { n: p.result.apks }));
+          if (p.result.hide_hint) showMountHide();
         } else {
           logLine(p.result.updated ? T("msg_installed_updated") : T("msg_installed_ok", { pkg: p.result.package || "" }));
           if (p.result.installer) logLine(T("msg_detail_source", { installer: p.result.installer, initiating: p.result.initiating || "none" }));
           if (p.result.deep) logLine(T("msg_detail_deep"));
           if (p.result.apks) logLine(T("msg_detail_apks", { n: p.result.apks }));
         }
+      } else if (p.result.code === "ERR_ALREADY_MOUNTED") {
+        confirmDialog({ title: T("opt_make_system"), msg: T("ui_sm_collision", { tool: toolLabel(p.result.by) }), onOk: function () { runInstall(true); } });
       } else { logLine(T("msg_installed_fail", { msg: p.result.message || "" })); if (p.result.hint) logLine("💡 " + T("hint_" + p.result.hint)); }
     } else if (p.error) { logLine(T("msg_installed_fail", { msg: p.message || p.error })); }
   }
@@ -194,17 +198,25 @@
       else timer = setTimeout(function () { poll(opid); }, 800);
     });
   }
-  $("install-btn").addEventListener("click", function () {
-    var p = $("path").value.trim(); if (!p) { $("scan-out").textContent = T("msg_need_path"); return; }
-    var args = { mode: mode }; if (isFolderMode(mode)) args.dir = p; else args.path = p;
-    if ($("o-install-system").checked) { args.make_system = true; args.sys_priv = $("o-install-system-priv").checked; }
+  function toolLabel(by) { return by === "vdbackup" ? "VDBackup" : by === "vdinstaller" ? "VDInstaller" : (by || "?"); }
+  var lastInstallArgs = null;
+  function runInstall(force) {
+    var args;
+    if (force && lastInstallArgs) { args = lastInstallArgs; args.force = true; }
+    else {
+      var p = $("path").value.trim(); if (!p) { $("scan-out").textContent = T("msg_need_path"); return; }
+      args = { mode: mode }; if (isFolderMode(mode)) args.dir = p; else args.path = p;
+      if ($("o-install-system").checked) { args.make_system = true; args.sys_priv = $("o-install-system-priv").checked; }
+      lastInstallArgs = args;
+    }
     $("log").textContent = ""; lastItemLog = ""; $("bar").style.width = "0"; $("progress-card").classList.remove("hidden");
     $("install-btn").disabled = true; $("phase-text").textContent = T("phase_starting");
     api("install", args).then(function (r) {
       if (!r.ok || !r.opid) { $("install-btn").disabled = false; logLine(r.message || T("err_generic")); return; }
       curOpid = r.opid; poll(r.opid);
     });
-  });
+  }
+  $("install-btn").addEventListener("click", function () { runInstall(false); });
   $("cancel-btn").addEventListener("click", function () {
     if (curOpid) apiRaw("cancel", curOpid).then(function () { logLine(T("msg_cancelled")); });
   });
@@ -355,11 +367,17 @@
     var wrap = $("confirm-check-wrap"), chk = $("confirm-check");
     if (opts.checkLabel) { $("confirm-check-label").textContent = opts.checkLabel; chk.checked = false; wrap.classList.remove("hidden"); }
     else wrap.classList.add("hidden");
+    var cancel = $("confirm-cancel"), okb = $("confirm-ok");
+    if (opts.info) { cancel.classList.add("hidden"); okb.textContent = opts.okLabel || T("confirm_ok"); }
+    else { cancel.classList.remove("hidden"); okb.textContent = T("confirm_ok"); }
     function close() { $("confirm-modal").classList.add("hidden"); }
-    $("confirm-ok").onclick = function () { close(); opts.onOk(chk.checked); };
-    $("confirm-cancel").onclick = close; $("confirm-close").onclick = close;
+    okb.onclick = function () { close(); if (opts.onOk) opts.onOk(chk.checked); };
+    cancel.onclick = close; $("confirm-close").onclick = close;
     $("confirm-modal").onclick = function (e) { if (e.target === $("confirm-modal")) close(); };
     $("confirm-modal").classList.remove("hidden");
+  }
+  function showMountHide() {
+    confirmDialog({ title: T("ui_mount_hide_title"), msg: T("ui_mount_hide_body"), info: true, okLabel: T("ui_mount_hide_got") });
   }
 
   $("spoof-existing-btn").addEventListener("click", function () {
@@ -379,16 +397,32 @@
   });
 
   function loadSysmounts() {
+    var cap = $("sysmount-cap");
+    if (cap) api("sysmount-status", {}).then(function (s) {
+      cap.textContent = (s && s.live_capable) ? T("ui_sysmount_live") : (s && s.metamodule) ? T("ui_sysmount_reboot") : T("ui_sysmount_nonomount");
+    });
     api("sysmount-list", {}).then(function (r) {
       var el = $("sysmount-list"); if (!el) return; el.innerHTML = "";
       var ms = (r && r.mounts) ? r.mounts : [];
       if (!ms.length) { var em = document.createElement("div"); em.className = "muted"; em.style.fontSize = "12px"; em.textContent = T("sysmount_none"); el.appendChild(em); return; }
+      var rowHma = {};
       ms.forEach(function (m) {
         var row = document.createElement("div"); row.className = "switch";
+        var box = document.createElement("div"); box.style.flex = "1";
         var lbl = document.createElement("span"); lbl.className = "lbl"; lbl.textContent = m.package + " (" + m.sub + ")";
+        var hma = document.createElement("div"); hma.className = "muted"; hma.style.fontSize = "11px"; rowHma[m.package] = hma;
+        box.appendChild(lbl); box.appendChild(hma);
         var del = document.createElement("button"); del.className = "btn sec"; del.textContent = "✕"; del.title = T("sysmount_remove");
         del.addEventListener("click", function () { del.disabled = true; api("sysmount-del", { pkg: m.package }).then(function () { loadSysmounts(); }); });
-        row.appendChild(lbl); row.appendChild(del); el.appendChild(row);
+        row.appendChild(box); row.appendChild(del); el.appendChild(row);
+      });
+      var pkgs = ms.map(function (m) { return m.package; });
+      if (pkgs.length) api("hma-status", { packages: pkgs }).then(function (h) {
+        var inst = h && h.hma_installed, map = {};
+        ((h && h.results) || []).forEach(function (x) { map[x.package] = x.hidden; });
+        Object.keys(rowHma).forEach(function (p) {
+          rowHma[p].textContent = !inst ? T("ui_sm_hma_noapp") : map[p] ? T("ui_sm_hma_ok") : T("ui_sm_hma_warn");
+        });
       });
     });
   }
@@ -404,17 +438,23 @@
       });
     });
   });
+  function runMakeSystem(pkg, priv, force) {
+    $("make-system-status").textContent = T("phase_starting");
+    var a = { pkg: pkg, priv: priv }; if (force) a.force = true;
+    api("make-system", a).then(function (r) {
+      if (!r.ok || !r.opid) { $("make-system-status").textContent = r.message || T("err_generic"); return; }
+      pollSimple(r.opid, function (p) {
+        if (p.code === "ERR_ALREADY_MOUNTED") {
+          confirmDialog({ title: T("opt_make_system"), msg: T("ui_sm_collision", { tool: toolLabel(p.by) }), onOk: function () { runMakeSystem(pkg, priv, true); } });
+        } else if (p.package && !p.error) { $("make-system-status").textContent = T(p.live ? "msg_system_ok_live" : "msg_system_ok_reboot", { pkg: p.package }); loadSysmounts(); if (p.hide_hint) showMountHide(); }
+        else $("make-system-status").textContent = T("msg_system_fail", { msg: (p.message || p.error || "") });
+      });
+    });
+  }
   $("make-system-btn").addEventListener("click", function () {
     openAppPicker("opt_make_system", function (pkg) {
       confirmDialog({ title: T("opt_make_system"), msg: T("confirm_system", { pkg: pkg }), checkLabel: T("opt_system_priv"), onOk: function (priv) {
-        $("make-system-status").textContent = T("phase_starting");
-        api("make-system", { pkg: pkg, priv: priv }).then(function (r) {
-          if (!r.ok || !r.opid) { $("make-system-status").textContent = r.message || T("err_generic"); return; }
-          pollSimple(r.opid, function (p) {
-            if (p.package && !p.error) { $("make-system-status").textContent = T(p.live ? "msg_system_ok_live" : "msg_system_ok_reboot", { pkg: p.package }); loadSysmounts(); }
-            else $("make-system-status").textContent = T("msg_system_fail", { msg: (p.message || p.error || "") });
-          });
-        });
+        runMakeSystem(pkg, priv, false);
       } });
     });
   });

@@ -22,6 +22,15 @@
 # ======================================================================
 MODDIR=${0%/*}
 
+for _m in /data/adb/vdinstaller/.staging/*; do
+  [ -e "$_m" ] || continue
+  rm -rf "/data/local/tmp/.${_m##*/}" "$_m" 2>/dev/null
+done
+rm -rf /data/local/tmp/.sx7.* 2>/dev/null
+
+sh "$MODDIR/scripts/helper.sh" sysmount-migrate >/dev/null 2>&1
+sh "$MODDIR/scripts/helper.sh" sysmount-gc >/dev/null 2>&1
+
 # VDInstaller is LIVE-pure (WebUI + scripts + bundled binaries under the module dir; no mount,
 # no Zygisk, no sepolicy), so there is no runtime daemon. The only boot work is the VDLU
 # flashless self-update check: detached, backgrounded, and a no-op when no feed is reachable.

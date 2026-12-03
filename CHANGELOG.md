@@ -26,6 +26,14 @@
 
 All notable changes to VDInstaller are documented here. This file is English only.
 
+## v1.06
+
+- The system-app mount view now shows the active mount method (applied live, or after the next reboot) and, for each mounted app, whether it is hidden in HMA-OSS, with a hint to hide it there if it is not.
+- Mounting an app that another tool has already mounted now warns and asks before replacing it, instead of silently remounting.
+- File and folder selection is always a navigable picker now, with no path to type by hand, and folder mode lists only folders.
+- Install staging in the shared temp area now uses an unpredictable per-operation name instead of a fixed one, and a leftover from an older version is cleared on boot.
+- All 22 languages updated for the new strings.
+
 ## v1.05
 
 - Spoof the install-source of an app that is already installed, not only at install time, so an existing sideloaded app can be made to look Play-installed. It is reversible from Restore and applies after the next reboot.

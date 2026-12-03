@@ -1,6 +1,9 @@
 {
-  "version": "v1.05.1",
-  "versionCode": 100501,
-  "zipUrl": "https://github.com/VD171/VD-Installer/releases/download/v1.05.1/VD-Installer-v1.05.1-universal.zip",
-  "changelog": "https://raw.githubusercontent.com/VD171/VD-Installer/main/CHANGELOG.md"
+  "version": "v1.06",
+  "versionCode": 100600,
+  "zipUrl": "https://github.com/VD171/VD-Installer/releases/download/v1.06/VD-Installer-v1.06-universal.zip",
+  "changelog": "https://raw.githubusercontent.com/VD171/VD-Installer/main/CHANGELOG.md",
+  "notes": "",
+  "size": 0,
+  "sha256": ""
 }

@@ -109,12 +109,32 @@ case "$VERB" in
   make-system)
     _o="$(new_opid)"; detach "$_o" make-system "$ARGS_B64" && ok "\"opid\":\"$_o\"" || err ERR_DETACH "failed to start" ;;
   sysmount-status)
+    _nomount=false; [ -d /data/adb/modules/nomount ] && _nomount=true
     _nm=false; command -v nm >/dev/null 2>&1 && _nm=true
     _ksu=false; { [ -e /data/adb/ksud ] || [ -d /data/adb/ksu ]; } && _ksu=true
     _live=false; [ "$_nm" = true ] && [ "$_ksu" = true ] && _live=true
-    ok "\"nm\":$_nm,\"ksu\":$_ksu,\"live_capable\":$_live" ;;
+    _meta=""
+    for _mm in nomount hybrid_mount magic_mount magic_mount_rs meta-magic_mount-rs meta-hybrid_mount; do
+      _md="/data/adb/modules/$_mm"
+      [ -d "$_md" ] && [ ! -f "$_md/disable" ] && [ ! -f "$_md/remove" ] && { _meta="$_mm"; break; }
+    done
+    ok "\"nomount\":$_nomount,\"nm\":$_nm,\"ksu\":$_ksu,\"live_capable\":$_live,\"metamodule\":\"$(jstr "$_meta")\"" ;;
+  hma-status)
+    _want="$(printf '%s' "$ARGS" | "$JQ" -c '.packages // []' 2>/dev/null)"; [ -n "$_want" ] || _want='[]'
+    _hinst=false; pm path org.frknkrc44.hma_oss >/dev/null 2>&1 && _hinst=true
+    _hcfg="$(ls /data/misc/hide_my_applist_*/config.json 2>/dev/null | head -1)"
+    if [ "$_hinst" = true ] && [ -n "$_hcfg" ] && [ -r "$_hcfg" ]; then
+      "$JQ" -c --argjson want "$_want" \
+        '([.templates[]?|select(.isWhitelist==false)|.appList[]?]+[.scope[]?.extraAppList[]?]) as $h
+         | {ok:true,hma_installed:true,config:true,results:($want|map({package:.,hidden:(. as $p|($h|index($p))!=null)}))}' \
+        "$_hcfg" 2>/dev/null \
+        || "$JQ" -nc --argjson want "$_want" '{ok:true,hma_installed:true,config:false,results:($want|map({package:.,hidden:false}))}'
+    else
+      "$JQ" -nc --argjson inst "$_hinst" --argjson want "$_want" \
+        '{ok:true,hma_installed:$inst,config:false,results:($want|map({package:.,hidden:false}))}'
+    fi ;;
   sysmount-list)
-    _mm=/data/adb/modules/vdinstaller_sysmount; _arr=""
+    _mm=$SMMOD; _arr=""
     for _d in "$_mm"/system/app/* "$_mm"/system/priv-app/*; do
       [ -d "$_d" ] || continue
       _p="$(basename "$_d")"; _s="$(basename "$(dirname "$_d")")"
@@ -123,7 +143,7 @@ case "$VERB" in
     ok "\"mounts\":[$_arr]" ;;
   sysmount-del)
     _pkg="$(jget "$ARGS" '.pkg')"; case "$_pkg" in ''|*[!A-Za-z0-9._-]*) err ERR_PKG "invalid name"; exit 0 ;; esac
-    _mm=/data/adb/modules/vdinstaller_sysmount; _any=0
+    _mm=$SMMOD; _any=0
     for _sub in app priv-app; do
       _d="$_mm/system/$_sub/$_pkg"; [ -d "$_d" ] || continue
       _any=1
@@ -131,12 +151,52 @@ case "$VERB" in
         for _apk in "$_d"/*.apk; do [ -f "$_apk" ] && nm rule del "/system/$_sub/$_pkg/$(basename "$_apk")" >/dev/null 2>&1; done
       fi
       rm -rf "$_d"
+      rm -f "$_mm/.vdmeta/$_sub/$_pkg" "$_mm/system/etc/permissions/privapp-permissions-$_pkg.xml" 2>/dev/null
     done
-    audit "sysmount-del $_pkg found=$_any"
-    ok "\"removed\":\"$(jstr "$_pkg")\",\"found\":$([ "$_any" = 1 ] && echo true || echo false)" ;;
+    _cr=false; _sysmount_prune_if_empty || _cr=true
+    audit "sysmount-del $_pkg found=$_any container_removed=$_cr"
+    ok "\"removed\":\"$(jstr "$_pkg")\",\"found\":$([ "$_any" = 1 ] && echo true || echo false),\"container_removed\":$_cr" ;;
+  sysmount-migrate)
+    OLD=/data/adb/modules/vdinstaller_sysmount
+    [ -d "$OLD" ] || { ok '"migrated":0'; exit 0; }
+    _sysmount_seed
+    _n=0
+    for _sub in app priv-app; do
+      [ -d "$OLD/system/$_sub" ] || continue
+      mkdir -p "$SMMOD/system/$_sub"
+      for _d in "$OLD/system/$_sub"/*; do
+        [ -d "$_d" ] || continue
+        _p="$(basename "$_d")"
+        if [ ! -e "$SMMOD/system/$_sub/$_p" ]; then
+          cp -a "$_d" "$SMMOD/system/$_sub/$_p" 2>/dev/null && { _sysmount_meta "$_sub" "$_p"; _n=$((_n+1)); }
+        fi
+      done
+    done
+    if [ -d "$OLD/system/etc/permissions" ]; then
+      mkdir -p "$SMMOD/system/etc/permissions"
+      cp -a "$OLD/system/etc/permissions/privapp-permissions-"*.xml "$SMMOD/system/etc/permissions/" 2>/dev/null
+    fi
+    find "$SMMOD" -exec chown 0:0 {} + 2>/dev/null; restorecon -R "$SMMOD" 2>/dev/null
+    chcon -R u:object_r:system_file:s0 "$SMMOD/system" 2>/dev/null
+    if command -v nm >/dev/null 2>&1 && { [ -e /data/adb/ksud ] || [ -d /data/adb/ksu ]; }; then
+      for _sub in app priv-app; do for _d in "$SMMOD/system/$_sub"/*; do [ -d "$_d" ] || continue
+        _p="$(basename "$_d")"
+        for _apk in "$_d"/*.apk; do [ -f "$_apk" ] || continue
+          _t="/system/$_sub/$_p/$(basename "$_apk")"; nm rule del "$_t" >/dev/null 2>&1; nm rule add "$_t" "$_apk" >/dev/null 2>&1
+        done
+      done; done
+      rm -rf "$OLD"
+    else
+      : > "$OLD/remove" 2>/dev/null
+    fi
+    audit "sysmount-migrate migrated=$_n"
+    ok "\"migrated\":$_n" ;;
+  sysmount-gc)
+    _cr=false; _sysmount_prune_if_empty || _cr=true
+    ok "\"container_removed\":$_cr" ;;
 
   sysmount-verify)
-    _mm=/data/adb/modules/vdinstaller_sysmount; _arr=""
+    _mm=$SMMOD; _arr=""
     for _d in "$_mm"/system/app/* "$_mm"/system/priv-app/*; do
       [ -d "$_d" ] || continue
       _vn="$(basename "$_d")"; _vs="$(basename "$(dirname "$_d")")"; _vi=""

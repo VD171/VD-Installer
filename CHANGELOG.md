@@ -27,6 +27,10 @@
 
 All notable changes to VDInstaller are documented here. This file is English only.
 
+## v1.08
+
+- The flashless self-update now runs on boot as intended. An earlier build left the boot check inert because it never set the update engine environment, so updates only applied from the Updates tab. The boot path self-updates the fleet again.
+
 ## v1.07
 
 - The Play Protect verifier view now spots a leftover setting from an earlier change and offers to restore the stock default, your choice and never automatic.

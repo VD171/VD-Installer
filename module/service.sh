@@ -37,7 +37,29 @@ sh "$MODDIR/scripts/helper.sh" sysmount-gc >/dev/null 2>&1
 sh "$MODDIR/scripts/helper.sh" verifier-restore-boot >/dev/null 2>&1
 rm -f /data/adb/vdinstaller/apply.busy 2>/dev/null
 
-# VDInstaller is LIVE-pure (WebUI + scripts + bundled binaries under the module dir; no mount,
-# no Zygisk, no sepolicy), so there is no runtime daemon. The only boot work is the VDLU
-# flashless self-update check: detached, backgrounded, and a no-op when no feed is reachable.
-[ -x "$MODDIR/vdlu/update.sh" ] && setsid sh "$MODDIR/vdlu/update.sh" boot >/dev/null 2>&1 &
+# VDLU flashless self-update on boot. VDInstaller is LIVE-pure (no Zygisk, no overlay, no sepolicy),
+# so the update applies live with nothing to swap. Seed the config if missing, bail unless
+# auto_on_reboot=1, run detached so a slow or unreachable source never blocks boot. The engine needs
+# VDLU_DIR, MODULE_DIR and MODID in its env (it has no built-in defaults), so set them here.
+VDLU_DIR=/data/adb/vdinstaller/vdlu
+if [ -f "$MODDIR/vdlu/update.sh" ]; then
+  if [ ! -f "$VDLU_DIR/config" ] && [ -f "$MODDIR/vdlu/config.default" ]; then
+    mkdir -p "$VDLU_DIR"; cp -f "$MODDIR/vdlu/config.default" "$VDLU_DIR/config"; chmod 600 "$VDLU_DIR/config"
+  fi
+  if [ -f "$VDLU_DIR/config" ] && ! grep -q '^apply_busy_file=' "$VDLU_DIR/config" 2>/dev/null; then
+    printf 'apply_busy_file=/data/adb/vdinstaller/apply.busy\n' >> "$VDLU_DIR/config"
+  fi
+  if grep -q '^auto_on_reboot=1' "$VDLU_DIR/config" 2>/dev/null; then
+    case "$(getprop ro.product.cpu.abi)" in
+      arm64-v8a) VBINABI=arm64-v8a ;; armeabi-v7a) VBINABI=armeabi-v7a ;;
+      x86_64) VBINABI=x86_64 ;; x86) VBINABI=x86 ;; *) VBINABI=arm64-v8a ;;
+    esac
+    setsid nohup sh -c '
+      BA="$3"
+      export PATH="$1/bin/$BA:/system/bin:/system/xbin:$PATH"
+      export LD_LIBRARY_PATH="$1/bin/$BA/lib:${LD_LIBRARY_PATH:-}"
+      export VDLU_DIR="$2" MODULE_DIR="$1" MODID=vdinstaller
+      sh "$1/vdlu/update.sh" boot
+    ' sh "$MODDIR" "$VDLU_DIR" "$VBINABI" >>"$VDLU_DIR/boot.log" 2>&1 &
+  fi
+fi

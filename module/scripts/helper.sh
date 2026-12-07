@@ -38,12 +38,46 @@ detach() {               # <opid> <worker-verb> <b64args>
   printf '{"opid":"%s","percent":0,"phase":"starting","done":false}\n' "$_o" > "$LOGS/progress-$_o.json"
   setsid nohup "$MODDIR/scripts/worker.sh" "$_w" "$_o" "$_a" >"$LOGS/$_o.out" 2>&1 </dev/null &
   echo "$!" > "$LOGS/$_o.pid"
+  : > "$STATE/apply.busy" 2>/dev/null
 }
 log_prune() { find "$LOGS" -maxdepth 1 -type f \( -name 'progress-*.json' -o -name '*.out' -o -name '*.pid' \) -mtime +2 -delete 2>/dev/null; }
 
 case "$VERB" in
   version)
     ok "\"version\":\"$(jstr "$(sed -n 's/^version=//p' "$MODDIR/module.prop")")\",\"versionCode\":\"$(jstr "$(sed -n 's/^versionCode=//p' "$MODDIR/module.prop")")\"" ;;
+  verifier-restore-boot)
+    _vs="$STATE/verifier.snap"
+    if [ -f "$_vs" ]; then
+      _vm="$(sed -n 's/^mode=//p' "$_vs")"
+      if [ "$_vm" = restore ]; then
+        _va="$(sed -n 's/^adb=//p' "$_vs")"; _vc="$(sed -n 's/^consent=//p' "$_vs")"
+        case "$_va" in ''|null) fw settings delete global verifier_verify_adb_installs 2>/dev/null ;; *) fw settings put global verifier_verify_adb_installs "$_va" 2>/dev/null ;; esac
+        case "$_vc" in ''|null) fw settings delete global package_verifier_user_consent 2>/dev/null ;; *) fw settings put global package_verifier_user_consent "$_vc" 2>/dev/null ;; esac
+      fi
+      rm -f "$_vs"; ok '"restored":true'
+    else ok '"restored":false'; fi ;;
+  list-ops)
+    _lo=""; _lf=0
+    for _p in "$LOGS"/*.pid; do
+      [ -e "$_p" ] || continue
+      _lpp="$(cat "$_p" 2>/dev/null)"; case "$_lpp" in ''|*[!0-9]*) continue ;; esac
+      kill -0 "$_lpp" 2>/dev/null || continue
+      _loid="$(basename "$_p" .pid)"
+      _lpr="$(cat "$LOGS/progress-$_loid.json" 2>/dev/null)"; [ -n "$_lpr" ] || _lpr=null
+      [ "$_lf" = 1 ] && _lo="$_lo,"; _lf=1
+      _lo="$_lo{\"opid\":\"$(jstr "$_loid")\",\"progress\":$_lpr}"
+    done
+    ok "\"ops\":[$_lo]" ;;
+  verifier-health)
+    _vhe="$(fw settings get global package_verifier_enable 2>/dev/null)"
+    _vhc="$(fw settings get global package_verifier_user_consent 2>/dev/null)"
+    _vha="$(fw settings get global verifier_verify_adb_installs 2>/dev/null)"
+    _vht=false; case "$_vhe" in ''|null|1) ;; *) _vht=true ;; esac
+    ok "\"enable\":\"$(jstr "$_vhe")\",\"consent\":\"$(jstr "$_vhc")\",\"adb\":\"$(jstr "$_vha")\",\"is_tell\":$_vht" ;;
+  verifier-clean)
+    fw settings delete global package_verifier_enable 2>/dev/null
+    audit "verifier-clean deleted residual package_verifier_enable"
+    ok "\"cleaned\":true" ;;
 
   config-get)
     [ -s "$CONFIG" ] && cat "$CONFIG" || ok '"config":null' ;;
@@ -142,7 +176,8 @@ case "$VERB" in
     done
     ok "\"mounts\":[$_arr]" ;;
   sysmount-del)
-    _pkg="$(jget "$ARGS" '.pkg')"; case "$_pkg" in ''|*[!A-Za-z0-9._-]*) err ERR_PKG "invalid name"; exit 0 ;; esac
+    _pkg="$(jget "$ARGS" '.pkg')"; case "$_pkg" in ''|null|*[!A-Za-z0-9._-]*) err ERR_PKG "invalid name"; exit 0 ;; esac
+    _sysmount_lock || { err ERR_BUSY "sysmount busy"; exit 0; }
     _mm=$SMMOD; _any=0
     for _sub in app priv-app; do
       _d="$_mm/system/$_sub/$_pkg"; [ -d "$_d" ] || continue
@@ -155,10 +190,12 @@ case "$VERB" in
     done
     _cr=false; _sysmount_prune_if_empty || _cr=true
     audit "sysmount-del $_pkg found=$_any container_removed=$_cr"
+    _sysmount_unlock
     ok "\"removed\":\"$(jstr "$_pkg")\",\"found\":$([ "$_any" = 1 ] && echo true || echo false),\"container_removed\":$_cr" ;;
   sysmount-migrate)
     OLD=/data/adb/modules/vdinstaller_sysmount
     [ -d "$OLD" ] || { ok '"migrated":0'; exit 0; }
+    _sysmount_lock || { err ERR_BUSY "sysmount busy"; exit 0; }
     _sysmount_seed
     _n=0
     for _sub in app priv-app; do
@@ -190,9 +227,12 @@ case "$VERB" in
       : > "$OLD/remove" 2>/dev/null
     fi
     audit "sysmount-migrate migrated=$_n"
+    _sysmount_unlock
     ok "\"migrated\":$_n" ;;
   sysmount-gc)
+    _sysmount_lock || { err ERR_BUSY "sysmount busy"; exit 0; }
     _cr=false; _sysmount_prune_if_empty || _cr=true
+    _sysmount_unlock
     ok "\"container_removed\":$_cr" ;;
 
   sysmount-verify)
@@ -258,8 +298,8 @@ case "$VERB" in
     ok '"recommend":true' ;;
 
   sanitize)
-    log_prune; ok '"ok":true' ;;
+    log_prune; ok '' ;;
 
   *)
-    err ERR_VERB "unknown verb: $(jstr "$VERB")" ;;
+    err ERR_VERB "unknown verb: $VERB" ;;
 esac

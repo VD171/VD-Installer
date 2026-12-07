@@ -27,6 +27,14 @@
 
 All notable changes to VDInstaller are documented here. This file is English only.
 
+## v1.07
+
+- The Play Protect verifier view now spots a leftover setting from an earlier change and offers to restore the stock default, your choice and never automatic.
+- A detached install reattaches its progress card when you reopen the WebUI, instead of showing an empty one.
+- Backgrounded installs are more resilient: they survive low memory, always clean up their staging, and take a cross-tool lock so two tools never clash while mounting a system app.
+- Setting or clearing a package's install source now targets that exact package, never a lookalike name.
+- All 22 languages updated for the new strings.
+
 ## v1.06
 
 - The system-app mount view now shows the active mount method (applied live, or after the next reboot) and, for each mounted app, whether it is hidden in HMA-OSS, with a hint to hide it there if it is not.

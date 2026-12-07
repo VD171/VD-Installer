@@ -21,14 +21,18 @@
 #  E-mail         : vd.priv8@pm.me
 # ======================================================================
 
-# Shared library sourced by helper.sh (WebUI contract) and worker.sh (heavy install engine).
-# Single source of truth for the common helpers so the two never drift.
-
+# MODDIR must be set before sourcing. The two lines below are the per-module identity
+# and the ONLY content outside the SSOT region a module may change; everything inside
+# the SSOT region is fleet-canonical (common-parity enforces it, re-vendor to change).
 STATE=/data/adb/vdinstaller
+VDTOOL=vdinstaller
+
+# >>> VD-KIT COMMON SSOT >>>  (common-parity: byte-identical to templates/scripts/common.sh)
 LOGS="$STATE/logs"
 STAGING="$STATE/staging"
 CONFIG="$STATE/config.json"
 STAGEREG="$STATE/.staging"
+_STAGE_ROOTS=""
 
 # --- resolve ABI and bundled-binary PATH --------------------------------
 abi="$(getprop ro.product.cpu.abi)"
@@ -60,8 +64,8 @@ else exec_ns() { "$@"; }; fi
 fw() { exec_ns /system/bin/env -u LD_LIBRARY_PATH -u LD_PRELOAD PATH=/system/bin:/system_ext/bin:/vendor/bin:/product/bin "$@"; }
 
 # --- JSON + logging helpers ---------------------------------------------
-jstr() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/\t/\\t/g'; }
-ok()   { printf '{"ok":true,%s}\n'  "$1"; }
+jstr() { printf '%s' "$1" | "$JQ" -Rsa . | sed -e 's/^"//' -e 's/"$//'; }
+ok()   { if [ -n "$1" ]; then printf '{"ok":true,%s}\n' "$1"; else printf '{"ok":true}\n'; fi; }
 err()  { printf '{"ok":false,"code":"%s","message":"%s"}\n' "$1" "$(jstr "$2")"; }
 jget() { printf '%s' "$1" | "$JQ" -r "$2" 2>/dev/null; }
 cfg()  { "$JQ" -r "$1 // empty" "$CONFIG" 2>/dev/null; }
@@ -74,12 +78,12 @@ _sysmount_seed() {
 }
 _sysmount_meta() {
   mkdir -p "$SMMOD/.vdmeta/$1" 2>/dev/null
-  printf 'by=vdinstaller\nts=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$SMMOD/.vdmeta/$1/$2" 2>/dev/null
+  printf 'by=%s\nts=%s\n' "$VDTOOL" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$SMMOD/.vdmeta/$1/$2" 2>/dev/null
 }
 _sysmount_prune_if_empty() {
   [ -d "$SMMOD" ] || return 0
   for _spd in "$SMMOD"/system/app/* "$SMMOD"/system/priv-app/*; do [ -d "$_spd" ] && return 0; done
-  rm -rf "$SMMOD"; audit "sysmount-prune removed vdsysmount"; return 1
+  rm -rf "$SMMOD"; audit_line '"msg":"sysmount-prune removed vdsysmount"'; return 1
 }
 # Already mounted? echo "<by> <sub>" and return 0 if <pkg> has a .vdmeta marker (either sub), else 1.
 # by = the tool that mounted it (vdinstaller or vdbackup); the collision guard warns before a re-mount.
@@ -91,8 +95,26 @@ _sysmount_collision() {   # <pkg>
   done
   return 1
 }
+# Cross-tool mutex for the shared vdsysmount module (VDInstaller and VDBackup both mutate it). The lock dir
+# lives OUTSIDE the mounted module so it never leaks into /system. A SIGKILLed holder cannot release it, so a
+# lock older than 30s is stolen (a reboot can power the device off, so waiting for the boot-sweep is not acceptable).
+SMLOCK=/data/adb/.vdsysmount.lock
+_SM_HELD=0
+_sysmount_lock() {
+  _sl=0
+  until mkdir "$SMLOCK" 2>/dev/null; do
+    _slm="$(stat -c %Y "$SMLOCK" 2>/dev/null)"
+    case "$_slm" in ''|*[!0-9]*) : ;; *) [ "$(( $(date +%s) - _slm ))" -gt 30 ] && rmdir "$SMLOCK" 2>/dev/null && continue ;; esac
+    _sl=$((_sl+1)); [ "$_sl" -ge 50 ] && return 1
+    sleep 0.2
+  done
+  _SM_HELD=1; return 0
+}
+_sysmount_unlock() { rmdir "$SMLOCK" 2>/dev/null; _SM_HELD=0; }
 new_opid() { printf 'op-%s-%s' "$(date +%s)" "$$"; }
-audit() { printf '{"ts":"%s","msg":"%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(jstr "$1")" >> "$LOGS/audit.jsonl" 2>/dev/null; }
+# audit_line: stamp ts, append one JSON line to the audit log. The caller composes the
+# JSON body (jstr-escaped values); each module layers its own audit() wrapper on top.
+audit_line() { printf '{"ts":"%s",%s}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$1" >> "$LOGS/audit.jsonl" 2>/dev/null; }
 # Keep only the newest <keep> *.bak in <dir>; prune the rest (XML backups accumulate otherwise).
 prune_backups() {   # <dir> <keep>
   _pk="${2:-10}"
@@ -102,16 +124,19 @@ prune_backups() {   # <dir> <keep>
 # Opaque, fully random /data/local/tmp staging. A fixed name is a learnable tell and /data/local/tmp is
 # syscall-readable user-side, so the dir name is never constant. A dotless marker is registered under the
 # root-only registry BEFORE the mkdir, so a boot-sweep reclaims the dir even after a crash between the two.
-_stage_new() {
+_stage_new() {   # sets STAGE_NEW to the new dir; call in the CURRENT shell (never via $(...)) so the
+  STAGE_NEW=""    # _STAGE_ROOTS registration survives for cleanup()'s _stage_free_all on a trapped exit.
   mkdir -p "$STAGEREG" 2>/dev/null; chmod 700 "$STAGEREG" 2>/dev/null
-  _tok="$(tr -dc 'a-z0-9' </dev/urandom | head -c "$((6 + RANDOM % 13))")"
-  [ -n "$_tok" ] || return 1
+  _tok="$(tr -dc 'a-z0-9' </dev/urandom 2>/dev/null | head -c "$((8 + ${RANDOM:-$$} % 13))")"
+  [ -n "$_tok" ] || _tok="s$(tr -dc 'a-z0-9' </dev/urandom 2>/dev/null | head -c 14)$$"
   : > "$STAGEREG/$_tok" 2>/dev/null
   _sp="/data/local/tmp/.$_tok"; rm -rf "$_sp" 2>/dev/null
   mkdir -p "$_sp" 2>/dev/null || { rm -f "$STAGEREG/$_tok" 2>/dev/null; return 1; }
-  printf '%s' "$_sp"
+  _STAGE_ROOTS="$_STAGE_ROOTS $_sp"
+  STAGE_NEW="$_sp"
 }
 _stage_free() { [ -n "$1" ] || return 0; rm -rf "$1" 2>/dev/null; rm -f "$STAGEREG/${1##*/.}" 2>/dev/null; }
+_stage_free_all() { for _sr in $_STAGE_ROOTS; do _stage_free "$_sr"; done; _STAGE_ROOTS=""; }
 
 # --- ABX-aware system-XML editing (SSAID, packages.xml, netpolicy ...) ---
 # HARD house rule: EVERY Android XML the module touches is checked for ABX (ABX\0 magic) and
@@ -120,10 +145,10 @@ _stage_free() { [ -n "$1" ] || return 0; rm -rf "$1" 2>/dev/null; rm -f "$STAGER
 # the bundled standalone converter (bin/<abi>, no app_process) for pre-A12 / where app_process fails.
 is_abx() { [ "$(head -c3 "$1" 2>/dev/null)" = ABX ]; }
 abx_to_xml() {
-  if [ -x /system/bin/abx2xml ] && LD_LIBRARY_PATH= /system/bin/abx2xml "$1" "$2" 2>/dev/null && [ -s "$2" ]; then return 0; fi
+  if [ -x /system/bin/abx2xml ] && /system/bin/env -u LD_LIBRARY_PATH -u LD_PRELOAD PATH=/system/bin:/system_ext/bin:/vendor/bin:/product/bin /system/bin/abx2xml "$1" "$2" 2>/dev/null && [ -s "$2" ]; then return 0; fi
   [ -x "$BIN/abx2xml" ] && "$BIN/abx2xml" "$1" "$2" 2>/dev/null && [ -s "$2" ]; }
 xml_to_abx() {
-  if [ -x /system/bin/xml2abx ] && LD_LIBRARY_PATH= /system/bin/xml2abx "$1" "$2" 2>/dev/null && [ -s "$2" ]; then return 0; fi
+  if [ -x /system/bin/xml2abx ] && /system/bin/env -u LD_LIBRARY_PATH -u LD_PRELOAD PATH=/system/bin:/system_ext/bin:/vendor/bin:/product/bin /system/bin/xml2abx "$1" "$2" 2>/dev/null && [ -s "$2" ]; then return 0; fi
   [ -x "$BIN/xml2abx" ] && "$BIN/xml2abx" "$1" "$2" 2>/dev/null && [ -s "$2" ]; }
 # Centralised ABX-aware in-place edit: decode -> <editor> on plaintext (<in> <out>) -> re-encode ->
 # round-trip decode and assert <count-pat> count is unchanged (catches a lossy encode) -> optional
@@ -141,12 +166,12 @@ xml_edit() {  # <file> <editor> <count-pat> <verify> <bakdir>
   [ -s "$_xi" ] || { rm -f "$_xi"; return 1; }
   "$_xe" "$_xi" "$_xo" || { rm -f "$_xi" "$_xo"; return 1; }
   [ -s "$_xo" ] || { rm -f "$_xi" "$_xo"; return 1; }
-  _xcb="$(grep -c "$_xcp" "$_xo" 2>/dev/null)"
+  _xcb="$(grep -o "$_xcp" "$_xo" 2>/dev/null | wc -l)"
   if [ "$_xabx" = yes ]; then xml_to_abx "$_xo" "$_xn" || { rm -f "$_xi" "$_xo" "$_xn"; return 1; }
   else cp "$_xo" "$_xn" || { rm -f "$_xi" "$_xo" "$_xn"; return 1; }; fi
   if [ "$_xabx" = yes ]; then abx_to_xml "$_xn" "$_xc" || { rm -f "$_xi" "$_xo" "$_xn" "$_xc"; return 1; }
   else cp "$_xn" "$_xc" || { rm -f "$_xi" "$_xo" "$_xn" "$_xc"; return 1; }; fi
-  _xca="$(grep -c "$_xcp" "$_xc" 2>/dev/null)"
+  _xca="$(grep -o "$_xcp" "$_xc" 2>/dev/null | wc -l)"
   [ "$_xcb" = "$_xca" ] || { rm -f "$_xi" "$_xo" "$_xn" "$_xc"; return 1; }
   if [ -n "$_xvf" ]; then "$_xvf" "$_xc" || { rm -f "$_xi" "$_xo" "$_xn" "$_xc"; return 1; }; fi
   if [ -n "$_xbd" ]; then
@@ -164,3 +189,5 @@ xml_edit() {  # <file> <editor> <count-pat> <verify> <bakdir>
   rm -f "$_xi" "$_xo" "$_xn" "$_xc"
   return 0
 }
+# <<< VD-KIT COMMON SSOT <<<
+audit() { audit_line "$(printf '"msg":"%s"' "$(jstr "$1")")"; }

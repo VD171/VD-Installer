@@ -143,6 +143,10 @@ Sideload edilmiş bir kurulum, Play Protect'in paket doğrulayıcısı tarafınd
 - **Her zaman kapalı**, zorla kapat ve tut. WebUI uyarır: kapalı bırakmak bir stealth ipucudur ve her
   kurulum için bir kötü amaçlı yazılım taramasını devre dışı bırakır.
 
+Önceki bir çalıştırma veya başka bir araç geride artık bir doğrulayıcı ayarı bıraktıysa, görünüm bunu
+işaretler ve tek dokunuşla **Varsayılana geri yükle** sunar. Bu sizin seçiminizdir ve asla otomatik
+değildir.
+
 ### 6.3 Developer Verification
 
 Android'in 2026 Developer Verification özelliği, sertifikalı cihazlarda kayıtlı olmayan

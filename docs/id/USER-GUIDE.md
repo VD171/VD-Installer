@@ -141,6 +141,10 @@ Play Protect. Sebuah sakelar 3-arah:
 - **Selalu mati**, paksa mati dan pertahankan. WebUI memperingatkan: membiarkannya mati adalah petunjuk
   stealth dan menonaktifkan pemindaian malware untuk setiap pemasangan.
 
+Jika suatu proses sebelumnya atau alat lain meninggalkan pengaturan verifikator sisa, tampilan ini
+menandainya dan menawarkan **Pulihkan ke bawaan** satu ketuk. Itu adalah pilihan Anda dan tidak pernah
+otomatis.
+
 ### 6.3 Developer Verification
 
 Developer Verification Android 2026 memblokir pemasangan aplikasi dari pengembang yang tidak terdaftar pada

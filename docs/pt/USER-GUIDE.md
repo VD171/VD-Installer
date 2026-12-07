@@ -140,6 +140,9 @@ de pacotes do Play Protect. Um botão de 3 estados:
 - **Always off**, força desligado e mantém. A WebUI avisa: deixá-lo desligado é uma pista de furtividade
   e desabilita uma varredura de malware em toda instalação.
 
+Se uma execução anterior ou outra ferramenta deixou uma configuração residual do verificador, a visão a
+sinaliza e oferece um **Restaurar o padrão de fábrica** com um único toque. A escolha é sua e nunca automática.
+
 ### 6.3 Verificação de Desenvolvedor
 
 A Verificação de Desenvolvedor de 2026 do Android bloqueia a instalação de apps de desenvolvedores não

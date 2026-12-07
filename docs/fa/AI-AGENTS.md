@@ -53,6 +53,9 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `progress` | base64 رشته‌ی opid (نه JSON) | شیء پیشرفت زنده؛ `done:true` هنگام پایان |
 | `cancel` | base64 رشته‌ی opid | `{cancelled}` |
 | `verifier-status` | - | تنظیمات فعلی وریفایر |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` یک تنظیم باقی‌مانده‌ی وریفایر را که ارزش بازگرداندن دارد علامت می‌زند) |
+| `verifier-clean` | - | `{cleaned:true}` (تنظیم پیش‌فرض وریفایر را بازمی‌گرداند) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (عملیات جداشده‌ای که هنوز در حال اجرا هستند، برای اتصال مجدد) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | logهای کهنه را هرس می‌کند |

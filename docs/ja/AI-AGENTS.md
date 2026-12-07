@@ -53,6 +53,9 @@ WebUI をスクレイピングせず、このコントラクトを使ってく�
 | `progress` | opid 文字列の base64（JSON ではない） | ライブの進行状況オブジェクト。完了時に `done:true` |
 | `cancel` | opid 文字列の base64 | `{cancelled}` |
 | `verifier-status` | - | 現在の verifier 設定 |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` は復元する価値のある残存した verifier 設定を示します) |
+| `verifier-clean` | - | `{cleaned:true}` (ストックの verifier デフォルトを復元します) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (まだ実行中の切り離された操作。再接続するためのものです) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | 古いログを削除します |

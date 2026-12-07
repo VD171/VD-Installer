@@ -45,8 +45,8 @@
     });
   }
   function parse(r) { try { return JSON.parse(String(r.stdout).trim()); } catch (e) { return { ok: false, code: "ERR_PARSE", message: (r.stderr || r.stdout || "no response") }; } }
-  function api(verb, args) { return execCommand(HELPER + " " + verb + " " + b64(JSON.stringify(args || {}))).then(parse); }
-  function apiRaw(verb, raw) { return execCommand(HELPER + " " + verb + " " + b64(String(raw))).then(parse); }
+  function api(verb, args) { return execCommand(HELPER + " " + verb + " " + shq(b64(JSON.stringify(args || {})))).then(parse); }
+  function apiRaw(verb, raw) { return execCommand(HELPER + " " + verb + " " + shq(b64(String(raw)))).then(parse); }
 
   // --- VDLU updater bridge ----------------------------------------------
   var VDLU_STATE_DIR = "/data/adb/vdinstaller/vdlu";
@@ -186,16 +186,22 @@
         }
       } else if (p.result.code === "ERR_ALREADY_MOUNTED") {
         confirmDialog({ title: T("opt_make_system"), msg: T("ui_sm_collision", { tool: toolLabel(p.result.by) }), onOk: function () { runInstall(true); } });
-      } else { logLine(T("msg_installed_fail", { msg: p.result.message || "" })); if (p.result.hint) logLine("💡 " + T("hint_" + p.result.hint)); }
+      } else if (p.result.code === "ERR_BUSY") { logLine(T("ui_sm_busy")); }
+      else { logLine(T("msg_installed_fail", { msg: p.result.message || "" })); if (p.result.hint) logLine("💡 " + T("hint_" + p.result.hint)); }
     } else if (p.error) { logLine(T("msg_installed_fail", { msg: p.message || p.error })); }
   }
-  function poll(opid) {
+  function poll(opid, miss) {
+    miss = miss || 0;
     apiRaw("progress", opid).then(function (p) {
+      if (!p || (!p.phase && !p.done)) {   // op vanished (finished + cleaned, or worker died): stop after a few misses
+        if (miss + 1 >= 3) { finishInstall({ error: T("err_generic") }); return; }
+        timer = setTimeout(function () { poll(opid, miss + 1); }, 800); return;
+      }
       $("bar").style.width = (p.percent || 0) + "%";
       $("phase-text").textContent = phaseText(p.phase);
       if (p.item) { var ln = phaseText(p.phase) + ": " + p.item; if (ln !== lastItemLog) { logLine(ln); lastItemLog = ln; } }
       if (p.done) finishInstall(p);
-      else timer = setTimeout(function () { poll(opid); }, 800);
+      else timer = setTimeout(function () { poll(opid, 0); }, 800);
     });
   }
   function toolLabel(by) { return by === "vdbackup" ? "VDBackup" : by === "vdinstaller" ? "VDInstaller" : (by || "?"); }
@@ -248,6 +254,7 @@
       setRadio("devverif", c.devverif_mode || "restore");
       updateVerifierWarn();
     });
+    checkVerifierResidue();
   }
   function setRadio(name, val) {
     document.querySelectorAll('input[name="' + name + '"]').forEach(function (r) { r.checked = (r.value === val); });
@@ -256,6 +263,18 @@
     var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : "restore";
   }
   function updateVerifierWarn() { $("verifier-warn").classList.toggle("hidden", getRadio("verifier") !== "always_off"); }
+  // verify-and-nag: surface the residual Play Protect verifier tell and let the user restore the stock
+  // default. Never cleaned automatically (the user decides); the nag shows only when a residue is present.
+  function checkVerifierResidue() {
+    api("verifier-health", {}).then(function (h) {
+      var box = $("verifier-residue"); if (box) box.classList.toggle("hidden", !(h && h.is_tell));
+    });
+  }
+  $("verifier-clean-btn").addEventListener("click", function () {
+    confirmDialog({ title: T("opt_verifier_head"), msg: T("verifier_residue_confirm"), onOk: function () {
+      api("verifier-clean", {}).then(function () { checkVerifierResidue(); });
+    } });
+  });
   var saveTimer = null;
   function saveOptions() {
     clearTimeout(saveTimer);
@@ -282,9 +301,14 @@
   function loadAbout() { api("version", {}).then(function (r) { if (r.version) $("ver").textContent = r.version + " (" + r.versionCode + ")"; }); }
 
   // --- restore install-source + activity log ----------------------------
-  function pollSimple(opid, done) {
+  function pollSimple(opid, done, miss) {
+    miss = miss || 0;
     apiRaw("progress", opid).then(function (p) {
-      if (p.done) done(p); else setTimeout(function () { pollSimple(opid, done); }, 800);
+      if (!p || (!p.phase && !p.done)) {   // op vanished: stop after a few misses
+        if (miss + 1 >= 3) { done({ error: "vanished" }); return; }
+        setTimeout(function () { pollSimple(opid, done, miss + 1); }, 800); return;
+      }
+      if (p.done) done(p); else setTimeout(function () { pollSimple(opid, done, 0); }, 800);
     });
   }
   var restoreSel = null;
@@ -446,7 +470,8 @@
       pollSimple(r.opid, function (p) {
         if (p.code === "ERR_ALREADY_MOUNTED") {
           confirmDialog({ title: T("opt_make_system"), msg: T("ui_sm_collision", { tool: toolLabel(p.by) }), onOk: function () { runMakeSystem(pkg, priv, true); } });
-        } else if (p.package && !p.error) { $("make-system-status").textContent = T(p.live ? "msg_system_ok_live" : "msg_system_ok_reboot", { pkg: p.package }); loadSysmounts(); if (p.hide_hint) showMountHide(); }
+        } else if (p.code === "ERR_BUSY" || p.error === "ERR_BUSY") { $("make-system-status").textContent = T("ui_sm_busy"); }
+        else if (p.package && !p.error) { $("make-system-status").textContent = T(p.live ? "msg_system_ok_live" : "msg_system_ok_reboot", { pkg: p.package }); loadSysmounts(); if (p.hide_hint) showMountHide(); }
         else $("make-system-status").textContent = T("msg_system_fail", { msg: (p.message || p.error || "") });
       });
     });
@@ -470,7 +495,21 @@
     });
   }
 
+  // reattach to a still-running detached op after the WebUI is reopened, so a long install the user
+  // navigated away from keeps showing progress instead of a blank card.
+  function reattachOps() {
+    api("list-ops", {}).then(function (r) {
+      if (!r || !r.ops) return;
+      for (var i = 0; i < r.ops.length; i++) {
+        var o = r.ops[i];
+        if (!o.opid || (o.progress && o.progress.done)) continue;
+        curOpid = o.opid; $("progress-card").classList.remove("hidden"); $("install-btn").disabled = true; poll(o.opid); break;
+      }
+    });
+  }
+
   // --- boot -------------------------------------------------------------
+  if (window.I18N.primeFromCache) window.I18N.primeFromCache();   // paint the saved language before the async config-get (no English flash)
   api("config-get", {}).then(function (c) {
     var lang = (c && c.language) ? c.language : "auto";
     window.I18N.init(lang).then(function () { selectMode("single"); });
@@ -478,4 +517,5 @@
   loadUsers();
   loadAbout();
   initVdlu();
+  reattachOps();
 })();

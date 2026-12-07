@@ -53,6 +53,9 @@ abfragst. Scrape nicht die WebUI, nutze diesen Vertrag.
 | `progress` | base64 des opid-Strings (nicht JSON) | das Live-Fortschrittsobjekt, `done:true` wenn abgeschlossen |
 | `cancel` | base64 des opid-Strings | `{cancelled}` |
 | `verifier-status` | - | die aktuellen Verifizierer-Einstellungen |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` kennzeichnet eine zurückgebliebene Verifizierer-Einstellung, die wiederhergestellt werden sollte) |
+| `verifier-clean` | - | `{cleaned:true}` (stellt die Werkseinstellung des Verifizierers wieder her) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (abgekoppelte Vorgänge, die noch laufen, zum erneuten Verbinden) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | bereinigt veraltete Logs |

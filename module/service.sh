@@ -27,9 +27,15 @@ for _m in /data/adb/vdinstaller/.staging/*; do
   rm -rf "/data/local/tmp/.${_m##*/}" "$_m" 2>/dev/null
 done
 rm -rf /data/local/tmp/.sx7.* 2>/dev/null
+# reap orphan scratch and stale pidfiles a SIGKILL left behind (nothing of ours runs yet at boot)
+rm -rf /data/adb/vdinstaller/staging/* 2>/dev/null
+rm -f /data/adb/vdinstaller/logs/*.pid 2>/dev/null
+rmdir /data/adb/.vdsysmount.lock 2>/dev/null
 
 sh "$MODDIR/scripts/helper.sh" sysmount-migrate >/dev/null 2>&1
 sh "$MODDIR/scripts/helper.sh" sysmount-gc >/dev/null 2>&1
+sh "$MODDIR/scripts/helper.sh" verifier-restore-boot >/dev/null 2>&1
+rm -f /data/adb/vdinstaller/apply.busy 2>/dev/null
 
 # VDInstaller is LIVE-pure (WebUI + scripts + bundled binaries under the module dir; no mount,
 # no Zygisk, no sepolicy), so there is no runtime daemon. The only boot work is the VDLU

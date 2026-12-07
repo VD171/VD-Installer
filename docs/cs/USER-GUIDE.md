@@ -139,6 +139,9 @@ Play Protect. Třístavový přepínač:
 - **Vždy vypnuto**, vynutit vypnuto a ponechat. WebUI varuje: ponechat to vypnuté je stealth prozrazení a
   vypíná kontrolu malwaru pro každou instalaci.
 
+Pokud předchozí spuštění nebo jiný nástroj zanechal pozůstalé nastavení verifikátoru, zobrazení ho
+označí a nabídne jedním klepnutím **Obnovit výchozí**. Je to vaše volba a nikdy není automatická.
+
 ### 6.3 Developer Verification
 
 Developer Verification Androidu z roku 2026 blokuje instalaci aplikací od neregistrovaných vývojářů na

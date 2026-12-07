@@ -52,6 +52,9 @@ scrape the WebUI, use this contract.
 | `progress` | base64 of the opid string (not JSON) | the live progress object, `done:true` when finished |
 | `cancel` | base64 of the opid string | `{cancelled}` |
 | `verifier-status` | - | the current verifier settings |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` flags a leftover verifier setting worth restoring) |
+| `verifier-clean` | - | `{cleaned:true}` (restores the stock verifier default) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (detached operations still running, for reattaching) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | prunes stale logs |

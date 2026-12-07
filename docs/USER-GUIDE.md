@@ -140,6 +140,9 @@ package verifier. A 3-way toggle:
 - **Always off**, force it off and keep it. The WebUI warns: leaving it off is a stealth tell and
   disables a malware scan for every install.
 
+If a previous run or another tool left a leftover verifier setting behind, the view flags it and
+offers a one-tap **Restore to stock**. It is your choice and never automatic.
+
 ### 6.3 Developer Verification
 
 Android's 2026 Developer Verification blocks installing apps from unregistered developers on

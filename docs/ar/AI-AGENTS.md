@@ -52,6 +52,9 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `progress` | base64 لسلسلة opid (لا JSON) | كائن التقدّم الحي؛ `done:true` عند الانتهاء |
 | `cancel` | base64 لسلسلة opid | `{cancelled}` |
 | `verifier-status` | - | إعدادات المدقّق الحالية |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` يشير إلى إعداد مدقّق متبقٍّ يستحق الاستعادة) |
+| `verifier-clean` | - | `{cleaned:true}` (يستعيد الإعداد الافتراضي للمدقّق) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (العمليات المنفصلة التي لا تزال قيد التشغيل، لإعادة الربط) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | يقلّم السجلات القديمة |

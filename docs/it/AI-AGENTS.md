@@ -53,6 +53,9 @@ Non fare scraping della WebUI, usa questo contratto.
 | `progress` | base64 della stringa opid (non JSON) | l'oggetto di avanzamento dal vivo, `done:true` al termine |
 | `cancel` | base64 della stringa opid | `{cancelled}` |
 | `verifier-status` | - | le impostazioni correnti del verificatore |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` segnala un'impostazione residua del verificatore che conviene ripristinare) |
+| `verifier-clean` | - | `{cleaned:true}` (ripristina il valore di fabbrica del verificatore) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (operazioni distaccate ancora in esecuzione, per riagganciarle) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | elimina i log obsoleti |

@@ -53,6 +53,9 @@ döndürür. WebUI'yi kazımayın, bu sözleşmeyi kullanın.
 | `progress` | opid dizesinin base64'ü (JSON değil) | canlı ilerleme nesnesi, bitince `done:true` |
 | `cancel` | opid dizesinin base64'ü | `{cancelled}` |
 | `verifier-status` | - | mevcut doğrulayıcı ayarları |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell`, geri yüklenmeye değer artık kalmış bir doğrulayıcı ayarını işaret eder) |
+| `verifier-clean` | - | `{cleaned:true}` (doğrulayıcının varsayılan ayarını geri yükler) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (hâlâ çalışan ayrık işlemler, yeniden bağlanmak için) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | eski günlükleri budar |

@@ -52,6 +52,9 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `progress` | opid 字符串的 base64（非 JSON） | 实时进度对象，完成时为 `done:true` |
 | `cancel` | opid 字符串的 base64 | `{cancelled}` |
 | `verifier-status` | - | 当前验证器设置 |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` 标记一个值得恢复的残留验证器设置) |
+| `verifier-clean` | - | `{cleaned:true}` (恢复原厂验证器默认值) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (仍在运行的已分离操作，用于重新连接) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | 清理过期日志 |

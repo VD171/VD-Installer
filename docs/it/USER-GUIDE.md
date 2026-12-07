@@ -141,6 +141,9 @@ verificatore di pacchetti di Play Protect. Un interruttore a 3 stati:
 - **Sempre disattivo**, forzalo disattivo e mantienilo. La WebUI avvisa: lasciarlo disattivato è una spia
   di stealth e disabilita una scansione malware per ogni installazione.
 
+Se un'esecuzione precedente o un altro strumento ha lasciato un'impostazione residua del verificatore, la
+vista la segnala e offre un **Ripristina il valore di fabbrica** con un solo tocco. La scelta è tua e non è mai automatica.
+
 ### 6.3 Developer Verification
 
 La Developer Verification di Android del 2026 impedisce l'installazione di app da sviluppatori non

@@ -141,6 +141,9 @@ Una instalación cargada de forma lateral puede ser rechazada con
 - **Siempre desactivado**, fuérzalo desactivado y mantenlo. La WebUI advierte: dejarlo desactivado es
   una pista de sigilo y desactiva un escaneo de malware en cada instalación.
 
+Si una ejecución anterior u otra herramienta dejó un ajuste residual del verificador, la vista lo señala y
+ofrece un **Restaurar a valores de fábrica** con un solo toque. Es tu elección y nunca es automático.
+
 ### 6.3 Developer Verification
 
 La Developer Verification de 2026 de Android bloquea la instalación de apps de desarrolladores no

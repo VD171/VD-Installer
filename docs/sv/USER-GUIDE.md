@@ -140,6 +140,9 @@ paketverifierare. En 3-vägs växel:
 - **Alltid av**, tvinga av den och behåll den. WebUI varnar: att lämna den av är ett stealth-
   avslöjande och inaktiverar en skadeprogramskanning för varje installation.
 
+Om en tidigare körning eller ett annat verktyg lämnade kvar en verifierarinställning, flaggar vyn den och
+erbjuder **Återställ till fabriksstandard** med ett enda tryck. Det är ditt val och aldrig automatiskt.
+
 ### 6.3 Utvecklarverifiering
 
 Androids Utvecklarverifiering från 2026 blockerar installation av appar från oregistrerade utvecklare

@@ -140,6 +140,9 @@ pakketverifier van Play Protect. Een schakelaar met 3 standen:
 - **Altijd uit**, forceer het uit en houd het zo. De WebUI waarschuwt: het uit laten is een
   stealth-verklikker en schakelt een malwarescan uit voor elke installatie.
 
+Als een eerdere uitvoering of een ander hulpmiddel een achtergebleven verifier-instelling heeft
+achtergelaten, markeert de weergave die en biedt met één tik **Terug naar fabrieksstandaard** aan. Het is jouw keuze en nooit automatisch.
+
 ### 6.3 Developer Verification
 
 De Developer Verification van Android uit 2026 blokkeert het installeren van apps van niet-geregistreerde

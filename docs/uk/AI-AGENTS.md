@@ -52,6 +52,9 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `progress` | base64 рядка opid (не JSON) | живий об'єкт прогресу, `done:true` після завершення |
 | `cancel` | base64 рядка opid | `{cancelled}` |
 | `verifier-status` | - | поточні налаштування верифікатора |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` позначає залишене налаштування верифікатора, яке варто відновити) |
+| `verifier-clean` | - | `{cleaned:true}` (відновлює типове налаштування верифікатора) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (відʼєднані операції, які ще виконуються, для повторного підключення) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | очищує застарілі журнали |

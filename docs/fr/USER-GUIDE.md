@@ -144,6 +144,9 @@ le vérificateur de paquets de Play Protect. Un interrupteur à 3 positions :
 - **Toujours désactivé**, forcez-le désactivé et conservez-le. La WebUI avertit : le laisser désactivé
   est un indice de furtivité et désactive une analyse de malware à chaque installation.
 
+Si une exécution précédente ou un autre outil a laissé un réglage résiduel du vérificateur, la vue le
+signale et propose un **Rétablir la valeur d'origine** en un seul appui. C'est votre choix et ce n'est jamais automatique.
+
 ### 6.3 Developer Verification
 
 La Developer Verification 2026 d'Android bloque l'installation d'applis de développeurs non enregistrés

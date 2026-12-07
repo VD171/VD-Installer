@@ -52,6 +52,9 @@ pollar. Skrapa inte WebUI, använd det här kontraktet.
 | `progress` | base64 av opid-strängen (inte JSON) | det live förloppsobjektet, `done:true` när klart |
 | `cancel` | base64 av opid-strängen | `{cancelled}` |
 | `verifier-status` | - | de aktuella verifierarinställningarna |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` flaggar en kvarbliven verifierarinställning som är värd att återställa) |
+| `verifier-clean` | - | `{cleaned:true}` (återställer verifierarens fabriksstandard) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (frikopplade operationer som fortfarande körs, för att återkoppla) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | rensar inaktuella loggar |

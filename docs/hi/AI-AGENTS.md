@@ -53,6 +53,9 @@ WebUI को स्क्रैप न करें, इस अनुबंध �
 | `progress` | opid स्ट्रिंग का base64 (JSON नहीं) | लाइव प्रगति ऑब्जेक्ट, समाप्त होने पर `done:true` |
 | `cancel` | opid स्ट्रिंग का base64 | `{cancelled}` |
 | `verifier-status` | - | वर्तमान वेरिफ़ायर सेटिंग्स |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` एक बचे हुए वेरिफ़ायर सेटिंग को चिह्नित करता है जिसे बहाल करना उचित है) |
+| `verifier-clean` | - | `{cleaned:true}` (स्टॉक वेरिफ़ायर डिफ़ॉल्ट को बहाल करता है) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (अभी भी चल रहे अलग किए गए ऑपरेशन, फिर से जोड़ने के लिए) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | पुराने लॉग छाँटता है |

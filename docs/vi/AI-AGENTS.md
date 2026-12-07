@@ -53,6 +53,9 @@ và đọc đúng một đối tượng JSON trên stdout. Thành công là `{"o
 | `progress` | base64 của chuỗi opid (không phải JSON) | đối tượng tiến trình trực tiếp, `done:true` khi hoàn tất |
 | `cancel` | base64 của chuỗi opid | `{cancelled}` |
 | `verifier-status` | - | thiết lập trình xác minh hiện tại |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` đánh dấu một thiết lập trình xác minh còn sót lại đáng được khôi phục) |
+| `verifier-clean` | - | `{cleaned:true}` (khôi phục về mặc định gốc của trình xác minh) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (các thao tác đã tách vẫn đang chạy, để gắn lại) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | tỉa các nhật ký cũ |

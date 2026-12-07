@@ -52,6 +52,9 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `progress` | opid 문자열의 base64(JSON 아님) | 라이브 진행 상황 객체. 완료 시 `done:true` |
 | `cancel` | opid 문자열의 base64 | `{cancelled}` |
 | `verifier-status` | - | 현재 verifier 설정 |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` 은 복원할 가치가 있는 남은 verifier 설정을 표시합니다) |
+| `verifier-clean` | - | `{cleaned:true}` (스톡 verifier 기본값을 복원합니다) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (아직 실행 중인 분리된 작업, 다시 연결하기 위한 것입니다) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | 오래된 로그를 정리합니다 |

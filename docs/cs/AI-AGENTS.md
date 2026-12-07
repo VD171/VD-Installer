@@ -52,6 +52,9 @@ Nescrapujte WebUI, použijte tuto smlouvu.
 | `progress` | base64 řetězce opid (ne JSON) | živý objekt průběhu, `done:true` po dokončení |
 | `cancel` | base64 řetězce opid | `{cancelled}` |
 | `verifier-status` | - | aktuální nastavení verifikátoru |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` označuje pozůstalé nastavení verifikátoru, které stojí za obnovení) |
+| `verifier-clean` | - | `{cleaned:true}` (obnoví výchozí nastavení verifikátoru) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (odpojené operace, které stále běží, pro opětovné připojení) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | prořízne zastaralé logy |

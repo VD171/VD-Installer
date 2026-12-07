@@ -53,6 +53,9 @@ interrogez. Ne scrapez pas la WebUI, utilisez ce contrat.
 | `progress` | base64 de la chaîne opid (pas du JSON) | l'objet de progression en direct , `done:true` une fois terminé |
 | `cancel` | base64 de la chaîne opid | `{cancelled}` |
 | `verifier-status` | - | les réglages actuels du vérificateur |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` signale un réglage résiduel du vérificateur qui mérite d'être rétabli) |
+| `verifier-clean` | - | `{cleaned:true}` (rétablit la valeur d'origine du vérificateur) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (opérations détachées encore en cours, pour les rattacher) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | élague les logs obsolètes |

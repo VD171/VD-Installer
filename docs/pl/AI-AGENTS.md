@@ -53,6 +53,9 @@ zeskrobuj WebUI, używaj tego kontraktu.
 | `progress` | base64 ciągu opid (nie JSON) | obiekt postępu na żywo, `done:true` po zakończeniu |
 | `cancel` | base64 ciągu opid | `{cancelled}` |
 | `verifier-status` | - | bieżące ustawienia weryfikatora |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` oznacza pozostawione ustawienie weryfikatora, które warto przywrócić) |
+| `verifier-clean` | - | `{cleaned:true}` (przywraca domyślne ustawienie weryfikatora) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (odłączone operacje nadal działające, do ponownego podłączenia) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | przycina nieaktualne logi |

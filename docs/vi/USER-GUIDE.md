@@ -142,6 +142,10 @@ gói của Play Protect. Một công tắc 3 trạng thái:
 - **Always off**, buộc tắt và giữ nguyên. WebUI cảnh báo: để nó tắt là một dấu hiệu lộ ẩn danh và vô
   hiệu hóa việc quét phần mềm độc hại cho mọi lần cài đặt.
 
+Nếu một lần chạy trước đó hoặc một công cụ khác để lại một thiết lập trình xác minh còn sót, chế độ xem
+này đánh dấu nó và cung cấp nút một chạm **Khôi phục về mặc định gốc**. Đó là lựa chọn của bạn và không
+bao giờ tự động.
+
 ### 6.3 Developer Verification
 
 Developer Verification năm 2026 của Android chặn việc cài đặt ứng dụng từ các nhà phát triển chưa đăng

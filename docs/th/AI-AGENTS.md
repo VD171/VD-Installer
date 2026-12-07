@@ -52,6 +52,9 @@ WebUI, ใช้สัญญานี้
 | `progress` | base64 ของสตริง opid (ไม่ใช่ JSON) | ออบเจกต์ความคืบหน้าแบบสด, `done:true` เมื่อเสร็จ |
 | `cancel` | base64 ของสตริง opid | `{cancelled}` |
 | `verifier-status` | - | การตั้งค่าตัวตรวจสอบปัจจุบัน |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` ทำเครื่องหมายการตั้งค่าตัวตรวจสอบที่ค้างอยู่ซึ่งควรคืนค่า) |
+| `verifier-clean` | - | `{cleaned:true}` (คืนค่าเริ่มต้นของตัวตรวจสอบแบบ stock) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (ปฏิบัติการที่แยกออกซึ่งยังทำงานอยู่ สำหรับเชื่อมต่อกลับ) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | ตัดล็อกที่ค้างเก่าทิ้ง |

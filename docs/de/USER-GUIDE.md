@@ -142,6 +142,9 @@ Paket-Verifizierer von Play Protect abgelehnt werden. Ein 3-Wege-Schalter:
 - **Immer aus**, erzwinge aus und behalte es bei. Die WebUI warnt: es aus zu lassen ist ein
   Stealth-Verräter und deaktiviert einen Malware-Scan für jede Installation.
 
+Wenn ein früherer Durchlauf oder ein anderes Tool eine zurückgebliebene Verifizierer-Einstellung
+hinterlassen hat, kennzeichnet die Ansicht sie und bietet mit einem Tippen **Auf Werkseinstellung zurücksetzen** an. Es ist Ihre Wahl und niemals automatisch.
+
 ### 6.3 Developer Verification
 
 Androids Developer Verification von 2026 blockiert die Installation von Apps nicht registrierter

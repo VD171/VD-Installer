@@ -53,6 +53,9 @@ Jangan scrape WebUI, gunakan kontrak ini.
 | `progress` | base64 dari string opid (bukan JSON) | objek progres langsung, `done:true` saat selesai |
 | `cancel` | base64 dari string opid | `{cancelled}` |
 | `verifier-status` | - | pengaturan verifikator saat ini |
+| `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` menandai pengaturan verifikator sisa yang layak dipulihkan) |
+| `verifier-clean` | - | `{cleaned:true}` (mengembalikan default bawaan verifikator) |
+| `list-ops` | - | `{ops:[{opid, progress}]}` (operasi terlepas yang masih berjalan, untuk disambungkan kembali) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
 | `sanitize` | - | memangkas log usang |

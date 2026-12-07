@@ -142,6 +142,9 @@ Instalacja spoza sklepu może zostać odrzucona przez weryfikator pakietów Play
 - **Always off**, wymuś wyłączenie i zachowaj. WebUI ostrzega: pozostawienie go wyłączonego zdradza
   tryb stealth i wyłącza skanowanie w poszukiwaniu złośliwego oprogramowania przy każdej instalacji.
 
+Jeśli poprzednie uruchomienie lub inne narzędzie pozostawiło ustawienie weryfikatora, widok oznacza je
+i oferuje jednym dotknięciem **Przywróć domyślne**. To Twój wybór i nigdy nie jest automatyczne.
+
 ### 6.3 Weryfikacja deweloperska
 
 Weryfikacja deweloperska Androida z 2026 roku blokuje instalowanie aplikacji od niezarejestrowanych

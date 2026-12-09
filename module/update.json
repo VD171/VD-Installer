@@ -2,5 +2,8 @@
   "version": "v1.08",
   "versionCode": 100800,
   "zipUrl": "https://github.com/VD171/VD-Installer/releases/download/v1.08/VD-Installer-v1.08-universal.zip",
-  "changelog": "https://raw.githubusercontent.com/VD171/VD-Installer/main/CHANGELOG.md"
+  "changelog": "https://raw.githubusercontent.com/VD171/VD-Installer/main/CHANGELOG.md",
+  "notes": "",
+  "size": 0,
+  "sha256": ""
 }

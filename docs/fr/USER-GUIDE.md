@@ -189,7 +189,7 @@ système.
 ## 7. Piloter VDInstaller depuis un assistant IA
 
 Le moteur parle un petit contrat JSON via `scripts/helper.sh`, de sorte qu'un agent peut piloter chaque
-action que la WebUI peut faire. Voir [AI-AGENTS](AI-AGENTS). Pilotez le contrat, ne scrapez pas la WebUI.
+action que la WebUI peut faire. Voir [AI-AGENTS](AI-AGENTS.md). Pilotez le contrat, ne scrapez pas la WebUI.
 
 ## 8. Dépannage et FAQ
 

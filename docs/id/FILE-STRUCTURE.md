@@ -63,15 +63,15 @@ ia bertahan melewati pembaruan.
 
 - Untuk memahami mesin, baca `scripts/common.sh` lalu `scripts/worker.sh`.
 - Untuk memahami antarmuka, baca `webroot/index.html` dan `webroot/scripts.js`.
-- Untuk mengotomatiskannya, baca [AI-AGENTS](AI-AGENTS) (kontrak JSON `helper.sh`).
-- Untuk bagaimana semuanya menyatu, baca [ARCHITECTURE](ARCHITECTURE).
+- Untuk mengotomatiskannya, baca [AI-AGENTS](AI-AGENTS.md) (kontrak JSON `helper.sh`).
+- Untuk bagaimana semuanya menyatu, baca [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Dokumentasi
 
-- [USER-GUIDE](USER-GUIDE), instalasi, mode-modenya, opsi, pemecahan masalah.
-- [ARCHITECTURE](ARCHITECTURE), bagaimana WebUI, helper dan worker menyatu.
-- [BINARIES](BINARIES), biner bawaan, provenans dan audit.
-- [AI-AGENTS](AI-AGENTS), kontrak JSON headless.
+- [USER-GUIDE](USER-GUIDE.md), instalasi, mode-modenya, opsi, pemecahan masalah.
+- [ARCHITECTURE](ARCHITECTURE.md), bagaimana WebUI, helper dan worker menyatu.
+- [BINARIES](BINARIES.md), biner bawaan, provenans dan audit.
+- [AI-AGENTS](AI-AGENTS.md), kontrak JSON headless.
 
 <!-- doc-footer -->
 

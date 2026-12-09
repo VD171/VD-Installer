@@ -63,15 +63,15 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 - เพื่อเข้าใจเอนจิน ให้อ่าน `scripts/common.sh` แล้วตามด้วย `scripts/worker.sh`
 - เพื่อเข้าใจ UI ให้อ่าน `webroot/index.html` และ `webroot/scripts.js`
-- เพื่อทำให้อัตโนมัติ ให้อ่าน [AI-AGENTS](AI-AGENTS) (สัญญา JSON ของ `helper.sh`)
-- เพื่อดูว่ามันประกอบกันอย่างไร ให้อ่าน [ARCHITECTURE](ARCHITECTURE)
+- เพื่อทำให้อัตโนมัติ ให้อ่าน [AI-AGENTS](AI-AGENTS.md) (สัญญา JSON ของ `helper.sh`)
+- เพื่อดูว่ามันประกอบกันอย่างไร ให้อ่าน [ARCHITECTURE](ARCHITECTURE.md)
 
 ## เอกสาร
 
-- [USER-GUIDE](USER-GUIDE), การติดตั้ง โหมดต่าง ๆ ตัวเลือก การแก้ปัญหา
-- [ARCHITECTURE](ARCHITECTURE), WebUI, helper และ worker ประกอบกันอย่างไร
-- [BINARIES](BINARIES), ไบนารีที่มาพร้อม ที่มา และการตรวจสอบ
-- [AI-AGENTS](AI-AGENTS), สัญญา JSON แบบไม่มีส่วนติดต่อ
+- [USER-GUIDE](USER-GUIDE.md), การติดตั้ง โหมดต่าง ๆ ตัวเลือก การแก้ปัญหา
+- [ARCHITECTURE](ARCHITECTURE.md), WebUI, helper และ worker ประกอบกันอย่างไร
+- [BINARIES](BINARIES.md), ไบนารีที่มาพร้อม ที่มา และการตรวจสอบ
+- [AI-AGENTS](AI-AGENTS.md), สัญญา JSON แบบไม่มีส่วนติดต่อ
 
 <!-- doc-footer -->
 

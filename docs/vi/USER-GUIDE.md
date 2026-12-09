@@ -187,7 +187,7 @@ mỗi ứng dụng được mount vẫn nằm trong mẫu ứng dụng hệ th�
 ## 7. Điều khiển VDInstaller từ trợ lý AI
 
 Engine giao tiếp bằng một hợp đồng JSON nhỏ qua `scripts/helper.sh`, nên một tác nhân có thể điều khiển
-mọi hành động mà WebUI có thể làm. Xem [AI-AGENTS](AI-AGENTS). Hãy điều khiển hợp đồng, đừng cào WebUI.
+mọi hành động mà WebUI có thể làm. Xem [AI-AGENTS](AI-AGENTS.md). Hãy điều khiển hợp đồng, đừng cào WebUI.
 
 ## 8. Khắc phục sự cố và câu hỏi thường gặp
 

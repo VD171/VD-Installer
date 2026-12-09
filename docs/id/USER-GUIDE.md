@@ -186,7 +186,7 @@ melihat tiap aplikasi yang di-mount tetap berada dalam pola aplikasi sistem.
 ## 7. Mengendalikan VDInstaller dari asisten AI
 
 Mesinnya berbicara dengan sebuah kontrak JSON kecil lewat `scripts/helper.sh`, sehingga sebuah agen dapat
-mengendalikan setiap tindakan yang dapat dilakukan WebUI. Lihat [AI-AGENTS](AI-AGENTS). Kendalikan
+mengendalikan setiap tindakan yang dapat dilakukan WebUI. Lihat [AI-AGENTS](AI-AGENTS.md). Kendalikan
 kontraknya, jangan scrape WebUI-nya.
 
 ## 8. Pemecahan masalah dan FAQ

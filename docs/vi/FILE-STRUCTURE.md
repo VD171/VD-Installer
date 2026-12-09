@@ -63,15 +63,15 @@ mục mô-đun, nên nó tồn tại qua các lần cập nhật.
 
 - Để hiểu engine, hãy đọc `scripts/common.sh` rồi `scripts/worker.sh`.
 - Để hiểu giao diện, hãy đọc `webroot/index.html` và `webroot/scripts.js`.
-- Để tự động hóa nó, hãy đọc [AI-AGENTS](AI-AGENTS) (hợp đồng JSON của `helper.sh`).
-- Để biết các phần khớp nhau thế nào, hãy đọc [ARCHITECTURE](ARCHITECTURE).
+- Để tự động hóa nó, hãy đọc [AI-AGENTS](AI-AGENTS.md) (hợp đồng JSON của `helper.sh`).
+- Để biết các phần khớp nhau thế nào, hãy đọc [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Tài liệu
 
-- [USER-GUIDE](USER-GUIDE), cài đặt, các chế độ, tùy chọn, khắc phục sự cố.
-- [ARCHITECTURE](ARCHITECTURE), WebUI, helper và worker khớp nhau thế nào.
-- [BINARIES](BINARIES), các tệp nhị phân đi kèm, nguồn gốc và kiểm toán.
-- [AI-AGENTS](AI-AGENTS), hợp đồng JSON không giao diện.
+- [USER-GUIDE](USER-GUIDE.md), cài đặt, các chế độ, tùy chọn, khắc phục sự cố.
+- [ARCHITECTURE](ARCHITECTURE.md), WebUI, helper và worker khớp nhau thế nào.
+- [BINARIES](BINARIES.md), các tệp nhị phân đi kèm, nguồn gốc và kiểm toán.
+- [AI-AGENTS](AI-AGENTS.md), hợp đồng JSON không giao diện.
 
 <!-- doc-footer -->
 

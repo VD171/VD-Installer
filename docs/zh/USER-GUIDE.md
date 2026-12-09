@@ -165,7 +165,7 @@ VDInstaller 可以把一个已安装的应用挂载为**系统应用**，而完�
 ## 7. 通过 AI 助手驱动 VDInstaller
 
 引擎通过 `scripts/helper.sh` 使用一个小型 JSON 契约通信，因此代理可以驱动 WebUI 能做的每一个动作。参见
-[AI-AGENTS](AI-AGENTS)。请驱动该契约，不要抓取 WebUI。
+[AI-AGENTS](AI-AGENTS.md)。请驱动该契约，不要抓取 WebUI。
 
 ## 8. 故障排除与常见问题
 

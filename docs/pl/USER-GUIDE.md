@@ -186,7 +186,7 @@ dzięki czemu widzisz, że każda zamontowana aplikacja pozostaje w ramach wzorc
 ## 7. Sterowanie VDInstaller z asystenta AI
 
 Silnik mówi w małym kontrakcie JSON przez `scripts/helper.sh`, więc agent może wykonać każdą akcję,
-którą potrafi WebUI. Zobacz [AI-AGENTS](AI-AGENTS). Steruj kontraktem, nie zeskrobuj WebUI.
+którą potrafi WebUI. Zobacz [AI-AGENTS](AI-AGENTS.md). Steruj kontraktem, nie zeskrobuj WebUI.
 
 ## 8. Rozwiązywanie problemów i FAQ
 

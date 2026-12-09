@@ -184,7 +184,7 @@ dat elke gemounte app binnen het systeem-app-patroon blijft.
 ## 7. VDInstaller aansturen vanuit een AI-assistent
 
 De engine spreekt een klein JSON-contract over `scripts/helper.sh`, zodat een agent elke actie kan
-aansturen die de WebUI kan. Zie [AI-AGENTS](AI-AGENTS). Stuur het contract aan, scrape de WebUI niet.
+aansturen die de WebUI kan. Zie [AI-AGENTS](AI-AGENTS.md). Stuur het contract aan, scrape de WebUI niet.
 
 ## 8. Problemen oplossen en FAQ
 

@@ -183,7 +183,7 @@ cada app montado permanece dentro do padrão de app de sistema.
 ## 7. Controlando o VDInstaller a partir de um assistente de IA
 
 O motor fala um pequeno contrato JSON por `scripts/helper.sh`, então um agente pode comandar toda ação que
-a WebUI pode. Veja [AI-AGENTS](AI-AGENTS). Comande o contrato, não raspe a WebUI.
+a WebUI pode. Veja [AI-AGENTS](AI-AGENTS.md). Comande o contrato, não raspe a WebUI.
 
 ## 8. Resolução de problemas e FAQ
 

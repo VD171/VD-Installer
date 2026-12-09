@@ -63,15 +63,15 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 - Motoru anlamak için `scripts/common.sh` ardından `scripts/worker.sh` dosyalarını okuyun.
 - UI'yi anlamak için `webroot/index.html` ve `webroot/scripts.js` dosyalarını okuyun.
-- Onu otomatikleştirmek için [AI-AGENTS](AI-AGENTS) (the `helper.sh` JSON sözleşmesi) bölümünü okuyun.
-- Nasıl bir araya geldiğini görmek için [ARCHITECTURE](ARCHITECTURE) bölümünü okuyun.
+- Onu otomatikleştirmek için [AI-AGENTS](AI-AGENTS.md) (the `helper.sh` JSON sözleşmesi) bölümünü okuyun.
+- Nasıl bir araya geldiğini görmek için [ARCHITECTURE](ARCHITECTURE.md) bölümünü okuyun.
 
 ## Belgeler
 
-- [USER-GUIDE](USER-GUIDE), kurulum, modlar, seçenekler, sorun giderme.
-- [ARCHITECTURE](ARCHITECTURE), WebUI, helper ve worker'ın nasıl bir araya geldiği.
-- [BINARIES](BINARIES), paketlenmiş ikili dosyalar, köken ve denetim.
-- [AI-AGENTS](AI-AGENTS), başlıksız JSON sözleşmesi.
+- [USER-GUIDE](USER-GUIDE.md), kurulum, modlar, seçenekler, sorun giderme.
+- [ARCHITECTURE](ARCHITECTURE.md), WebUI, helper ve worker'ın nasıl bir araya geldiği.
+- [BINARIES](BINARIES.md), paketlenmiş ikili dosyalar, köken ve denetim.
+- [AI-AGENTS](AI-AGENTS.md), başlıksız JSON sözleşmesi.
 
 <!-- doc-footer -->
 

@@ -63,15 +63,15 @@ Modulverzeichnisses, sodass er Updates übersteht.
 
 - Um die Engine zu verstehen, lies `scripts/common.sh` und dann `scripts/worker.sh`.
 - Um die Oberfläche zu verstehen, lies `webroot/index.html` und `webroot/scripts.js`.
-- Um es zu automatisieren, lies [AI-AGENTS](AI-AGENTS) (den `helper.sh`-JSON-Vertrag).
-- Um zu sehen, wie es zusammenpasst, lies [ARCHITECTURE](ARCHITECTURE).
+- Um es zu automatisieren, lies [AI-AGENTS](AI-AGENTS.md) (den `helper.sh`-JSON-Vertrag).
+- Um zu sehen, wie es zusammenpasst, lies [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Dokumentation
 
-- [USER-GUIDE](USER-GUIDE), Installation, die Modi, Optionen, Fehlerbehebung.
-- [ARCHITECTURE](ARCHITECTURE), wie WebUI, Helper und Worker zusammenpassen.
-- [BINARIES](BINARIES), mitgelieferte Binaries, Herkunft und Prüfung.
-- [AI-AGENTS](AI-AGENTS), der headless JSON-Vertrag.
+- [USER-GUIDE](USER-GUIDE.md), Installation, die Modi, Optionen, Fehlerbehebung.
+- [ARCHITECTURE](ARCHITECTURE.md), wie WebUI, Helper und Worker zusammenpassen.
+- [BINARIES](BINARIES.md), mitgelieferte Binaries, Herkunft und Prüfung.
+- [AI-AGENTS](AI-AGENTS.md), der headless JSON-Vertrag.
 
 <!-- doc-footer -->
 

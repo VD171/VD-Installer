@@ -186,7 +186,7 @@ dass jede gemountete App innerhalb des System-App-Musters bleibt.
 ## 7. VDInstaller über einen KI-Assistenten steuern
 
 Die Engine spricht einen kleinen JSON-Vertrag über `scripts/helper.sh`, sodass ein Agent jede Aktion
-ausführen kann, die auch die WebUI kann. Siehe [AI-AGENTS](AI-AGENTS). Steuere den Vertrag, scrape nicht
+ausführen kann, die auch die WebUI kann. Siehe [AI-AGENTS](AI-AGENTS.md). Steuere den Vertrag, scrape nicht
 die WebUI.
 
 ## 8. Fehlerbehebung und FAQ

@@ -183,7 +183,7 @@ varje monterad app håller sig inom systemapp-mönstret.
 ## 7. Styra VDInstaller från en AI-assistent
 
 Motorn talar ett litet JSON-kontrakt över `scripts/helper.sh`, så en agent kan styra varje åtgärd som
-WebUI kan. Se [AI-AGENTS](AI-AGENTS). Styr kontraktet, skrapa inte WebUI.
+WebUI kan. Se [AI-AGENTS](AI-AGENTS.md). Styr kontraktet, skrapa inte WebUI.
 
 ## 8. Felsökning och vanliga frågor
 

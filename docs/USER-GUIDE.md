@@ -181,7 +181,7 @@ stays within the system-app pattern.
 ## 7. Driving VDInstaller from an AI assistant
 
 The engine speaks a small JSON contract over `scripts/helper.sh`, so an agent can drive every action
-the WebUI can. See [AI-AGENTS](AI-AGENTS). Drive the contract, do not scrape the WebUI.
+the WebUI can. See [AI-AGENTS](AI-AGENTS.md). Drive the contract, do not scrape the WebUI.
 
 ## 8. Troubleshooting and FAQ
 

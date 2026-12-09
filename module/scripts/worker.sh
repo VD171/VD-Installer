@@ -58,9 +58,17 @@ cleanup() {
     [ -e "$_pf" ] || continue
     _pp="$(cat "$_pf" 2>/dev/null)"; [ -n "$_pp" ] || continue
     kill -0 "$_pp" 2>/dev/null || continue
-    # guard against PID reuse: the live pid must still be THIS op's worker (its opid is in the cmdline)
-    cat "/proc/$_pp/cmdline" 2>/dev/null | tr '\0' ' ' | grep -q "$(basename "$_pf" .pid)" || continue
-    _ab=1; break
+    # PID-reuse guard: the live pid must still be THIS op's worker (opid in cmdline). Read cmdline
+    # DETACHED with a ~3s timeout, since a D-state sibling makes the read block and ignore signals; a
+    # direct read would hang cleanup forever. On timeout treat the sibling as live (keep apply.busy
+    # deferred, conservative). Use .t+mv so the wait-loop never sees a half-written file.
+    _oid="$(basename "$_pf" .pid)"
+    _abf="$LOGS/.abchk.$OPID.$_pp"; rm -f "$_abf" "$_abf.t"
+    ( { if tr '\0' ' ' < "/proc/$_pp/cmdline" 2>/dev/null | grep -qF "$_oid"; then echo 1; else echo 0; fi; } > "$_abf.t" && mv -f "$_abf.t" "$_abf" 2>/dev/null ) & _abp=$!
+    _abw=0; while [ ! -f "$_abf" ] && kill -0 "$_abp" 2>/dev/null; do sleep 0.2; _abw=$((_abw+1)); [ "$_abw" -ge 15 ] && break; done
+    if [ ! -f "$_abf" ]; then kill -9 "$_abp" 2>/dev/null; rm -f "$_abf" "$_abf.t"; _ab=1; break; fi
+    _abr="$(cat "$_abf" 2>/dev/null)"; rm -f "$_abf"
+    [ "$_abr" = 1 ] && { _ab=1; break; }
   done
   [ "$_ab" = 0 ] && rm -f "$APPLY_BUSY"
 }

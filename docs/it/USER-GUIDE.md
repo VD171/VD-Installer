@@ -185,7 +185,7 @@ vedere che ogni app montata resta all'interno del pattern dell'app di sistema.
 ## 7. Pilotare VDInstaller da un assistente IA
 
 Il motore parla un piccolo contratto JSON tramite `scripts/helper.sh`, così un agente può pilotare ogni
-azione che la WebUI può compiere. Vedi [AI-AGENTS](AI-AGENTS). Pilota il contratto, non fare scraping della
+azione che la WebUI può compiere. Vedi [AI-AGENTS](AI-AGENTS.md). Pilota il contratto, non fare scraping della
 WebUI.
 
 ## 8. Risoluzione dei problemi e FAQ

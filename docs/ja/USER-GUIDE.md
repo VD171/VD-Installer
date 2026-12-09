@@ -183,7 +183,7 @@ VDInstaller は、インストール済みのアプリを `/system` に一切触
 ## 7. AI アシスタントから VDInstaller を操作する
 
 エンジンは `scripts/helper.sh` を介して小さな JSON コントラクトを話すので、エージェントは WebUI が
-できるすべてのアクションを操作できます。[AI-AGENTS](AI-AGENTS) を参照してください。WebUI を
+できるすべてのアクションを操作できます。[AI-AGENTS](AI-AGENTS.md) を参照してください。WebUI を
 スクレイピングするのではなく、コントラクトを操作してください。
 
 ## 8. トラブルシューティングと FAQ

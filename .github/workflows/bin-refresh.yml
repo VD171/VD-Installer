@@ -201,7 +201,7 @@ jobs:
           if gh release view "${VER}" >/dev/null 2>&1; then
             gh release upload "${VER}" dist/*.zip --clobber
           else
-            gh release create "${VER}" --title "VD INSTALLER ${VER} (binary refresh)" --generate-notes dist/*.zip
+            gh release create "${VER}" --title "VD INSTALLER ${VER} (binary refresh)" --notes 'Binary refresh: rebuilt native binaries (jq, abx2xml, xml2abx), no functional change.' dist/*.zip
           fi
           # Channel banner, always LAST (idempotent: strip any prior banner before re-adding).
           body="$(gh release view "${VER}" --json body -q .body | grep -vi 't.me/Priv8_VD')"

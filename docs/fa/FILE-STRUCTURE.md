@@ -63,15 +63,15 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 - برای درک موتور، `scripts/common.sh` و سپس `scripts/worker.sh` را بخوانید.
 - برای درک رابط کاربری، `webroot/index.html` و `webroot/scripts.js` را بخوانید.
-- برای خودکارسازی آن، [AI-AGENTS](AI-AGENTS) (قرارداد JSON مربوط به `helper.sh`) را بخوانید.
-- برای اینکه ببینید چگونه کنار هم قرار می‌گیرند، [ARCHITECTURE](ARCHITECTURE) را بخوانید.
+- برای خودکارسازی آن، [AI-AGENTS](AI-AGENTS.md) (قرارداد JSON مربوط به `helper.sh`) را بخوانید.
+- برای اینکه ببینید چگونه کنار هم قرار می‌گیرند، [ARCHITECTURE](ARCHITECTURE.md) را بخوانید.
 
 ## مستندات
 
-- [USER-GUIDE](USER-GUIDE), نصب، حالت‌ها، گزینه‌ها، عیب‌یابی.
-- [ARCHITECTURE](ARCHITECTURE), چگونگی کنار هم قرار گرفتن WebUI، helper و worker.
-- [BINARIES](BINARIES), باینری‌های همراه، منشأ و حسابرسی.
-- [AI-AGENTS](AI-AGENTS), قرارداد JSON بدون رابط.
+- [USER-GUIDE](USER-GUIDE.md), نصب، حالت‌ها، گزینه‌ها، عیب‌یابی.
+- [ARCHITECTURE](ARCHITECTURE.md), چگونگی کنار هم قرار گرفتن WebUI، helper و worker.
+- [BINARIES](BINARIES.md), باینری‌های همراه، منشأ و حسابرسی.
+- [AI-AGENTS](AI-AGENTS.md), قرارداد JSON بدون رابط.
 
 <!-- doc-footer -->
 

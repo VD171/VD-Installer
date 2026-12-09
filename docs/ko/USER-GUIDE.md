@@ -177,7 +177,7 @@ VDInstaller는 `/system` 을 전혀 건드리지 않고 설치된 앱을 **시�
 ## 7. AI 어시스턴트에서 VDInstaller 구동하기
 
 엔진은 `scripts/helper.sh` 를 통해 작은 JSON 계약을 말하므로, 에이전트가 WebUI가 할 수 있는 모든 동작을
-구동할 수 있습니다. [AI-AGENTS](AI-AGENTS) 를 참조하세요. WebUI를 스크레이핑하지 말고 계약을
+구동할 수 있습니다. [AI-AGENTS](AI-AGENTS.md) 를 참조하세요. WebUI를 스크레이핑하지 말고 계약을
 구동하세요.
 
 ## 8. 문제 해결 및 FAQ

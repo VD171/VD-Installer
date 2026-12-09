@@ -63,15 +63,15 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 - エンジンを理解するには、`scripts/common.sh` を読んでから `scripts/worker.sh` を読みます。
 - UI を理解するには、`webroot/index.html` と `webroot/scripts.js` を読みます。
-- 自動化するには、[AI-AGENTS](AI-AGENTS)（`helper.sh` の JSON コントラクト）を読みます。
-- どう組み合わさるかについては、[ARCHITECTURE](ARCHITECTURE) を読みます。
+- 自動化するには、[AI-AGENTS](AI-AGENTS.md)（`helper.sh` の JSON コントラクト）を読みます。
+- どう組み合わさるかについては、[ARCHITECTURE](ARCHITECTURE.md) を読みます。
 
 ## ドキュメント
 
-- [USER-GUIDE](USER-GUIDE), インストール、モード、オプション、トラブルシューティング。
-- [ARCHITECTURE](ARCHITECTURE), WebUI、helper、worker がどう組み合わさるか。
-- [BINARIES](BINARIES), 同梱バイナリ、来歴、監査。
-- [AI-AGENTS](AI-AGENTS), ヘッドレスの JSON コントラクト。
+- [USER-GUIDE](USER-GUIDE.md), インストール、モード、オプション、トラブルシューティング。
+- [ARCHITECTURE](ARCHITECTURE.md), WebUI、helper、worker がどう組み合わさるか。
+- [BINARIES](BINARIES.md), 同梱バイナリ、来歴、監査。
+- [AI-AGENTS](AI-AGENTS.md), ヘッドレスの JSON コントラクト。
 
 <!-- doc-footer -->
 

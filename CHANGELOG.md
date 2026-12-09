@@ -27,6 +27,12 @@
 
 All notable changes to VDInstaller are documented here. This file is English only.
 
+## v1.09
+
+- A backgrounded install no longer stalls if another operation is wedged. The cleanup step that checks whether a sibling operation is still running now gives up after a few seconds instead of waiting forever, so the busy marker and the wakelock are always released.
+- The Updates tab now follows the light and dark theme for its secondary text and its warning highlight, instead of fixed colors.
+- Documentation cross-links now resolve correctly on the web, they were missing the file extension.
+
 ## v1.08
 
 - The flashless self-update now runs on boot as intended. An earlier build left the boot check inert because it never set the update engine environment, so updates only applied from the Updates tab. The boot path self-updates the fleet again.

@@ -62,15 +62,15 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 - 要理解引擎，先读 `scripts/common.sh`，再读 `scripts/worker.sh`。
 - 要理解界面，读 `webroot/index.html` 和 `webroot/scripts.js`。
-- 要自动化它，读 [AI-AGENTS](AI-AGENTS)（`helper.sh` 的 JSON 契约）。
-- 要了解各部分如何协同，读 [ARCHITECTURE](ARCHITECTURE)。
+- 要自动化它，读 [AI-AGENTS](AI-AGENTS.md)（`helper.sh` 的 JSON 契约）。
+- 要了解各部分如何协同，读 [ARCHITECTURE](ARCHITECTURE.md)。
 
 ## 文档
 
-- [USER-GUIDE](USER-GUIDE), 安装、各种模式、选项、故障排除。
-- [ARCHITECTURE](ARCHITECTURE), WebUI、helper 和 worker 如何协同。
-- [BINARIES](BINARIES), 捆绑的二进制文件、来源与审计。
-- [AI-AGENTS](AI-AGENTS), 无界面的 JSON 契约。
+- [USER-GUIDE](USER-GUIDE.md), 安装、各种模式、选项、故障排除。
+- [ARCHITECTURE](ARCHITECTURE.md), WebUI、helper 和 worker 如何协同。
+- [BINARIES](BINARIES.md), 捆绑的二进制文件、来源与审计。
+- [AI-AGENTS](AI-AGENTS.md), 无界面的 JSON 契约。
 
 <!-- doc-footer -->
 

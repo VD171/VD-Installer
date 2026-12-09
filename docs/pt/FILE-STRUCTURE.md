@@ -63,15 +63,15 @@ módulo, então sobrevive às atualizações.
 
 - Para entender o motor, leia `scripts/common.sh` e depois `scripts/worker.sh`.
 - Para entender a interface, leia `webroot/index.html` e `webroot/scripts.js`.
-- Para automatizá-lo, leia [AI-AGENTS](AI-AGENTS) (o contrato JSON do `helper.sh`).
-- Para ver como tudo se encaixa, leia [ARCHITECTURE](ARCHITECTURE).
+- Para automatizá-lo, leia [AI-AGENTS](AI-AGENTS.md) (o contrato JSON do `helper.sh`).
+- Para ver como tudo se encaixa, leia [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Documentação
 
-- [USER-GUIDE](USER-GUIDE), instalação, os modos, opções, resolução de problemas.
-- [ARCHITECTURE](ARCHITECTURE), como a WebUI, o helper e o worker se encaixam.
-- [BINARIES](BINARIES), binários embutidos, procedência e auditoria.
-- [AI-AGENTS](AI-AGENTS), o contrato JSON headless.
+- [USER-GUIDE](USER-GUIDE.md), instalação, os modos, opções, resolução de problemas.
+- [ARCHITECTURE](ARCHITECTURE.md), como a WebUI, o helper e o worker se encaixam.
+- [BINARIES](BINARIES.md), binários embutidos, procedência e auditoria.
+- [AI-AGENTS](AI-AGENTS.md), o contrato JSON headless.
 
 <!-- doc-footer -->
 

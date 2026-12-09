@@ -181,7 +181,7 @@ aplikace zůstává v rámci vzoru systémové aplikace.
 ## 7. Ovládání VDInstaller z AI asistenta
 
 Engine mluví malou JSON smlouvou přes `scripts/helper.sh`, takže agent může ovládat každou akci, kterou
-umí WebUI. Viz [AI-AGENTS](AI-AGENTS). Řiďte smlouvu, nescrapujte WebUI.
+umí WebUI. Viz [AI-AGENTS](AI-AGENTS.md). Řiďte smlouvu, nescrapujte WebUI.
 
 ## 8. Řešení problémů a FAQ
 

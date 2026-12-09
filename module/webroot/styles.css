@@ -27,8 +27,8 @@
   --text: #1a1c1f; --muted: #5b6069; --accent: #1f8a4c; --accent-2: #166b3a;
   --danger: #c0392b; --warn: #b8860b; --radius: 12px; --gap: 14px;
   /* the vendored VDLU panel expects these names; map them so it follows the theme */
-  --fg: var(--text); --fg2: var(--muted); --surface2: var(--surface-2);
-  --green: var(--accent); --red: var(--danger); --orange: var(--warn); --blue: #2f6fed;
+  --fg: var(--text); --fg2: var(--muted); --fg3: var(--muted); --surface2: var(--surface-2);
+  --green: var(--accent); --red: var(--danger); --orange: var(--warn); --orange-dim: rgba(245, 158, 11, 0.15); --blue: #2f6fed;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {

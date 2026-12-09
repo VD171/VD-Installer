@@ -63,15 +63,15 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 - 엔진을 이해하려면 `scripts/common.sh` 를 읽은 다음 `scripts/worker.sh` 를 읽으세요.
 - UI를 이해하려면 `webroot/index.html` 과 `webroot/scripts.js` 를 읽으세요.
-- 자동화하려면 [AI-AGENTS](AI-AGENTS)(`helper.sh` JSON 계약)를 읽으세요.
-- 어떻게 맞물리는지는 [ARCHITECTURE](ARCHITECTURE) 를 읽으세요.
+- 자동화하려면 [AI-AGENTS](AI-AGENTS.md)(`helper.sh` JSON 계약)를 읽으세요.
+- 어떻게 맞물리는지는 [ARCHITECTURE](ARCHITECTURE.md) 를 읽으세요.
 
 ## 문서
 
-- [USER-GUIDE](USER-GUIDE), 설치, 모드, 옵션, 문제 해결.
-- [ARCHITECTURE](ARCHITECTURE), WebUI, helper, worker가 어떻게 맞물리는가.
-- [BINARIES](BINARIES), 번들 바이너리, 출처, 감사.
-- [AI-AGENTS](AI-AGENTS), 헤드리스 JSON 계약.
+- [USER-GUIDE](USER-GUIDE.md), 설치, 모드, 옵션, 문제 해결.
+- [ARCHITECTURE](ARCHITECTURE.md), WebUI, helper, worker가 어떻게 맞물리는가.
+- [BINARIES](BINARIES.md), 번들 바이너리, 출처, 감사.
+- [AI-AGENTS](AI-AGENTS.md), 헤드리스 JSON 계약.
 
 <!-- doc-footer -->
 

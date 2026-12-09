@@ -63,15 +63,15 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 - لفهم المحرك، اقرأ `scripts/common.sh` ثم `scripts/worker.sh`.
 - لفهم الواجهة، اقرأ `webroot/index.html` و`webroot/scripts.js`.
-- لأتمتته، اقرأ [AI-AGENTS](AI-AGENTS) (عقد JSON لـ `helper.sh`).
-- لمعرفة كيف يتكامل كل شيء، اقرأ [ARCHITECTURE](ARCHITECTURE).
+- لأتمتته، اقرأ [AI-AGENTS](AI-AGENTS.md) (عقد JSON لـ `helper.sh`).
+- لمعرفة كيف يتكامل كل شيء، اقرأ [ARCHITECTURE](ARCHITECTURE.md).
 
 ## التوثيق
 
-- [USER-GUIDE](USER-GUIDE), التثبيت، الأوضاع، الخيارات، استكشاف الأخطاء.
-- [ARCHITECTURE](ARCHITECTURE), كيف تتكامل الـ WebUI والـ helper والـ worker.
-- [BINARIES](BINARIES), الملفات التنفيذية المرفقة، والمصدر، والتدقيق.
-- [AI-AGENTS](AI-AGENTS), عقد JSON بلا واجهة (headless).
+- [USER-GUIDE](USER-GUIDE.md), التثبيت، الأوضاع، الخيارات، استكشاف الأخطاء.
+- [ARCHITECTURE](ARCHITECTURE.md), كيف تتكامل الـ WebUI والـ helper والـ worker.
+- [BINARIES](BINARIES.md), الملفات التنفيذية المرفقة، والمصدر، والتدقيق.
+- [AI-AGENTS](AI-AGENTS.md), عقد JSON بلا واجهة (headless).
 
 <!-- doc-footer -->
 

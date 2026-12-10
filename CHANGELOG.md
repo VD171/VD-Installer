@@ -73,7 +73,7 @@ All notable changes to VDInstaller are documented here. This file is English onl
 
 ## v1.03
 
-- Updated the VDLU self-update engine to v5: it follows the trust-anchor rule, so a device that already trusts the signing key keeps updating cleanly; it applies safer download size limits (128 MiB per archive, 2 MiB per file), reports clearer TLS diagnostics when an update check fails, and defers the apply step while an install is busy.
+- Updated the VDLU self-update engine to v5: it follows the trust-anchor rule, so a device that already trusts the signing key keeps updating cleanly. It applies safer download size limits (128 MiB per archive, 2 MiB per file), reports clearer TLS diagnostics when an update check fails, and defers the apply step while an install is busy.
 - Auto-update on WebUI open is now on by default, so the module keeps itself current without a manual check.
 - Hardened the release and CI tooling (blocking ShellCheck, pinned actions, a SELinux staging lint, and a binary-refresh workflow) and standardized the contact banner across every vendored script and workflow.
 
@@ -90,11 +90,11 @@ All notable changes to VDInstaller are documented here. This file is English onl
 
 - First release. Frictionless root sideload installer (KernelSU / APatch / Magisk WebUI).
 - Install modes: single APK, folder batch, grouped split archive (`.xapk` / `.apkm` / `.apks` / `.zip`), loose split folder.
-- 3-way Play Protect package verifier toggle (keep as it was / always on / always off) with a stealth-tell warning on always-off; the exact prior state is restored by default.
+- 3-way Play Protect package verifier toggle (keep as it was / always on / always off) with a stealth-tell warning on always-off. The exact prior state is restored by default.
 - Best-effort Developer Verification toggle (a root install is already ADB-exempt from it).
 - Play install-source spoof: installer at install time (`-i`) and initiator via an ABX-aware `packages.xml` edit.
 - Install flags: allow test packages, grant all runtime permissions, target user, bypass low target SDK block.
-- Detached install with live progress and cancel; uninstall.
+- Detached install with live progress and cancel. Uninstall.
 - Bundled `jq` + `abx2xml` / `xml2abx` for all four ABIs, each with a `PROVENANCE.json`.
 - VDLU flashless, signed, incremental self-update.
 - 22-language WebUI.

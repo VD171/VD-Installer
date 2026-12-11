@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "các dịch vụ Google của bạn (RCS, Wallet, chứng thực Play Integrity), đọc ngay trên thiết bị mà không cần internet.",
   "about_sib_vdinfos": "một trình gỡ lỗi phương thức thiết bị, đọc mỗi mục qua mọi phương thức có thể đọc nó và so sánh chúng cạnh nhau.",
   "about_sib_vdliveupdate": "một engine tự cập nhật từng phần, không cần flash, nhúng vào các module KernelSU/APatch/Magisk.",
-  "about_sib_vdmodules": "kho module MMRL/WebUI-X của chúng tôi (cài tất cả những thứ này từ trình quản lý root của bạn)."
+  "about_sib_vdmodules": "kho module MMRL/WebUI-X của chúng tôi (cài tất cả những thứ này từ trình quản lý root của bạn).",
+  "settings_theme": "Giao diện",
+  "opt_theme_auto": "Hệ thống",
+  "opt_theme_dark": "Tối",
+  "opt_theme_light": "Sáng",
+  "ui_density": "Tỷ lệ giao diện",
+  "ui_density_hint": "Kéo để co giãn toàn bộ giao diện. 100% là kích thước mặc định."
 }

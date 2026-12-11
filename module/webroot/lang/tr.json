@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "Google servisleriniz (RCS, Wallet, Play Integrity doğrulamaları), internet olmadan cihazınızda okunur.",
   "about_sib_vdinfos": "her öğeyi onu okuyabilen her yöntemle okuyup yan yana karşılaştıran bir cihaz yöntem hata ayıklayıcısı.",
   "about_sib_vdliveupdate": "KernelSU/APatch/Magisk modüllerine gömülü, flashsız, artımlı bir kendini güncelleme motoru.",
-  "about_sib_vdmodules": "MMRL/WebUI-X modül deposumuz (bunların hepsini root yöneticinizden yükleyin)."
+  "about_sib_vdmodules": "MMRL/WebUI-X modül deposumuz (bunların hepsini root yöneticinizden yükleyin).",
+  "settings_theme": "Tema",
+  "opt_theme_auto": "Sistem",
+  "opt_theme_dark": "Koyu",
+  "opt_theme_light": "Açık",
+  "ui_density": "Arayüz ölçeği",
+  "ui_density_hint": "Tüm arayüzü ölçeklendirmek için sürükleyin. 100% varsayılan boyuttur."
 }

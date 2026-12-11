@@ -70,10 +70,14 @@ for root; do
 			esac
 			found=1
 			base=$(basename "$bin")
+			# Match the filename as a WHOLE token, not a substring: a binary "ssl" must NOT be satisfied
+			# by a PROVENANCE that only names "openssl". Escape regex metachars, then require a non-
+			# filename-char (or line edge) on both sides.
+			base_re=$(printf '%s' "$base" | sed 's/[][\.*^$]/\\&/g')
 			if [ ! -f "$prov" ]; then
 				echo "FAIL  $bin -> no PROVENANCE.json beside it" >&2
 				rc=1
-			elif ! grep -qF "$base" "$prov" 2>/dev/null; then
+			elif ! grep -qE "(^|[^[:alnum:]._-])$base_re([^[:alnum:]._-]|$)" "$prov" 2>/dev/null; then
 				echo "FAIL  $bin -> PROVENANCE.json exists but does not name '$base'" >&2
 				rc=1
 			else

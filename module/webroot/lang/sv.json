@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "dina Google-tjänster (RCS, Wallet, Play Integrity-attesteringar), lästa på din enhet utan internet.",
   "about_sib_vdinfos": "en felsökare för enhetsmetoder som läser varje objekt genom varje metod som kan läsa det och jämför dem sida vid sida.",
   "about_sib_vdliveupdate": "en flashlös, inkrementell självuppdateringsmotor inbäddad i KernelSU/APatch/Magisk-moduler.",
-  "about_sib_vdmodules": "vårt MMRL/WebUI-X-modulförråd (installera alla dessa från din root-hanterare)."
+  "about_sib_vdmodules": "vårt MMRL/WebUI-X-modulförråd (installera alla dessa från din root-hanterare).",
+  "settings_theme": "Tema",
+  "opt_theme_auto": "System",
+  "opt_theme_dark": "Mörkt",
+  "opt_theme_light": "Ljust",
+  "ui_density": "Gränssnittsskala",
+  "ui_density_hint": "Dra för att skala hela gränssnittet. 100 % är standardstorleken."
 }

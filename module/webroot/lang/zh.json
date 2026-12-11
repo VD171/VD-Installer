@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "你的 Google 服务（RCS、Wallet、Play Integrity 证明），在设备上离线读取。",
   "about_sib_vdinfos": "一个设备方法调试器，通过每一种能读取某项的方法去读取它，并逐一并排比较。",
   "about_sib_vdliveupdate": "一个无需刷入的增量自更新引擎，嵌入 KernelSU/APatch/Magisk 模块中。",
-  "about_sib_vdmodules": "我们的 MMRL/WebUI-X 模块仓库（从你的 root 管理器安装这些全部）。"
+  "about_sib_vdmodules": "我们的 MMRL/WebUI-X 模块仓库（从你的 root 管理器安装这些全部）。",
+  "settings_theme": "主题",
+  "opt_theme_auto": "跟随系统",
+  "opt_theme_dark": "深色",
+  "opt_theme_light": "浅色",
+  "ui_density": "界面缩放",
+  "ui_density_hint": "拖动以缩放整个界面。100% 为默认大小。"
 }

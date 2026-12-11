@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "บริการ Google ของคุณ (RCS, Wallet, การรับรอง Play Integrity) อ่านบนอุปกรณ์ของคุณโดยไม่ต้องใช้อินเทอร์เน็ต",
   "about_sib_vdinfos": "ตัวดีบักเมธอดของอุปกรณ์ที่อ่านแต่ละรายการผ่านทุกเมธอดที่อ่านได้ แล้วเปรียบเทียบเคียงข้างกัน",
   "about_sib_vdliveupdate": "เอนจินอัปเดตตัวเองแบบเพิ่มทีละส่วนโดยไม่ต้องแฟลช ฝังอยู่ในโมดูล KernelSU/APatch/Magisk",
-  "about_sib_vdmodules": "ที่เก็บโมดูล MMRL/WebUI-X ของเรา (ติดตั้งทั้งหมดนี้จากตัวจัดการ root ของคุณ)"
+  "about_sib_vdmodules": "ที่เก็บโมดูล MMRL/WebUI-X ของเรา (ติดตั้งทั้งหมดนี้จากตัวจัดการ root ของคุณ)",
+  "settings_theme": "ธีม",
+  "opt_theme_auto": "ระบบ",
+  "opt_theme_dark": "มืด",
+  "opt_theme_light": "สว่าง",
+  "ui_density": "มาตราส่วนอินเทอร์เฟซ",
+  "ui_density_hint": "ลากเพื่อปรับขนาดอินเทอร์เฟซทั้งหมด 100% คือขนาดเริ่มต้น"
 }

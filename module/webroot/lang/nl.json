@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "je Google-diensten (RCS, Wallet, Play Integrity-attestaties), op je apparaat gelezen zonder internet.",
   "about_sib_vdinfos": "een debugger voor apparaatmethoden die elk item leest via elke methode die het kan lezen en ze naast elkaar vergelijkt.",
   "about_sib_vdliveupdate": "een flashloze, incrementele zelfupdate-engine die is ingebouwd in KernelSU/APatch/Magisk-modules.",
-  "about_sib_vdmodules": "onze MMRL/WebUI-X-modulerepository (installeer al deze vanuit je root-manager)."
+  "about_sib_vdmodules": "onze MMRL/WebUI-X-modulerepository (installeer al deze vanuit je root-manager).",
+  "settings_theme": "Thema",
+  "opt_theme_auto": "Systeem",
+  "opt_theme_dark": "Donker",
+  "opt_theme_light": "Licht",
+  "ui_density": "Interfaceschaal",
+  "ui_density_hint": "Sleep om de hele interface te schalen. 100% is de standaardgrootte."
 }

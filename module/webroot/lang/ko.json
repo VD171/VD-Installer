@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "당신의 Google 서비스 (RCS, Wallet, Play Integrity 증명)를 인터넷 없이 기기에서 읽기.",
   "about_sib_vdinfos": "각 항목을 읽을 수 있는 모든 방법으로 읽어 나란히 비교하는 기기 메소드 디버거.",
   "about_sib_vdliveupdate": "KernelSU/APatch/Magisk 모듈에 내장된, 플래시 없는 증분 셀프 업데이트 엔진.",
-  "about_sib_vdmodules": "우리의 MMRL/WebUI-X 모듈 저장소 (이 모두를 root 관리자에서 설치)."
+  "about_sib_vdmodules": "우리의 MMRL/WebUI-X 모듈 저장소 (이 모두를 root 관리자에서 설치).",
+  "settings_theme": "테마",
+  "opt_theme_auto": "시스템",
+  "opt_theme_dark": "어두움",
+  "opt_theme_light": "밝음",
+  "ui_density": "인터페이스 배율",
+  "ui_density_hint": "드래그하여 전체 인터페이스 크기를 조절하세요. 100%가 기본 크기입니다."
 }

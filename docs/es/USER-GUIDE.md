@@ -180,6 +180,12 @@ Una acción **Verify** audita cada montaje, confirmando el contexto SELinux, que
 está ausente para todos los usuarios y que una app privilegiada lleva su allowlist, para que puedas ver que
 cada app montada permanece dentro del patrón de app del sistema.
 
+### 6.7 Apariencia
+
+Elige el **Tema**: seguir el sistema, o forzar oscuro o claro. El deslizador de **Escala de la interfaz**
+redimensiona toda la WebUI, del 85% al 120%, para que puedas hacerla más densa o más grande a tu gusto.
+Ambas opciones se guardan en el dispositivo y se aplican al instante, sin necesidad de reiniciar.
+
 ## 7. Controlar VDInstaller desde un asistente de IA
 
 El motor habla un pequeño contrato JSON a través de `scripts/helper.sh`, así que un agente puede

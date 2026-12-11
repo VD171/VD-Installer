@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "layanan Google Anda (RCS, Wallet, atestasi Play Integrity), dibaca di perangkat Anda tanpa internet.",
   "about_sib_vdinfos": "debugger metode perangkat yang membaca setiap item melalui setiap metode yang dapat membacanya dan membandingkannya berdampingan.",
   "about_sib_vdliveupdate": "mesin pembaruan mandiri inkremental tanpa flash yang disematkan ke dalam modul KernelSU/APatch/Magisk.",
-  "about_sib_vdmodules": "repositori modul MMRL/WebUI-X kami (pasang semua ini dari manajer root Anda)."
+  "about_sib_vdmodules": "repositori modul MMRL/WebUI-X kami (pasang semua ini dari manajer root Anda).",
+  "settings_theme": "Tema",
+  "opt_theme_auto": "Sistem",
+  "opt_theme_dark": "Gelap",
+  "opt_theme_light": "Terang",
+  "ui_density": "Skala antarmuka",
+  "ui_density_hint": "Seret untuk menskalakan seluruh antarmuka. 100% adalah ukuran default."
 }

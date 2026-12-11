@@ -183,6 +183,12 @@ Akcja **Verify** audytuje każde zamontowanie, potwierdzając kontekst SELinux, 
 nieobecne dla wszystkich użytkowników oraz że uprzywilejowana aplikacja niesie swoją listę dozwolonych,
 dzięki czemu widzisz, że każda zamontowana aplikacja pozostaje w ramach wzorca aplikacji systemowej.
 
+### 6.7 Wygląd
+
+Wybierz **Motyw**: podążaj za systemem albo wymuś ciemny lub jasny. Suwak **Skala interfejsu** zmienia
+rozmiar całego WebUI, od 85% do 120%, więc możesz uczynić go gęstszym lub większym wedle uznania. Oba wybory
+są zapisywane na urządzeniu i stosowane natychmiast, bez potrzeby restartu.
+
 ## 7. Sterowanie VDInstaller z asystenta AI
 
 Silnik mówi w małym kontrakcie JSON przez `scripts/helper.sh`, więc agent może wykonać każdą akcję,

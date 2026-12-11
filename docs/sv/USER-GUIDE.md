@@ -180,6 +180,12 @@ En **Verify**-åtgärd granskar varje montering, bekräftar SELinux-kontexten, a
 saknas för alla användare och att en privilegierad app bär sin tillåtelselista, så att du kan se att
 varje monterad app håller sig inom systemapp-mönstret.
 
+### 6.7 Utseende
+
+Välj **Tema**: följ systemet, eller tvinga mörkt eller ljust. Skjutreglaget **Gränssnittsskala** ändrar
+storleken på hela WebUI, från 85% till 120%, så att du kan göra det tätare eller större efter smak. Båda valen
+sparas på enheten och tillämpas omedelbart, ingen omstart behövs.
+
 ## 7. Styra VDInstaller från en AI-assistent
 
 Motorn talar ett litet JSON-kontrakt över `scripts/helper.sh`, så en agent kan styra varje åtgärd som

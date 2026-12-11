@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "tvé služby Google (RCS, Wallet, atestace Play Integrity), čtené na tvém zařízení bez internetu.",
   "about_sib_vdinfos": "ladicí nástroj metod zařízení, který čte každou položku přes každou metodu, jež ji umí přečíst, a porovnává je vedle sebe.",
   "about_sib_vdliveupdate": "bezflashový, inkrementální engine pro vlastní aktualizaci vložený do modulů KernelSU/APatch/Magisk.",
-  "about_sib_vdmodules": "naše úložiště modulů MMRL/WebUI-X (nainstaluj je všechny ze svého root manažeru)."
+  "about_sib_vdmodules": "naše úložiště modulů MMRL/WebUI-X (nainstaluj je všechny ze svého root manažeru).",
+  "settings_theme": "Motiv",
+  "opt_theme_auto": "Systém",
+  "opt_theme_dark": "Tmavý",
+  "opt_theme_light": "Světlý",
+  "ui_density": "Měřítko rozhraní",
+  "ui_density_hint": "Tažením změníte měřítko celého rozhraní. 100 % je výchozí velikost."
 }

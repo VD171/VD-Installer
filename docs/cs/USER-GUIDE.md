@@ -178,6 +178,12 @@ Akce **Verify** audituje každý mount, potvrzuje SELinux kontext, že zdroj ins
 uživatele a že privilegovaná aplikace nese svůj seznam povolených, takže vidíte, že každá namountovaná
 aplikace zůstává v rámci vzoru systémové aplikace.
 
+### 6.7 Vzhled
+
+Vyber **Motiv**: řídit se systémem, nebo vynutit tmavý či světlý. Posuvník **Měřítko rozhraní** mění
+velikost celé WebUI, od 85% do 120%, takže ji podle chuti zhustíš nebo zvětšíš. Obě volby se ukládají na
+zařízení a použijí se okamžitě, bez nutnosti restartu.
+
 ## 7. Ovládání VDInstaller z AI asistenta
 
 Engine mluví malou JSON smlouvou přes `scripts/helper.sh`, takže agent může ovládat každou akci, kterou

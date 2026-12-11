@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "خدمات Google لديك (RCS وWallet وشهادات Play Integrity)، تُقرأ على جهازك دون إنترنت.",
   "about_sib_vdinfos": "مُنقِّح طرائق الجهاز يقرأ كل عنصر عبر كل طريقة قادرة على قراءته ويقارنها جنبًا إلى جنب.",
   "about_sib_vdliveupdate": "محرك تحديث ذاتي تزايدي دون فلاش، مُضمَّن في وحدات KernelSU/APatch/Magisk.",
-  "about_sib_vdmodules": "مستودع وحداتنا على MMRL/WebUI-X (ثبِّتها كلها من مدير الجذر لديك)."
+  "about_sib_vdmodules": "مستودع وحداتنا على MMRL/WebUI-X (ثبِّتها كلها من مدير الجذر لديك).",
+  "settings_theme": "السمة",
+  "opt_theme_auto": "النظام",
+  "opt_theme_dark": "داكن",
+  "opt_theme_light": "فاتح",
+  "ui_density": "مقياس الواجهة",
+  "ui_density_hint": "اسحب لتغيير مقياس الواجهة بالكامل. 100% هو الحجم الافتراضي."
 }

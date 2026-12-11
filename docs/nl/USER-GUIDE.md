@@ -181,6 +181,12 @@ Een **Verify**-actie controleert elke mount, bevestigt de SELinux-context, dat d
 afwezig is voor alle gebruikers, en dat een bevoorrechte app zijn allowlist draagt, zodat je kunt zien
 dat elke gemounte app binnen het systeem-app-patroon blijft.
 
+### 6.7 Uiterlijk
+
+Kies het **Thema**: volg het systeem, of forceer donker of licht. De schuifregelaar **Interfaceschaal**
+vergroot of verkleint de hele WebUI, van 85% tot 120%, zodat je hem naar smaak dichter of groter kunt maken.
+Beide keuzes worden op het apparaat opgeslagen en meteen toegepast, geen herstart nodig.
+
 ## 7. VDInstaller aansturen vanuit een AI-assistent
 
 De engine spreekt een klein JSON-contract over `scripts/helper.sh`, zodat een agent elke actie kan

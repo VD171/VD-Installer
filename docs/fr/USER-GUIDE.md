@@ -186,6 +186,12 @@ d'installation est absente pour tous les utilisateurs, et qu'une appli privilég
 d'autorisations, de sorte que vous pouvez voir que chaque appli montée reste dans le motif d'appli
 système.
 
+### 6.7 Apparence
+
+Choisissez le **Thème** : suivre le système, ou forcer sombre ou clair. Le curseur **Échelle de
+l'interface** redimensionne toute la WebUI, de 85% à 120%, pour la rendre plus dense ou plus grande à
+votre goût. Les deux choix sont enregistrés sur l'appareil et appliqués instantanément, sans redémarrage.
+
 ## 7. Piloter VDInstaller depuis un assistant IA
 
 Le moteur parle un petit contrat JSON via `scripts/helper.sh`, de sorte qu'un agent peut piloter chaque

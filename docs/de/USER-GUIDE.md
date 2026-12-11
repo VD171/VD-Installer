@@ -183,6 +183,13 @@ Eine **Verify**-Aktion prüft jeden Mount, bestätigt den SELinux-Kontext, dass 
 für alle Benutzer fehlt, und dass eine privilegierte App ihre Allowlist trägt, sodass du sehen kannst,
 dass jede gemountete App innerhalb des System-App-Musters bleibt.
 
+### 6.7 Darstellung
+
+Wähle das **Design**: dem System folgen oder dunkel bzw. hell erzwingen. Der Schieberegler
+**Oberflächenskalierung** skaliert die gesamte WebUI, von 85% bis 120%, damit du sie nach Geschmack
+dichter oder größer machen kannst. Beide Einstellungen werden auf dem Gerät gespeichert und sofort
+angewendet, kein Neustart nötig.
+
 ## 7. VDInstaller über einen KI-Assistenten steuern
 
 Die Engine spricht einen kleinen JSON-Vertrag über `scripts/helper.sh`, sodass ein Agent jede Aktion

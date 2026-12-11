@@ -185,6 +185,12 @@ Bir **Doğrula** eylemi her bağlamayı denetler, SELinux bağlamını, kurulum 
 için yok olduğunu ve ayrıcalıklı bir uygulamanın izin listesini taşıdığını doğrular, böylece her bağlı
 uygulamanın sistem uygulaması deseni içinde kaldığını görebilirsiniz.
 
+### 6.7 Görünüm
+
+**Tema**'yı seçin: sistemi izleyin ya da koyu veya açığı zorlayın. **Arayüz ölçeği** kaydırıcısı tüm WebUI'yi
+%85 ile %120 arasında yeniden boyutlandırır, böylece onu zevkinize göre daha yoğun veya daha büyük
+yapabilirsiniz. Her iki seçim de cihazda kaydedilir ve anında uygulanır, yeniden başlatma gerekmez.
+
 ## 7. VDInstaller'ı bir yapay zeka asistanıyla kullanma
 
 Motor, `scripts/helper.sh` üzerinden küçük bir JSON sözleşmesi konuşur, böylece bir ajan WebUI'nin

@@ -27,6 +27,14 @@
 
 All notable changes to VDInstaller are documented here. This file is English only.
 
+## v1.10
+
+- Options gains a Theme control that switches between System, Dark and Light, plus an Interface scale slider that resizes the whole interface. The WebUI now ships a self-hosted font so it looks the same on every device.
+- Updating an already-installed app now reads the package name straight from the APK, so the Play Store install source is applied on updates too and the result names the app.
+- Installing an APK directly as a privileged system app now generates its privileged-permission allowlist automatically.
+- Installing from a split folder whose path contains a space no longer fails.
+- Mounting an app as a system app is now safe against a rare timing window when two mounts start at once.
+
 ## v1.09
 
 - A backgrounded install no longer stalls if another operation is wedged. The cleanup step that checks whether a sibling operation is still running now gives up after a few seconds instead of waiting forever, so the busy marker and the wakelock are always released.

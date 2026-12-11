@@ -183,6 +183,12 @@ Tindakan **Verify** mengaudit setiap mount, memastikan konteks SELinux, bahwa su
 ada untuk semua pengguna, dan bahwa aplikasi berhak istimewa membawa daftar izinnya, sehingga Anda dapat
 melihat tiap aplikasi yang di-mount tetap berada dalam pola aplikasi sistem.
 
+### 6.7 Tampilan
+
+Pilih **Tema**: ikuti sistem, atau paksa gelap atau terang. Penggeser **Skala antarmuka** mengubah ukuran
+seluruh WebUI, dari 85% hingga 120%, sehingga Anda dapat membuatnya lebih padat atau lebih besar sesuai
+selera. Kedua pilihan disimpan di perangkat dan diterapkan seketika, tanpa perlu reboot.
+
 ## 7. Mengendalikan VDInstaller dari asisten AI
 
 Mesinnya berbicara dengan sebuah kontrak JSON kecil lewat `scripts/helper.sh`, sehingga sebuah agen dapat

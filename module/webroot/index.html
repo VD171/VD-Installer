@@ -23,13 +23,17 @@
    E-mail         : vd.priv8@pm.me
   ======================================================================
 -->
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>VD Installer</title>
-  <link rel="stylesheet" href="styles.css">
+  <script src="ns.js"></script>
+  <script src="boot.js"></script>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="vdlu.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
@@ -103,6 +107,20 @@
 
     <!-- OPTIONS -->
     <section id="tab-options" class="tab">
+      <div class="card">
+        <h2 id="appearance-head" data-i18n="settings_theme">Theme</h2>
+        <select id="set-theme" aria-labelledby="appearance-head">
+          <option value="auto" data-i18n="opt_theme_auto">System</option>
+          <option value="dark" data-i18n="opt_theme_dark">Dark</option>
+          <option value="light" data-i18n="opt_theme_light">Light</option>
+        </select>
+        <label class="field" for="set-density" data-i18n="ui_density">Interface scale</label>
+        <div class="density-row">
+          <input id="set-density" class="scale-slider" type="range" min="85" max="120" step="5" value="100" aria-describedby="set-density-val">
+          <span id="set-density-val" class="density-val">100%</span>
+        </div>
+        <div class="hint" data-i18n="ui_density_hint">Drag to scale the whole interface. 100% is the default size.</div>
+      </div>
       <div class="card">
         <h2 data-i18n="opt_source_head">Install source</h2>
         <div class="switch"><span class="lbl"><span data-i18n="opt_spoof">Show the Play Store as installer</span>
@@ -286,6 +304,7 @@
   <script src="lang/en.js"></script>
   <script src="i18n.js"></script>
   <script src="vdlu.js"></script>
+  <script src="shell.js"></script>
   <script src="scripts.js"></script>
 </body>
 </html>

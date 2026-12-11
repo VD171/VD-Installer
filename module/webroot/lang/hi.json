@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "आपकी Google सेवाएँ (RCS, Wallet, Play Integrity प्रमाणन), बिना इंटरनेट के आपके डिवाइस पर पढ़ी जाती हैं।",
   "about_sib_vdinfos": "एक डिवाइस मेथड डिबगर जो हर आइटम को उसे पढ़ने वाली हर विधि के ज़रिए पढ़ता है और उन्हें साथ-साथ तुलना करता है।",
   "about_sib_vdliveupdate": "KernelSU/APatch/Magisk मॉड्यूल में एम्बेडेड एक फ़्लैशलेस, इंक्रीमेंटल सेल्फ़-अपडेट इंजन।",
-  "about_sib_vdmodules": "हमारा MMRL/WebUI-X मॉड्यूल रिपॉज़िटरी (इन सभी को अपने रूट मैनेजर से इंस्टॉल करें)।"
+  "about_sib_vdmodules": "हमारा MMRL/WebUI-X मॉड्यूल रिपॉज़िटरी (इन सभी को अपने रूट मैनेजर से इंस्टॉल करें)।",
+  "settings_theme": "थीम",
+  "opt_theme_auto": "सिस्टम",
+  "opt_theme_dark": "डार्क",
+  "opt_theme_light": "लाइट",
+  "ui_density": "इंटरफ़ेस स्केल",
+  "ui_density_hint": "पूरे इंटरफ़ेस का आकार बदलने के लिए खींचें। 100% डिफ़ॉल्ट आकार है।"
 }

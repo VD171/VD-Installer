@@ -31,6 +31,8 @@ hits=0
 # build-time, and this guard's own vendored copy lives there and would self-match its examples.
 files="$(find "$ROOT" -type f \( -name '*.sh' -o -name '*.js' \) ! -path '*/.git/*' ! -path '*/.github/*' ! -path '*/tooling/*' 2>/dev/null)"
 
+OIFS=$IFS; IFS='
+'   # split the find list on newline only, so a space in the module-root path cannot break it
 for f in $files; do
 	[ -f "$f" ] || continue
 	# A line that BOTH invokes an install AND names a /data/adb APK source:
@@ -50,6 +52,7 @@ for f in $files; do
 	n="$(printf '%s\n' "$matches" | grep -c .)"
 	hits=$((hits + n))
 done
+IFS=$OIFS
 
 if [ "$hits" -gt 0 ]; then
 	echo "FAIL: $hits pm-install path(s) read an APK from /data/adb (silent avc-denied abort on device)"

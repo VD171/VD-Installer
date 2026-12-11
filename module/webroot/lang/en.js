@@ -178,5 +178,11 @@ window.__I18N_EN = {
   err_path: "File not found.",
   err_dir: "Folder not found.",
   err_no_apk: "No .apk found.",
-  err_extract: "Could not extract the archive."
+  err_extract: "Could not extract the archive.",
+  settings_theme: "Theme",
+  opt_theme_auto: "System",
+  opt_theme_dark: "Dark",
+  opt_theme_light: "Light",
+  ui_density: "Interface scale",
+  ui_density_hint: "Drag to scale the whole interface. 100% is the default size."
 };

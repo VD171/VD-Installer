@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "your Google services (RCS, Wallet, Play Integrity attestations), read on your device with no internet.",
   "about_sib_vdinfos": "a device method debugger that reads each item through every method that can read it and compares them side by side.",
   "about_sib_vdliveupdate": "a flashless, incremental self-update engine embedded into KernelSU/APatch/Magisk modules.",
-  "about_sib_vdmodules": "our MMRL/WebUI-X module repository (install all of these from your root manager)."
+  "about_sib_vdmodules": "our MMRL/WebUI-X module repository (install all of these from your root manager).",
+  "settings_theme": "Theme",
+  "opt_theme_auto": "System",
+  "opt_theme_dark": "Dark",
+  "opt_theme_light": "Light",
+  "ui_density": "Interface scale",
+  "ui_density_hint": "Drag to scale the whole interface. 100% is the default size."
 }

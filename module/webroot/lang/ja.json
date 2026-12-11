@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "あなたの Google サービス (RCS、Wallet、Play Integrity アテステーション) を、インターネットなしでデバイス上で読み取り。",
   "about_sib_vdinfos": "各項目を読み取れるすべての方法で読み取り、並べて比較するデバイスメソッドデバッガー。",
   "about_sib_vdliveupdate": "KernelSU/APatch/Magisk モジュールに組み込まれた、フラッシュ不要の増分セルフアップデートエンジン。",
-  "about_sib_vdmodules": "当社の MMRL/WebUI-X モジュールリポジトリ (これらすべてを root マネージャーからインストール)。"
+  "about_sib_vdmodules": "当社の MMRL/WebUI-X モジュールリポジトリ (これらすべてを root マネージャーからインストール)。",
+  "settings_theme": "テーマ",
+  "opt_theme_auto": "システム",
+  "opt_theme_dark": "ダーク",
+  "opt_theme_light": "ライト",
+  "ui_density": "表示倍率",
+  "ui_density_hint": "ドラッグしてインターフェイス全体を拡大縮小します。100% が既定のサイズです。"
 }

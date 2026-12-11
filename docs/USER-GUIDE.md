@@ -178,6 +178,12 @@ A **Verify** action audits every mount, confirming the SELinux context, that the
 absent for all users, and that a privileged app carries its allowlist, so you can see each mounted app
 stays within the system-app pattern.
 
+### 6.7 Appearance
+
+Pick the **Theme**: follow the system, or force dark or light. The **Interface scale** slider resizes
+the whole WebUI, from 85% to 120%, so you can make it denser or larger to taste. Both choices are
+saved on the device and applied instantly, no reboot needed.
+
 ## 7. Driving VDInstaller from an AI assistant
 
 The engine speaks a small JSON contract over `scripts/helper.sh`, so an agent can drive every action

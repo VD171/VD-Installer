@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "deine Google-Dienste (RCS, Wallet, Play-Integrity-Attestierungen), auf deinem Gerät ohne Internet ausgelesen.",
   "about_sib_vdinfos": "ein Geräte-Methoden-Debugger, der jeden Wert über jede Methode ausliest, die ihn lesen kann, und sie nebeneinander vergleicht.",
   "about_sib_vdliveupdate": "eine flashlose, inkrementelle Selbst-Update-Engine, eingebettet in KernelSU-/APatch-/Magisk-Module.",
-  "about_sib_vdmodules": "unser MMRL-/WebUI-X-Modul-Repository (installiere all diese aus deinem Root-Manager)."
+  "about_sib_vdmodules": "unser MMRL-/WebUI-X-Modul-Repository (installiere all diese aus deinem Root-Manager).",
+  "settings_theme": "Design",
+  "opt_theme_auto": "System",
+  "opt_theme_dark": "Dunkel",
+  "opt_theme_light": "Hell",
+  "ui_density": "Oberflächenskalierung",
+  "ui_density_hint": "Ziehen Sie, um die gesamte Oberfläche zu skalieren. 100 % ist die Standardgröße."
 }

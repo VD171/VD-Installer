@@ -144,5 +144,11 @@
   "about_sib_vdgoogle": "سرویس‌های Google شما (RCS، Wallet، گواهی‌های Play Integrity)، روی دستگاه شما بدون اینترنت خوانده می‌شوند.",
   "about_sib_vdinfos": "یک دیباگر روش‌های دستگاه که هر مورد را از طریق هر روشی که می‌تواند آن را بخواند می‌خواند و آن‌ها را کنار هم مقایسه می‌کند.",
   "about_sib_vdliveupdate": "یک موتور خودبه‌روزرسانی افزایشی و بدون فلش که در ماژول‌های KernelSU/APatch/Magisk تعبیه شده است.",
-  "about_sib_vdmodules": "مخزن ماژول MMRL/WebUI-X ما (همه این‌ها را از مدیر روت خود نصب کنید)."
+  "about_sib_vdmodules": "مخزن ماژول MMRL/WebUI-X ما (همه این‌ها را از مدیر روت خود نصب کنید).",
+  "settings_theme": "پوسته",
+  "opt_theme_auto": "سیستم",
+  "opt_theme_dark": "تیره",
+  "opt_theme_light": "روشن",
+  "ui_density": "مقیاس رابط کاربری",
+  "ui_density_hint": "برای تغییر مقیاس کل رابط بکشید. 100% اندازهٔ پیش‌فرض است."
 }

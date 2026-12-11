@@ -31,6 +31,8 @@
   function shq(s) { return "'" + String(s).replace(/'/g, "'\\''") + "'"; }
   function b64(s) { return btoa(unescape(encodeURIComponent(String(s)))); }
   function $(id) { return document.getElementById(id); }
+  var Shell = window.Shell;
+  function updateDensityLabel(pct) { var e = $("set-density-val"); if (e) e.textContent = Math.round(pct) + "%"; }
 
   function execCommand(cmd) {
     return new Promise(function (resolve, reject) {
@@ -180,7 +182,7 @@
           if (p.result.apks) logLine(T("msg_detail_apks", { n: p.result.apks }));
           if (p.result.hide_hint) showMountHide();
         } else {
-          logLine(p.result.updated ? T("msg_installed_updated") : T("msg_installed_ok", { pkg: p.result.package || "" }));
+          logLine(p.result.updated ? (p.result.package && p.result.package !== "unknown" ? T("msg_installed_updated") + " (" + p.result.package + ")" : T("msg_installed_updated")) : T("msg_installed_ok", { pkg: p.result.package || "" }));
           if (p.result.installer) logLine(T("msg_detail_source", { installer: p.result.installer, initiating: p.result.initiating || "none" }));
           if (p.result.deep) logLine(T("msg_detail_deep"));
           if (p.result.apks) logLine(T("msg_detail_apks", { n: p.result.apks }));
@@ -242,6 +244,9 @@
     }).catch(function () {}).then(function () { loadOptions(); });
   }
   function loadOptions() {
+    if ($("set-theme")) $("set-theme").value = Shell.getTheme();
+    var _ds = $("set-density");
+    if (_ds) { var _pct = Math.round(Shell.getScale() * 100); _ds.value = _pct; updateDensityLabel(_pct); }
     api("config-get", {}).then(function (c) {
       if (!c || c.config === null) return;
       $("o-spoof").checked = c.spoof_installer !== false;
@@ -276,6 +281,8 @@
       api("verifier-clean", {}).then(function () { checkVerifierResidue(); });
     } });
   });
+  if ($("set-theme")) $("set-theme").onchange = function () { Shell.applyTheme(this.value); };
+  if ($("set-density")) $("set-density").oninput = function () { var pct = +this.value; Shell.applyScale(pct / 100); updateDensityLabel(pct); };
   var saveTimer = null;
   function saveOptions() {
     clearTimeout(saveTimer);
@@ -511,6 +518,8 @@
 
   // --- boot -------------------------------------------------------------
   if (window.I18N.primeFromCache) window.I18N.primeFromCache();   // paint the saved language before the async config-get (no English flash)
+  Shell.applyTheme(Shell.getTheme());
+  Shell.applyScale(Shell.getScale());
   api("config-get", {}).then(function (c) {
     var lang = (c && c.language) ? c.language : "auto";
     window.I18N.init(lang).then(function () { selectMode("single"); });

@@ -205,6 +205,79 @@ snap_before() { pm list packages 2>/dev/null | sed 's/^package://' | sort > "$PK
 detect_pkg() { _a="$STAGING/pkgs.after.$OPID"; pm list packages 2>/dev/null | sed 's/^package://' | sort > "$_a"
   grep -vxF -f "$PKGS_BEFORE" "$_a" 2>/dev/null | head -1; rm -f "$_a"; }
 
+# Read <manifest package="..."> from an APK's binary AndroidManifest.xml, user-side, no bundled tool:
+# a minimal AXML reader (string pool + first START_TAG) in awk. Names the app in the UPDATE case, where
+# the pm-list before/after diff is empty because the package already existed.
+apk_pkgname() {   # <apk>
+  [ -f "$1" ] || return 0
+  unzip -p "$1" AndroidManifest.xml 2>/dev/null | od -An -v -tu1 2>/dev/null | awk '
+    { for(i=1;i<=NF;i++) b[n++]=$i }
+    function u16(p){ return b[p]+b[p+1]*256 }
+    function u32(p){ return b[p]+b[p+1]*256+b[p+2]*65536+b[p+3]*16777216 }
+    function rdstr(sp,  adv,bl,j,s,m){
+      if(poolUtf8){
+        adv=(b[sp]>=128)?2:1; sp+=adv
+        if(b[sp]>=128){ bl=(b[sp]-128)*256+b[sp+1]; adv=2 } else { bl=b[sp]; adv=1 }
+        sp+=adv; s=""; for(j=0;j<bl;j++) s=s sprintf("%c",b[sp+j]); return s
+      } else {
+        m=u16(sp); if(m>=32768){ sp+=2; m=(m-32768)*65536+u16(sp) }
+        sp+=2; s=""; for(j=0;j<m;j++) s=s sprintf("%c",b[sp+2*j]); return s
+      }
+    }
+    END{
+      ps=8; stringCount=u32(ps+8); flags=u32(ps+16); poolUtf8=(int(flags/256)%2==1)
+      stringsStart=u32(ps+20); offArr=ps+u16(ps+2)
+      for(i=0;i<stringCount;i++) str[i]=rdstr(ps+stringsStart+u32(offArr+i*4))
+      pos=ps+u32(ps+4); N=n
+      while(pos<N-8){
+        ct=u16(pos); cs=u32(pos+4); if(cs<=0) break
+        if(ct==258){
+          attrStart=u16(pos+24); attrCount=u16(pos+28); ab=pos+16+attrStart
+          for(k=0;k<attrCount;k++){ ap=ab+k*20
+            if(str[u32(ap+4)]=="package"){ rv=u32(ap+8); print (rv!=4294967295)?str[rv]:str[u32(ap+16)]; exit } }
+          break
+        }
+        pos+=cs
+      }
+    }' 2>/dev/null
+}
+
+# List the <uses-permission> names an APK declares, read from its binary AndroidManifest.xml via the same
+# AXML reader. Used to emit the priv-app allowlist when installing a FRESH APK as a system app: the app is
+# not installed yet, so dumpsys cannot be queried for its permissions (the manifest is the only source).
+apk_perms() {   # <apk>
+  [ -f "$1" ] || return 0
+  unzip -p "$1" AndroidManifest.xml 2>/dev/null | od -An -v -tu1 2>/dev/null | awk '
+    { for(i=1;i<=NF;i++) b[n++]=$i }
+    function u16(p){ return b[p]+b[p+1]*256 }
+    function u32(p){ return b[p]+b[p+1]*256+b[p+2]*65536+b[p+3]*16777216 }
+    function rdstr(sp,  adv,bl,j,s,m){
+      if(poolUtf8){
+        adv=(b[sp]>=128)?2:1; sp+=adv
+        if(b[sp]>=128){ bl=(b[sp]-128)*256+b[sp+1]; adv=2 } else { bl=b[sp]; adv=1 }
+        sp+=adv; s=""; for(j=0;j<bl;j++) s=s sprintf("%c",b[sp+j]); return s
+      } else {
+        m=u16(sp); if(m>=32768){ sp+=2; m=(m-32768)*65536+u16(sp) }
+        sp+=2; s=""; for(j=0;j<m;j++) s=s sprintf("%c",b[sp+2*j]); return s
+      }
+    }
+    END{
+      ps=8; stringCount=u32(ps+8); flags=u32(ps+16); poolUtf8=(int(flags/256)%2==1)
+      stringsStart=u32(ps+20); offArr=ps+u16(ps+2)
+      for(i=0;i<stringCount;i++) str[i]=rdstr(ps+stringsStart+u32(offArr+i*4))
+      pos=ps+u32(ps+4); N=n
+      while(pos<N-8){
+        ct=u16(pos); cs=u32(pos+4); if(cs<=0) break
+        if(ct==258 && str[u32(pos+20)] ~ /^uses-permission/){
+          attrStart=u16(pos+24); attrCount=u16(pos+28); ab=pos+16+attrStart
+          for(k=0;k<attrCount;k++){ ap=ab+k*20
+            if(str[u32(ap+4)]=="name"){ rv=u32(ap+8); print (rv!=4294967295)?str[rv]:str[u32(ap+16)]; break } }
+        }
+        pos+=cs
+      }
+    }' 2>/dev/null
+}
+
 # --- the session install of one app (base + optional splits) ------------
 INSTALL_MSG=""
 install_apks() {   # <apk...>  installs as ONE package; 0 = Success
@@ -253,17 +326,27 @@ _mount_apks() {   # <apk...>
   _mpkg="$(jget "$ARGS" '.package')"
   if valid_pkg "$_mpkg"; then _mfolder="$_mpkg"
   else _mfolder="$(basename "$1" | sed -e 's/\.[Aa][Pp][Kk]$//' -e 's/[^A-Za-z0-9._-]/_/g')"; [ -n "$_mfolder" ] || _mfolder="app-$OPID"; fi
+  _sysmount_lock || { printf '{"ok":false,"code":"ERR_BUSY","message":"sysmount busy"}'; return 1; }
   if [ "$(jget "$ARGS" '.force')" != true ] && _mcol="$(_sysmount_collision "$_mfolder")"; then
     printf '{"ok":false,"code":"ERR_ALREADY_MOUNTED","by":"%s","sub":"%s"}' "${_mcol%% *}" "${_mcol##* }"; return 1
   fi
   _mmm="$SMMOD"; _mdir="$_mmm/system/$_msub/$_mfolder"
-  _sysmount_lock || { printf '{"ok":false,"code":"ERR_BUSY","message":"sysmount busy"}'; return 1; }
   _sysmount_seed
   mkdir -p "$_mdir" || { printf '{"ok":false,"message":"cannot create mount dir"}'; return 1; }
   _mn=0
   for _ma in "$@"; do [ -f "$_ma" ] && cp -f "$_ma" "$_mdir/$(basename "$_ma")" 2>/dev/null && _mn=$((_mn+1)); done
   [ "$_mn" -gt 0 ] || { rm -rf "$_mdir"; printf '{"ok":false,"message":"no apk to mount"}'; return 1; }
   _sysmount_meta "$_msub" "$_mfolder"
+  if [ "$_msub" = priv-app ]; then
+    _ppkg="$(apk_pkgname "$1")"; [ -n "$_ppkg" ] || _ppkg="$_mpkg"
+    if [ -n "$_ppkg" ]; then
+      _ppd="$_mmm/system/etc/permissions"; mkdir -p "$_ppd"
+      { printf '<?xml version="1.0" encoding="utf-8"?>\n<permissions>\n    <privapp-permissions package="%s">\n' "$_ppkg"
+        apk_perms "$1" | grep '^android\.permission\.' | sort -u \
+          | while IFS= read -r _pp; do printf '        <permission name="%s"/>\n' "$_pp"; done
+        printf '    </privapp-permissions>\n</permissions>\n'; } > "$_ppd/privapp-permissions-$_ppkg.xml" 2>/dev/null
+    fi
+  fi
   chmod 0755 "$_mmm" "$_mmm/system" "$_mmm/system/$_msub" "$_mdir" 2>/dev/null
   chmod 0644 "$_mdir"/*.apk 2>/dev/null
   find "$_mmm" -exec chown 0:0 {} + 2>/dev/null; restorecon -R "$_mmm" 2>/dev/null
@@ -284,7 +367,8 @@ install_one() {   # <apk...>
   if [ "$(jget "$ARGS" '.make_system')" = true ]; then _mount_apks "$@"; return $?; fi
   snap_before
   if install_apks "$@"; then
-    _pkg="$(detect_pkg)"; _deepapplied=false
+    _pkg="$(detect_pkg)"; _deepapplied=false; _upd=false
+    [ -n "$_pkg" ] || { _pkg="$(apk_pkgname "$1")"; [ -n "$_pkg" ] && _upd=true; }
     if [ -n "$_pkg" ]; then
       if [ "$(arg_or_cfg .deep_spoof)" = true ] && [ "$(arg_or_cfg .spoof_installer)" != false ]; then
         _dip="$(arg_or_cfg .spoof_installer_pkg)"; { [ -z "$_dip" ] || [ "$_dip" = null ]; } && _dip=com.android.vending
@@ -292,11 +376,10 @@ install_one() {   # <apk...>
       fi
       verify_install_source "$_pkg"
     fi
-    if [ -n "$_pkg" ]; then printf '{"ok":true,"package":"%s","apks":%s,"installer":"%s","initiating":"%s","deep":%s}' "$(jstr "$_pkg")" "$#" "$(jstr "${VIS_INST:-none}")" "$(jstr "${VIS_INIT:-none}")" "$_deepapplied"
+    if [ -n "$_pkg" ]; then printf '{"ok":true,"package":"%s","updated":%s,"apks":%s,"installer":"%s","initiating":"%s","deep":%s}' "$(jstr "$_pkg")" "$_upd" "$#" "$(jstr "${VIS_INST:-none}")" "$(jstr "${VIS_INIT:-none}")" "$_deepapplied"
     else
-      # no new package in the before/after diff: an existing app was updated (we embed no APK reader to
-      # name it yet). Report it as an update instead of a bare "unknown".
-      audit "install ok; new package not detected (likely an update of an existing app)"
+      # diff empty AND the APK manifest read failed: cannot name it. Report as an update, not bare unknown.
+      audit "install ok; package not detected (diff empty, manifest read failed)"
       printf '{"ok":true,"package":"unknown","updated":true,"apks":%s}' "$#"
     fi
     return 0
@@ -334,8 +417,11 @@ do_splitset() {   # splitdir OR archive-extracted dir: all apks = ONE app
   _apks="$(collect_apks "$_dir")"; [ -n "$_apks" ] || { finish_prog false 100 done '"error":"ERR_NO_APK","message":"no .apk found"'; return; }
   verifier_apply; devverif_apply
   set_prog 40 installing "split set" false
+  _oifs=$IFS; IFS='
+'
   # shellcheck disable=SC2086
-  set -- $_apks; _r="$(install_one "$@")"
+  set -- $_apks; IFS=$_oifs
+  _r="$(install_one "$@")"
   verifier_finish; devverif_finish
   _pkg="$(printf '%s' "$_r" | sed -n 's/.*"package":"\([^"]*\)".*/\1/p')"
   [ -n "$OBB_DIR" ] && [ -n "$_pkg" ] && place_obb "$OBB_DIR" "$_pkg"
@@ -401,6 +487,7 @@ do_spoof_existing() {
 do_make_system() {
   _pkg="$(jget "$ARGS" '.pkg')"; valid_pkg "$_pkg" || { finish_prog false 100 done '"error":"ERR_PKG","message":"invalid package"'; return; }
   _priv="$(jget "$ARGS" '.priv')"; _sub=app; [ "$_priv" = true ] && _sub=priv-app
+  _sysmount_lock || { finish_prog false 100 done '"error":"ERR_BUSY","message":"sysmount busy"'; return; }
   if [ "$(jget "$ARGS" '.force')" != true ] && _col="$(_sysmount_collision "$_pkg")"; then
     finish_prog false 100 done "\"code\":\"ERR_ALREADY_MOUNTED\",\"by\":\"${_col%% *}\",\"sub\":\"${_col##* }\""; return
   fi
@@ -409,7 +496,6 @@ do_make_system() {
   [ -n "$_base" ] || { finish_prog false 100 done '"error":"ERR_NO_APK","message":"not installed or no apk path"'; return; }
   _mm="$SMMOD"; _dir="$_mm/system/$_sub/$_pkg"
   set_prog 20 mounting "$_pkg" false
-  _sysmount_lock || { finish_prog false 100 done '"error":"ERR_BUSY","message":"sysmount busy"'; return; }
   _sysmount_seed
   mkdir -p "$_dir" || { finish_prog false 100 done '"error":"ERR_SYSMOUNT","message":"cannot create module dir"'; return; }
   set_prog 40 mounting "$_pkg" false

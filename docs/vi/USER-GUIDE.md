@@ -184,6 +184,12 @@ Hành động **Verify** kiểm tra mọi mount, xác nhận ngữ cảnh SELinu
 mọi người dùng, và rằng một ứng dụng có đặc quyền mang theo danh sách cho phép của nó, nên bạn có thể thấy
 mỗi ứng dụng được mount vẫn nằm trong mẫu ứng dụng hệ thống.
 
+### 6.7 Diện mạo
+
+Chọn **Giao diện**: theo hệ thống, hoặc buộc dùng tối hay sáng. Thanh trượt **Tỷ lệ giao diện** co giãn toàn
+bộ WebUI, từ 85% đến 120%, để bạn có thể làm nó dày đặc hơn hoặc lớn hơn tùy thích. Cả hai lựa chọn đều được
+lưu trên thiết bị và áp dụng ngay lập tức, không cần khởi động lại.
+
 ## 7. Điều khiển VDInstaller từ trợ lý AI
 
 Engine giao tiếp bằng một hợp đồng JSON nhỏ qua `scripts/helper.sh`, nên một tác nhân có thể điều khiển

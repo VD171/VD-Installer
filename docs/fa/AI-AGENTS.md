@@ -58,7 +58,23 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `list-ops` | - | `{ops:[{opid, progress}]}` (عملیات جداشده‌ای که هنوز در حال اجرا هستند، برای اتصال مجدد) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (پیش‌فرض /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (بسته‌های شخص ثالث برای `target_user` پیکربندی‌شده) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (جداشده) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (جداشده) |
+| `restore-source` | `{backup?}` | `{opid}` (جداشده) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (تعداد منتقل‌شده از نقطه‌ی اتصال قدیمی) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (پیش‌فرض 50) | `{entries:[...]}` (آخرین خطوط لاگ حسابرسی) |
 | `sanitize` | - | logهای کهنه را هرس می‌کند |
+
+> افعال داخلی مخصوص بوت (مانند `verifier-restore-boot` که `service.sh` هنگام بوت اجرا می‌کند) بخشی از قرارداد عامل نیستند.
 
 ## حالت‌های نصب
 
@@ -78,7 +94,7 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 ## پیشرفت
 
 `progress` را با `opid` پایش کنید. این شیء شامل `percent`، `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`)، یک `item` اختیاری، و هنگام تکمیل
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`)، یک `item` اختیاری، و هنگام تکمیل
 `done:true` همراه با یک `result` (single/split)، یک آرایه‌ی `results[]` (batch)، یا یک `error` است.
 
 ## حفاظ‌های ایمنی

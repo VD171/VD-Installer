@@ -521,11 +521,14 @@
   Shell.applyTheme(Shell.getTheme());
   Shell.applyScale(Shell.getScale());
   api("config-get", {}).then(function (c) {
-    var lang = (c && c.language) ? c.language : "auto";
+    var lang = (c && c.language && c.language !== "auto") ? c.language : null;
     window.I18N.init(lang).then(function () { selectMode("single"); });
   });
   loadUsers();
   loadAbout();
   initVdlu();
+  document.addEventListener("webui:i18n-applied", function () {
+    if (window.VDLU && VDLU.applyI18n) loadVdluI18n(currentUiLang()).then(function (d) { VDLU.applyI18n(d || {}); });
+  });
   reattachOps();
 })();

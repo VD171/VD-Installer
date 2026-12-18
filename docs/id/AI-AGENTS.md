@@ -58,7 +58,23 @@ Jangan scrape WebUI, gunakan kontrak ini.
 | `list-ops` | - | `{ops:[{opid, progress}]}` (operasi terlepas yang masih berjalan, untuk disambungkan kembali) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (default /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (paket pihak ketiga untuk `target_user` yang dikonfigurasi) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (terpisah) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (terpisah) |
+| `restore-source` | `{backup?}` | `{opid}` (terpisah) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (jumlah yang dipindahkan dari mount lama) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (default 50) | `{entries:[...]}` (baris log audit terbaru) |
 | `sanitize` | - | memangkas log usang |
+
+> Verb internal khusus boot (seperti `verifier-restore-boot`, dijalankan oleh `service.sh` saat boot) bukan bagian dari kontrak agen.
 
 ## Mode pemasangan
 
@@ -78,7 +94,7 @@ Jangan scrape WebUI, gunakan kontrak ini.
 ## Progres
 
 Pantau `progress` dengan `opid`. Objek tersebut membawa `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), sebuah `item` opsional, dan saat
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), sebuah `item` opsional, dan saat
 selesai `done:true` dengan sebuah `result` (single/split), sebuah array `results[]` (batch), atau sebuah
 `error`.
 

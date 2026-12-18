@@ -58,7 +58,23 @@ Scrape de WebUI niet, gebruik dit contract.
 | `list-ops` | - | `{ops:[{opid, progress}]}` (losgekoppelde bewerkingen die nog draaien, om opnieuw te verbinden) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (standaard /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (pakketten van derden voor de ingestelde `target_user`) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (losgekoppeld) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (losgekoppeld) |
+| `restore-source` | `{backup?}` | `{opid}` (losgekoppeld) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (aantal overgezet vanuit de oude mount) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (standaard 50) | `{entries:[...]}` (recente auditlogregels) |
 | `sanitize` | - | snoeit verouderde logs |
+
+> Verbs die alleen bij het opstarten draaien (zoals `verifier-restore-boot`, uitgevoerd door `service.sh` bij het opstarten) maken geen deel uit van het agentcontract.
 
 ## Installatiemodi
 
@@ -78,7 +94,7 @@ Scrape de WebUI niet, gebruik dit contract.
 ## Voortgang
 
 Poll `progress` met de `opid`. Het object draagt `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), een optionele `item`, en bij
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), een optionele `item`, en bij
 voltooiing `done:true` met een `result` (single/split), een `results[]`-array (batch), of een `error`.
 
 ## Veiligheidsrails

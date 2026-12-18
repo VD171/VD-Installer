@@ -58,7 +58,23 @@ döndürür. WebUI'yi kazımayın, bu sözleşmeyi kullanın.
 | `list-ops` | - | `{ops:[{opid, progress}]}` (hâlâ çalışan ayrık işlemler, yeniden bağlanmak için) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (varsayılan /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (yapılandırılmış `target_user` için üçüncü taraf paketler) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (ayrılmış) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (ayrılmış) |
+| `restore-source` | `{backup?}` | `{opid}` (ayrılmış) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (eski bağlama noktasından taşınan sayı) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (varsayılan 50) | `{entries:[...]}` (son denetim günlüğü satırları) |
 | `sanitize` | - | eski günlükleri budar |
+
+> Yalnızca önyüklemeye özgü dahili fiiller (örneğin `service.sh` tarafından önyüklemede çalıştırılan `verifier-restore-boot`) aracı sözleşmesinin parçası değildir.
 
 ## Kurulum modları
 
@@ -78,7 +94,7 @@ döndürür. WebUI'yi kazımayın, bu sözleşmeyi kullanın.
 ## İlerleme
 
 `progress`'i `opid` ile yoklayın. Nesne `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), isteğe bağlı bir `item` ve
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), isteğe bağlı bir `item` ve
 tamamlandığında bir `result` (single/split), bir `results[]` dizisi (batch) veya bir `error` ile
 birlikte `done:true` taşır.
 

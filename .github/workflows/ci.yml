@@ -91,7 +91,7 @@ jobs:
           if [ -n "$ep" ]; then sh "$ep" .; else echo "engine-parity: canonical (VDLiveUpdate) not checked out; enforced in the local pre-push ritual (could gate in CI via a PUBLIC VDLiveUpdate checkout - no secret)"; fi
 
       # NOTE: the 4-ABI gate (tooling/abi-lint.sh) and the zip weight / lite-cap report
-      # (tooling/size-report.sh) run in release.yml against the BUILT output (the pruned per-variant
-      # trees and the final flashable zips), not here - this job stays cheap and build-free.
+      # (tooling/size-report.sh) are enforced in the local pre-push conformance ritual against the
+      # built per-variant trees and flashable zips, not in CI, so this job stays cheap and build-free.
 
       # Module-specific sanity build goes here (JDK/SDK/NDK, dex, native, zip smoke test).

@@ -58,7 +58,23 @@ interrogez. Ne scrapez pas la WebUI, utilisez ce contrat.
 | `list-ops` | - | `{ops:[{opid, progress}]}` (opérations détachées encore en cours, pour les rattacher) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (par défaut /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (paquets tiers pour le `target_user` configuré) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (détaché) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (détaché) |
+| `restore-source` | `{backup?}` | `{opid}` (détaché) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (nombre déplacé depuis l'ancien montage) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (par défaut 50) | `{entries:[...]}` (lignes récentes du journal d'audit) |
 | `sanitize` | - | élague les logs obsolètes |
+
+> Les verbes internes réservés au démarrage (comme `verifier-restore-boot`, lancé par `service.sh` au démarrage) ne font pas partie du contrat de l'agent.
 
 ## Modes d'installation
 
@@ -78,7 +94,7 @@ interrogez. Ne scrapez pas la WebUI, utilisez ce contrat.
 ## Progression
 
 Interrogez `progress` avec le `opid`. L'objet porte `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), un `item` facultatif, et à
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), un `item` facultatif, et à
 l'achèvement `done:true` avec un `result` (single/split), un tableau `results[]` (batch), ou une `error`.
 
 ## Garde-fous de sécurité

@@ -58,7 +58,23 @@ và đọc đúng một đối tượng JSON trên stdout. Thành công là `{"o
 | `list-ops` | - | `{ops:[{opid, progress}]}` (các thao tác đã tách vẫn đang chạy, để gắn lại) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (mặc định /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (các gói của bên thứ ba cho `target_user` đã cấu hình) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (tách rời) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (tách rời) |
+| `restore-source` | `{backup?}` | `{opid}` (tách rời) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (số lượng đã chuyển từ điểm gắn kết cũ) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (mặc định 50) | `{entries:[...]}` (các dòng nhật ký kiểm toán gần đây) |
 | `sanitize` | - | tỉa các nhật ký cũ |
+
+> Các verb nội bộ chỉ dùng khi khởi động (như `verifier-restore-boot`, do `service.sh` chạy khi khởi động) không thuộc hợp đồng của tác nhân.
 
 ## Chế độ cài đặt
 
@@ -78,7 +94,7 @@ và đọc đúng một đối tượng JSON trên stdout. Thành công là `{"o
 ## Tiến trình
 
 Thăm dò `progress` bằng `opid`. Đối tượng mang theo `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), một `item` tùy chọn, và khi hoàn
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), một `item` tùy chọn, và khi hoàn
 tất là `done:true` cùng một `result` (single/split), một mảng `results[]` (batch), hoặc một `error`.
 
 ## Hàng rào an toàn

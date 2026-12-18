@@ -58,7 +58,23 @@ Non fare scraping della WebUI, usa questo contratto.
 | `list-ops` | - | `{ops:[{opid, progress}]}` (operazioni distaccate ancora in esecuzione, per riagganciarle) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (predefinito /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (pacchetti di terze parti per il `target_user` configurato) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (distaccato) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (distaccato) |
+| `restore-source` | `{backup?}` | `{opid}` (distaccato) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (numero spostato dal vecchio montaggio) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (predefinito 50) | `{entries:[...]}` (righe recenti del log di audit) |
 | `sanitize` | - | elimina i log obsoleti |
+
+> I verbi interni solo per l'avvio (come `verifier-restore-boot`, eseguito da `service.sh` all'avvio) non fanno parte del contratto dell'agente.
 
 ## Modalità di installazione
 
@@ -78,7 +94,7 @@ Non fare scraping della WebUI, usa questo contratto.
 ## Avanzamento
 
 Interroga `progress` con l'`opid`. L'oggetto porta `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), un `item` opzionale e al
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), un `item` opzionale e al
 completamento `done:true` con un `result` (single/split), un array `results[]` (batch) o un `error`.
 
 ## Protezioni di sicurezza

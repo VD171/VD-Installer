@@ -57,7 +57,23 @@ scrape the WebUI, use this contract.
 | `list-ops` | - | `{ops:[{opid, progress}]}` (detached operations still running, for reattaching) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (defaults to /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (third-party packages for the configured `target_user`) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (detached) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (detached) |
+| `restore-source` | `{backup?}` | `{opid}` (detached) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (count moved from the legacy mount) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (default 50) | `{entries:[...]}` (recent audit log lines) |
 | `sanitize` | - | prunes stale logs |
+
+> Boot-only internal verbs (such as `verifier-restore-boot`, run by `service.sh` at boot) are not part of the agent contract.
 
 ## Install modes
 
@@ -77,7 +93,7 @@ scrape the WebUI, use this contract.
 ## Progress
 
 Poll `progress` with the `opid`. The object carries `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), an optional `item`, and on
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), an optional `item`, and on
 completion `done:true` with a `result` (single/split), a `results[]` array (batch), or an `error`.
 
 ## Safety rails

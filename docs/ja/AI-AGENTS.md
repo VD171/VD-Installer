@@ -58,7 +58,23 @@ WebUI をスクレイピングせず、このコントラクトを使ってく�
 | `list-ops` | - | `{ops:[{opid, progress}]}` (まだ実行中の切り離された操作。再接続するためのものです) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}`（デフォルト /sdcard） | `{dir, parent, entries:[{name,type,size}]}`（type = dir \| apk \| archive） |
+| `list-apps` | - | `{apps:[pkg, ...]}`（設定された `target_user` のサードパーティパッケージ） |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}`（kind = spoof \| prerestore） |
+| `spoof-source` | `{pkg}` | `{opid}`（デタッチ） |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}`（デタッチ） |
+| `restore-source` | `{backup?}` | `{opid}`（デタッチ） |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}`（旧マウントから移行された数） |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}`（デフォルト 50） | `{entries:[...]}`（最近の監査ログ行） |
 | `sanitize` | - | 古いログを削除します |
+
+> ブート専用の内部 verb（`service.sh` がブート時に実行する `verifier-restore-boot` など）はエージェント契約には含まれません。
 
 ## インストールモード
 
@@ -78,7 +94,7 @@ WebUI をスクレイピングせず、このコントラクトを使ってく�
 ## 進行状況
 
 `opid` で `progress` をポーリングします。オブジェクトは `percent`、`phase`
-（`starting` / `extracting` / `installing` / `uninstalling` / `done`）、任意の `item`、そして完了時に
+（`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`）、任意の `item`、そして完了時に
 `result`（single/split）、`results[]` 配列（batch）、または `error` を伴う `done:true` を携えます。
 
 ## セーフティレール

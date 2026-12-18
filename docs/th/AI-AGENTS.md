@@ -57,7 +57,23 @@ WebUI, ใช้สัญญานี้
 | `list-ops` | - | `{ops:[{opid, progress}]}` (ปฏิบัติการที่แยกออกซึ่งยังทำงานอยู่ สำหรับเชื่อมต่อกลับ) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (ค่าเริ่มต้น /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (แพ็กเกจของบุคคลที่สามสำหรับ `target_user` ที่กำหนดไว้) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (แยกตัว) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (แยกตัว) |
+| `restore-source` | `{backup?}` | `{opid}` (แยกตัว) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (จำนวนที่ย้ายมาจากจุดเมานต์เก่า) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (ค่าเริ่มต้น 50) | `{entries:[...]}` (บรรทัดบันทึกการตรวจสอบล่าสุด) |
 | `sanitize` | - | ตัดล็อกที่ค้างเก่าทิ้ง |
+
+> เวิร์บภายในสำหรับบูตเท่านั้น (เช่น `verifier-restore-boot` ที่ `service.sh` เรียกใช้ตอนบูต) ไม่ใช่ส่วนหนึ่งของสัญญาเอเจนต์
 
 ## โหมดการติดตั้ง
 
@@ -77,7 +93,7 @@ WebUI, ใช้สัญญานี้
 ## ความคืบหน้า
 
 คอยเช็ค `progress` ด้วย `opid` ออบเจกต์นี้มี `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), `item` ที่เป็นตัวเลือก และเมื่อเสร็จ
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), `item` ที่เป็นตัวเลือก และเมื่อเสร็จ
 จะมี `done:true` พร้อม `result` (single/split), อาร์เรย์ `results[]` (batch) หรือ `error`
 
 ## ราวกันตกด้านความปลอดภัย

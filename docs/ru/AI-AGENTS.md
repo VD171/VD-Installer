@@ -58,7 +58,23 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `list-ops` | - | `{ops:[{opid, progress}]}` (отсоединённые операции, всё ещё выполняющиеся, для повторного подключения) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (по умолчанию /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (сторонние пакеты для настроенного `target_user`) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (отсоединённый) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (отсоединённый) |
+| `restore-source` | `{backup?}` | `{opid}` (отсоединённый) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (число, перенесённое из старого монтирования) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (по умолчанию 50) | `{entries:[...]}` (последние строки журнала аудита) |
 | `sanitize` | - | очищает устаревшие логи |
+
+> Внутренние глаголы только для загрузки (например, `verifier-restore-boot`, запускаемый `service.sh` при загрузке) не входят в контракт агента.
 
 ## Режимы установки
 
@@ -78,7 +94,7 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 ## Прогресс
 
 Опрашивайте `progress` с `opid`. Объект несёт `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), необязательный `item`, а по
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), необязательный `item`, а по
 завершении `done:true` с `result` (single/split), массивом `results[]` (batch) или `error`.
 
 ## Защитные ограничения

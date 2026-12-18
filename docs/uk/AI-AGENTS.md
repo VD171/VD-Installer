@@ -57,7 +57,23 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `list-ops` | - | `{ops:[{opid, progress}]}` (відʼєднані операції, які ще виконуються, для повторного підключення) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (типово /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (сторонні пакети для налаштованого `target_user`) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (від'єднано) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (від'єднано) |
+| `restore-source` | `{backup?}` | `{opid}` (від'єднано) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (кількість, перенесена зі старого монтування) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (типово 50) | `{entries:[...]}` (останні рядки журналу аудиту) |
 | `sanitize` | - | очищує застарілі журнали |
+
+> Внутрішні дієслова лише для завантаження (наприклад, `verifier-restore-boot`, який запускає `service.sh` під час завантаження) не є частиною контракту агента.
 
 ## Режими встановлення
 
@@ -77,7 +93,7 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 ## Прогрес
 
 Опитуйте `progress` за допомогою `opid`. Об'єкт несе `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), необов'язковий `item`, а після
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), необов'язковий `item`, а після
 завершення `done:true` з `result` (single/split), масивом `results[]` (batch) або `error`.
 
 ## Запобіжники

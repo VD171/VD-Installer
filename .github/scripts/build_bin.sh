@@ -161,15 +161,13 @@ fetch_abx() {
   aarch="$(abx_arch "$abi")"; out="$OUT_BASE/$abi"
   tgz="$WORK/$abi/abx.tgz"
   url="https://github.com/rhythmcache/android-xml-converter/releases/download/$ABX_RELEASE/abx-tools-android-$aarch.tar.gz"
-  if curl -fsSL "$url" -o "$tgz" 2>/dev/null; then
-    printf '{"type": "abx-tool", "project": "rhythmcache/android-xml-converter", "release": "%s", "url": "%s", "archive_sha256": "%s"}\n' \
-      "$ABX_RELEASE" "$url" "$(sha "$tgz")" >> "$WORK/$abi/src.jsonl"
-    tar -xzf "$tgz" -C "$WORK/$abi" 2>/dev/null || return 0
-    for b in abx2xml xml2abx; do [ -f "$WORK/$abi/$b" ] && { cp "$WORK/$abi/$b" "$out/$b"; chmod 0755 "$out/$b"; }; done
-    echo "  abx fallback: $(ls "$out"/abx2xml "$out"/xml2abx 2>/dev/null | wc -l)/2"
-  else
-    echo "  abx fallback: skipped (download failed)"
-  fi
+  curl -fsSL "$url" -o "$tgz" || { echo "FATAL: abx download failed for $abi ($url)" >&2; exit 1; }
+  printf '{"type": "abx-tool", "project": "rhythmcache/android-xml-converter", "release": "%s", "url": "%s", "archive_sha256": "%s"}\n' \
+    "$ABX_RELEASE" "$url" "$(sha "$tgz")" >> "$WORK/$abi/src.jsonl"
+  tar -xzf "$tgz" -C "$WORK/$abi" || { echo "FATAL: abx extract failed for $abi" >&2; exit 1; }
+  for b in abx2xml xml2abx; do [ -f "$WORK/$abi/$b" ] && { cp "$WORK/$abi/$b" "$out/$b"; chmod 0755 "$out/$b"; }; done
+  [ -x "$out/abx2xml" ] && [ -x "$out/xml2abx" ] || { echo "FATAL: abx2xml/xml2abx missing for $abi after fetch (the pre-A12 fallback must ship for every ABI)" >&2; exit 1; }
+  echo "  abx fallback: 2/2"
 }
 
 for abi in $ABIS; do build_abi "$abi"; fetch_abx "$abi"; write_provenance "$abi"; done

@@ -58,7 +58,23 @@ abfragst. Scrape nicht die WebUI, nutze diesen Vertrag.
 | `list-ops` | - | `{ops:[{opid, progress}]}` (abgekoppelte Vorgänge, die noch laufen, zum erneuten Verbinden) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (Standard /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (Drittanbieter-Pakete für den konfigurierten `target_user`) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (abgekoppelt) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (abgekoppelt) |
+| `restore-source` | `{backup?}` | `{opid}` (abgekoppelt) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (Anzahl der aus der alten Einhängung übernommenen Einträge) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (Standard 50) | `{entries:[...]}` (aktuelle Zeilen des Audit-Logs) |
 | `sanitize` | - | bereinigt veraltete Logs |
+
+> Reine Boot-interne Verben (etwa `verifier-restore-boot`, von `service.sh` beim Boot ausgeführt) sind nicht Teil des Agenten-Kontrakts.
 
 ## Installationsmodi
 
@@ -78,7 +94,7 @@ abfragst. Scrape nicht die WebUI, nutze diesen Vertrag.
 ## Fortschritt
 
 Frage `progress` mit der `opid` ab. Das Objekt trägt `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), ein optionales `item` und bei
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), ein optionales `item` und bei
 Abschluss `done:true` mit einem `result` (single/split), einem `results[]`-Array (batch) oder einem
 `error`.
 

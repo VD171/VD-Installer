@@ -58,7 +58,23 @@ WebUI को स्क्रैप न करें, इस अनुबंध �
 | `list-ops` | - | `{ops:[{opid, progress}]}` (अभी भी चल रहे अलग किए गए ऑपरेशन, फिर से जोड़ने के लिए) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (डिफ़ॉल्ट /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (कॉन्फ़िगर किए गए `target_user` के लिए थर्ड-पार्टी पैकेज) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (अलग किया गया) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (अलग किया गया) |
+| `restore-source` | `{backup?}` | `{opid}` (अलग किया गया) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (पुराने माउंट से स्थानांतरित संख्या) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (डिफ़ॉल्ट 50) | `{entries:[...]}` (हाल की ऑडिट लॉग पंक्तियाँ) |
 | `sanitize` | - | पुराने लॉग छाँटता है |
+
+> केवल-बूट आंतरिक verb (जैसे `verifier-restore-boot`, जिसे `service.sh` बूट पर चलाता है) एजेंट अनुबंध का हिस्सा नहीं हैं।
 
 ## इंस्टॉल मोड
 
@@ -78,7 +94,7 @@ WebUI को स्क्रैप न करें, इस अनुबंध �
 ## प्रगति
 
 `opid` के साथ `progress` को पोल करें। ऑब्जेक्ट `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), एक वैकल्पिक `item`, और पूरा होने पर
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), एक वैकल्पिक `item`, और पूरा होने पर
 एक `result` (single/split), एक `results[]` array (batch), या एक `error` के साथ `done:true` ले जाता है।
 
 ## सुरक्षा रेल

@@ -84,14 +84,10 @@ button.btn[disabled] { opacity: .5; }
 .radio input { margin-right: 8px; }
 .notice { border: 1px solid var(--warn); border-radius: var(--radius); padding: 12px; background: color-mix(in srgb, var(--warn) 10%, var(--surface)); font-size: 13px; }
 .notice.danger { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
-details > summary { cursor: pointer; font-weight: 600; padding: 6px 0; list-style: none; }
-details > summary::before { content: "\25B8"; display: inline-block; margin-right: 6px; transition: .15s; }
-details[open] > summary::before { transform: rotate(90deg); }
 .progress { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 10px 0; }
 .progress > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
 .log { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-family: ui-monospace, monospace; font-size: 12px; white-space: pre-wrap; max-height: 240px; overflow: auto; }
 .links a { color: var(--accent); text-decoration: none; }
-.links div { padding: 3px 0; }
 .muted { color: var(--muted); }
 .hidden { display: none !important; }
 @media (max-width: 480px) { .modes { grid-template-columns: 1fr; } nav { top: 64px; } }

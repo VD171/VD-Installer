@@ -58,7 +58,23 @@ consultas. No raspes la WebUI, usa este contrato.
 | `list-ops` | - | `{ops:[{opid, progress}]}` (operaciones desacopladas aún en ejecución, para volver a conectarlas) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (predeterminado /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (paquetes de terceros para el `target_user` configurado) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (desacoplado) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (desacoplado) |
+| `restore-source` | `{backup?}` | `{opid}` (desacoplado) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (cantidad trasladada desde el montaje antiguo) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (predeterminado 50) | `{entries:[...]}` (líneas recientes del registro de auditoría) |
 | `sanitize` | - | poda logs obsoletos |
+
+> Los verbos internos solo de arranque (como `verifier-restore-boot`, ejecutado por `service.sh` al arrancar) no forman parte del contrato del agente.
 
 ## Modos de instalación
 
@@ -78,7 +94,7 @@ consultas. No raspes la WebUI, usa este contrato.
 ## Progreso
 
 Consulta `progress` con el `opid`. El objeto lleva `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), un `item` opcional, y al
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), un `item` opcional, y al
 completarse `done:true` con un `result` (single/split), un array `results[]` (batch), o un `error`.
 
 ## Barandillas de seguridad

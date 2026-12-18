@@ -40,6 +40,28 @@
 # Exit: 0 every bundled binary has naming provenance - 1 a binary is missing it - 2 bad usage.
 set -u
 
+if [ "${1:-}" = "--self-test" ]; then
+	# A bundled bin/<abi>/ binary needs a PROVENANCE.json beside it that NAMES it; missing or not-named
+	# must FAIL, a tree with no binary passes (nothing to audit). Travels with the vendored copy.
+	st=$(mktemp -d)
+	mkdir -p "$st/good/bin/arm64-v8a" "$st/nomani/bin/x86" "$st/unnamed/bin/x86_64" "$st/empty/docs"
+	printf 'ELF\n' > "$st/good/bin/arm64-v8a/curl"
+	printf '{ "binaries": [ { "file": "curl" } ] }\n' > "$st/good/bin/arm64-v8a/PROVENANCE.json"
+	printf 'ELF\n' > "$st/nomani/bin/x86/curl"
+	printf 'ELF\n' > "$st/unnamed/bin/x86_64/curl"
+	printf '{ "binaries": [ { "file": "other" } ] }\n' > "$st/unnamed/bin/x86_64/PROVENANCE.json"
+	printf 'x\n' > "$st/empty/docs/README.md"
+	"$0" "$st/good"    >/dev/null 2>&1 && _ok=0 || _ok=$?
+	"$0" "$st/nomani"  >/dev/null 2>&1 && _nm=0 || _nm=$?
+	"$0" "$st/unnamed" >/dev/null 2>&1 && _un=0 || _un=$?
+	"$0" "$st/empty"   >/dev/null 2>&1 && _em=0 || _em=$?
+	rm -rf "$st"
+	if [ "${_ok:-9}" = 0 ] && [ "${_nm:-9}" = 1 ] && [ "${_un:-9}" = 1 ] && [ "${_em:-9}" = 0 ]; then
+		echo "SELF-TEST OK: named-provenance passes; missing and not-named FAIL; no-binary tree passes"; exit 0
+	fi
+	echo "SELF-TEST FAIL: ok=$_ok(0) nomani=$_nm(1) unnamed=$_un(1) empty=$_em(0)"; exit 1
+fi
+
 ABIS='armeabi-v7a arm64-v8a x86 x86_64'
 [ "$#" -gt 0 ] || set -- .
 

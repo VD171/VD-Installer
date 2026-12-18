@@ -27,6 +27,15 @@
 
 All notable changes to VDInstaller are documented here. This file is English only.
 
+## v1.11
+
+- The WebUI follows the device language again. It was falling back to English on non-English devices because the saved automatic-language setting was never resolved to a detected language.
+- The mount-collision prompt now shows which tool already mounted the app, instead of a literal placeholder.
+- Hardened the backend against malformed or crafted APKs and path-unsafe input: the binary-manifest reader is bounded against a corrupt string table, a package name read from an APK is validated before it is used in a file path, and the system-app delete rejects path-traversal names.
+- Installing an app as a system app now releases its mount lock promptly and clears a leftover store install-source, so a mounted system app never looks store-installed.
+- The pre-A12 ABX fallback is required at build time, a failed fetch now fails the build instead of shipping a partial module.
+- The Theme and Target user selectors use a custom dropdown that follows the theme and matches the rest of the fleet WebUI.
+
 ## v1.10
 
 - Options gains a Theme control that switches between System, Dark and Light, plus an Interface scale slider that resizes the whole interface. The WebUI now ships a self-hosted font so it looks the same on every device.

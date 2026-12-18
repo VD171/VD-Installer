@@ -57,7 +57,23 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `list-ops` | - | `{ops:[{opid, progress}]}` (아직 실행 중인 분리된 작업, 다시 연결하기 위한 것입니다) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (기본값 /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (구성된 `target_user`의 서드파티 패키지) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (분리됨) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (분리됨) |
+| `restore-source` | `{backup?}` | `{opid}` (분리됨) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (기존 마운트에서 이전된 개수) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (기본값 50) | `{entries:[...]}` (최근 감사 로그 줄) |
 | `sanitize` | - | 오래된 로그를 정리합니다 |
+
+> 부팅 전용 내부 verb(예: `service.sh`가 부팅 시 실행하는 `verifier-restore-boot`)는 에이전트 계약의 일부가 아닙니다.
 
 ## 설치 모드
 
@@ -77,7 +93,7 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 ## 진행 상황
 
 `opid` 로 `progress` 를 폴링합니다. 객체는 `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), 선택적 `item`, 그리고 완료 시
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), 선택적 `item`, 그리고 완료 시
 `result`(single/split), `results[]` 배열(batch), 또는 `error` 를 동반한 `done:true` 를 지닙니다.
 
 ## 안전 가드레일

@@ -57,7 +57,23 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `list-ops` | - | `{ops:[{opid, progress}]}` (仍在运行的已分离操作，用于重新连接) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}`（默认 /sdcard） | `{dir, parent, entries:[{name,type,size}]}`（type = dir \| apk \| archive） |
+| `list-apps` | - | `{apps:[pkg, ...]}`（配置的 `target_user` 的第三方软件包） |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}`（kind = spoof \| prerestore） |
+| `spoof-source` | `{pkg}` | `{opid}`（分离） |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}`（分离） |
+| `restore-source` | `{backup?}` | `{opid}`（分离） |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}`（从旧挂载迁移的数量） |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}`（默认 50） | `{entries:[...]}`（最近的审计日志行） |
 | `sanitize` | - | 清理过期日志 |
+
+> 仅启动时使用的内部 verb（例如由 `service.sh` 在启动时运行的 `verifier-restore-boot`）不属于代理契约。
 
 ## 安装模式
 
@@ -77,7 +93,7 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 ## 进度
 
 用 `opid` 轮询 `progress`。该对象携带 `percent`、`phase`
-（`starting` / `extracting` / `installing` / `uninstalling` / `done`）、一个可选的 `item`，并在完成时携带
+（`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`）、一个可选的 `item`，并在完成时携带
 `done:true` 以及一个 `result`（single/split）、一个 `results[]` 数组（batch），或一个 `error`。
 
 ## 安全护栏

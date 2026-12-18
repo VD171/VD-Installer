@@ -58,7 +58,23 @@ zeskrobuj WebUI, używaj tego kontraktu.
 | `list-ops` | - | `{ops:[{opid, progress}]}` (odłączone operacje nadal działające, do ponownego podłączenia) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (domyślnie /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (pakiety innych firm dla skonfigurowanego `target_user`) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (odłączone) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (odłączone) |
+| `restore-source` | `{backup?}` | `{opid}` (odłączone) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (liczba przeniesiona ze starego montowania) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (domyślnie 50) | `{entries:[...]}` (ostatnie wiersze dziennika audytu) |
 | `sanitize` | - | przycina nieaktualne logi |
+
+> Wewnętrzne czasowniki tylko do rozruchu (takie jak `verifier-restore-boot`, uruchamiane przez `service.sh` przy rozruchu) nie są częścią kontraktu agenta.
 
 ## Tryby instalacji
 
@@ -78,7 +94,7 @@ zeskrobuj WebUI, używaj tego kontraktu.
 ## Postęp
 
 Odpytuj `progress` z `opid`. Obiekt niesie `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), opcjonalny `item`, a po zakończeniu
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), opcjonalny `item`, a po zakończeniu
 `done:true` z `result` (single/split), tablicą `results[]` (batch) lub `error`.
 
 ## Bariery bezpieczeństwa

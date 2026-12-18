@@ -93,7 +93,7 @@ window.__I18N_EN = {
   ui_sm_hma_ok: "Hidden in HMA-OSS",
   ui_sm_hma_warn: "Not hidden in HMA-OSS. Add it there to hide this app.",
   ui_sm_hma_noapp: "HMA-OSS not installed",
-  ui_sm_collision: "This app is already mounted by {tool}. Replace it?",
+  ui_sm_collision: "This app is already mounted by ${tool}. Replace it?",
   ui_sm_busy: "Another system-app operation is in progress. Try again in a moment.",
   ui_mount_hide_note: "An app mounted as system is a tell. Hide it with HMA-OSS and its mount path with SUSFS.",
   ui_mount_hide_title: "Hide this system app",

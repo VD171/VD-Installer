@@ -177,7 +177,7 @@ case "$VERB" in
     done
     ok "\"mounts\":[$_arr]" ;;
   sysmount-del)
-    _pkg="$(jget "$ARGS" '.pkg')"; case "$_pkg" in ''|null|*[!A-Za-z0-9._-]*) err ERR_PKG "invalid name"; exit 0 ;; esac
+    _pkg="$(jget "$ARGS" '.pkg')"; case "$_pkg" in ''|null|.|..|*[!A-Za-z0-9._-]*) err ERR_PKG "invalid name"; exit 0 ;; esac
     _sysmount_lock || { err ERR_BUSY "sysmount busy"; exit 0; }
     _mm=$SMMOD; _any=0
     for _sub in app priv-app; do
@@ -287,7 +287,16 @@ case "$VERB" in
     ok "\"verifier_verify_adb_installs\":\"$(jstr "$(fw settings get global verifier_verify_adb_installs 2>/dev/null)")\",\"package_verifier_user_consent\":\"$(jstr "$(fw settings get global package_verifier_user_consent 2>/dev/null)")\",\"package_verifier_enable\":\"$(jstr "$(fw settings get global package_verifier_enable 2>/dev/null)")\"" ;;
 
   list-users)
-    _u="$(pm list users 2>/dev/null | sed -n 's/.*UserInfo{\([0-9][0-9]*\):\([^:]*\):.*/{"id":\1,"name":"\2"}/p' | tr '\n' ',' | sed 's/,$//')"
+    _u=""
+    while IFS= read -r _ln; do
+      case "$_ln" in *UserInfo{*) ;; *) continue ;; esac
+      _uid="$(printf '%s' "$_ln" | sed -n 's/.*UserInfo{\([0-9][0-9]*\):.*/\1/p')"
+      _unm="$(printf '%s' "$_ln" | sed -n 's/.*UserInfo{[0-9][0-9]*:\([^:]*\):.*/\1/p')"
+      [ -n "$_uid" ] || continue
+      _u="${_u:+$_u,}{\"id\":$_uid,\"name\":\"$(jstr "$_unm")\"}"
+    done <<EOF
+$(pm list users 2>/dev/null)
+EOF
     ok "\"users\":[$_u]" ;;
 
   list-apps)

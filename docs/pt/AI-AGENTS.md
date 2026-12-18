@@ -58,7 +58,23 @@ Não raspe a WebUI, use este contrato.
 | `list-ops` | - | `{ops:[{opid, progress}]}` (operações destacadas ainda em execução, para reconectar) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (padrão /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (pacotes de terceiros para o `target_user` configurado) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (destacado) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (destacado) |
+| `restore-source` | `{backup?}` | `{opid}` (destacado) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (quantidade movida da montagem antiga) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (padrão 50) | `{entries:[...]}` (linhas recentes do log de auditoria) |
 | `sanitize` | - | remove logs obsoletos |
+
+> Verbos internos apenas de boot (como `verifier-restore-boot`, executado pelo `service.sh` no boot) não fazem parte do contrato do agente.
 
 ## Modos de instalação
 
@@ -78,7 +94,7 @@ Não raspe a WebUI, use este contrato.
 ## Progresso
 
 Consulte `progress` com o `opid`. O objeto carrega `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), um `item` opcional, e na conclusão
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), um `item` opcional, e na conclusão
 `done:true` com um `result` (single/split), um array `results[]` (batch), ou um `error`.
 
 ## Proteções de segurança

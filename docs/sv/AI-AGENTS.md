@@ -57,7 +57,23 @@ pollar. Skrapa inte WebUI, använd det här kontraktet.
 | `list-ops` | - | `{ops:[{opid, progress}]}` (frikopplade operationer som fortfarande körs, för att återkoppla) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (standard /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (tredjepartspaket för den konfigurerade `target_user`) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (frikopplad) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (frikopplad) |
+| `restore-source` | `{backup?}` | `{opid}` (frikopplad) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (antal flyttade från den gamla monteringen) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (standard 50) | `{entries:[...]}` (senaste raderna i granskningsloggen) |
 | `sanitize` | - | rensar inaktuella loggar |
+
+> Interna verb enbart för uppstart (som `verifier-restore-boot`, som körs av `service.sh` vid uppstart) ingår inte i agentkontraktet.
 
 ## Installationslägen
 
@@ -77,7 +93,7 @@ pollar. Skrapa inte WebUI, använd det här kontraktet.
 ## Förlopp
 
 Polla `progress` med `opid`. Objektet bär `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), ett valfritt `item`, och vid
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), ett valfritt `item`, och vid
 slutförande `done:true` med ett `result` (single/split), en `results[]`-array (batch), eller ett
 `error`.
 

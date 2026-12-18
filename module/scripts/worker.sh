@@ -148,7 +148,7 @@ verifier_finish() {
 # has no confirmed clean on-device knob. Crucially, a root `pm install` IS the ADB-equivalent path
 # that the policy exempts, so this module already sidesteps it for free. devverif stays best-effort:
 # it applies a knob only if a real one is ever wired here, and always audits the reality. Never fake
-# a toggle that does nothing. (TODO: research/plug a real device_config knob if one surfaces.)
+# a toggle that does nothing.
 devverif_apply() {
   DVMODE="$(arg_or_cfg .devverif_mode)"; case "$DVMODE" in always_on|always_off|restore) ;; *) DVMODE=restore ;; esac
   audit "devverif mode=$DVMODE (root pm install is ADB-exempt from Developer Verification; no separate knob applied)"
@@ -218,17 +218,18 @@ apk_pkgname() {   # <apk>
       if(poolUtf8){
         adv=(b[sp]>=128)?2:1; sp+=adv
         if(b[sp]>=128){ bl=(b[sp]-128)*256+b[sp+1]; adv=2 } else { bl=b[sp]; adv=1 }
-        sp+=adv; s=""; for(j=0;j<bl;j++) s=s sprintf("%c",b[sp+j]); return s
+        sp+=adv; if(bl>N)return ""; s=""; for(j=0;j<bl;j++) s=s sprintf("%c",b[sp+j]); return s
       } else {
         m=u16(sp); if(m>=32768){ sp+=2; m=(m-32768)*65536+u16(sp) }
-        sp+=2; s=""; for(j=0;j<m;j++) s=s sprintf("%c",b[sp+2*j]); return s
+        sp+=2; if(m>N)return ""; s=""; for(j=0;j<m;j++) s=s sprintf("%c",b[sp+2*j]); return s
       }
     }
     END{
-      ps=8; stringCount=u32(ps+8); flags=u32(ps+16); poolUtf8=(int(flags/256)%2==1)
+      N=n; ps=8; stringCount=u32(ps+8); flags=u32(ps+16); poolUtf8=(int(flags/256)%2==1)
       stringsStart=u32(ps+20); offArr=ps+u16(ps+2)
-      for(i=0;i<stringCount;i++) str[i]=rdstr(ps+stringsStart+u32(offArr+i*4))
-      pos=ps+u32(ps+4); N=n
+      if(stringsStart>N || offArr+stringCount*4>N) exit
+      for(i=0;i<stringCount;i++){ so=ps+stringsStart+u32(offArr+i*4); if(so>=N) continue; str[i]=rdstr(so) }
+      pos=ps+u32(ps+4)
       while(pos<N-8){
         ct=u16(pos); cs=u32(pos+4); if(cs<=0) break
         if(ct==258){
@@ -255,17 +256,18 @@ apk_perms() {   # <apk>
       if(poolUtf8){
         adv=(b[sp]>=128)?2:1; sp+=adv
         if(b[sp]>=128){ bl=(b[sp]-128)*256+b[sp+1]; adv=2 } else { bl=b[sp]; adv=1 }
-        sp+=adv; s=""; for(j=0;j<bl;j++) s=s sprintf("%c",b[sp+j]); return s
+        sp+=adv; if(bl>N)return ""; s=""; for(j=0;j<bl;j++) s=s sprintf("%c",b[sp+j]); return s
       } else {
         m=u16(sp); if(m>=32768){ sp+=2; m=(m-32768)*65536+u16(sp) }
-        sp+=2; s=""; for(j=0;j<m;j++) s=s sprintf("%c",b[sp+2*j]); return s
+        sp+=2; if(m>N)return ""; s=""; for(j=0;j<m;j++) s=s sprintf("%c",b[sp+2*j]); return s
       }
     }
     END{
-      ps=8; stringCount=u32(ps+8); flags=u32(ps+16); poolUtf8=(int(flags/256)%2==1)
+      N=n; ps=8; stringCount=u32(ps+8); flags=u32(ps+16); poolUtf8=(int(flags/256)%2==1)
       stringsStart=u32(ps+20); offArr=ps+u16(ps+2)
-      for(i=0;i<stringCount;i++) str[i]=rdstr(ps+stringsStart+u32(offArr+i*4))
-      pos=ps+u32(ps+4); N=n
+      if(stringsStart>N || offArr+stringCount*4>N) exit
+      for(i=0;i<stringCount;i++){ so=ps+stringsStart+u32(offArr+i*4); if(so>=N) continue; str[i]=rdstr(so) }
+      pos=ps+u32(ps+4)
       while(pos<N-8){
         ct=u16(pos); cs=u32(pos+4); if(cs<=0) break
         if(ct==258 && str[u32(pos+20)] ~ /^uses-permission/){
@@ -328,17 +330,17 @@ _mount_apks() {   # <apk...>
   else _mfolder="$(basename "$1" | sed -e 's/\.[Aa][Pp][Kk]$//' -e 's/[^A-Za-z0-9._-]/_/g')"; [ -n "$_mfolder" ] || _mfolder="app-$OPID"; fi
   _sysmount_lock || { printf '{"ok":false,"code":"ERR_BUSY","message":"sysmount busy"}'; return 1; }
   if [ "$(jget "$ARGS" '.force')" != true ] && _mcol="$(_sysmount_collision "$_mfolder")"; then
-    printf '{"ok":false,"code":"ERR_ALREADY_MOUNTED","by":"%s","sub":"%s"}' "${_mcol%% *}" "${_mcol##* }"; return 1
+    _sysmount_unlock; printf '{"ok":false,"code":"ERR_ALREADY_MOUNTED","by":"%s","sub":"%s"}' "${_mcol%% *}" "${_mcol##* }"; return 1
   fi
   _mmm="$SMMOD"; _mdir="$_mmm/system/$_msub/$_mfolder"
   _sysmount_seed
-  mkdir -p "$_mdir" || { printf '{"ok":false,"message":"cannot create mount dir"}'; return 1; }
+  mkdir -p "$_mdir" || { _sysmount_unlock; printf '{"ok":false,"message":"cannot create mount dir"}'; return 1; }
   _mn=0
   for _ma in "$@"; do [ -f "$_ma" ] && cp -f "$_ma" "$_mdir/$(basename "$_ma")" 2>/dev/null && _mn=$((_mn+1)); done
-  [ "$_mn" -gt 0 ] || { rm -rf "$_mdir"; printf '{"ok":false,"message":"no apk to mount"}'; return 1; }
+  [ "$_mn" -gt 0 ] || { rm -rf "$_mdir"; _sysmount_unlock; printf '{"ok":false,"message":"no apk to mount"}'; return 1; }
   _sysmount_meta "$_msub" "$_mfolder"
   if [ "$_msub" = priv-app ]; then
-    _ppkg="$(apk_pkgname "$1")"; [ -n "$_ppkg" ] || _ppkg="$_mpkg"
+    _ppkg="$(apk_pkgname "$1")"; valid_pkg "$_ppkg" || _ppkg="$_mpkg"; valid_pkg "$_ppkg" || _ppkg=""
     if [ -n "$_ppkg" ]; then
       _ppd="$_mmm/system/etc/permissions"; mkdir -p "$_ppd"
       { printf '<?xml version="1.0" encoding="utf-8"?>\n<permissions>\n    <privapp-permissions package="%s">\n' "$_ppkg"
@@ -351,6 +353,8 @@ _mount_apks() {   # <apk...>
   chmod 0644 "$_mdir"/*.apk 2>/dev/null
   find "$_mmm" -exec chown 0:0 {} + 2>/dev/null; restorecon -R "$_mmm" 2>/dev/null
   chcon -R u:object_r:system_file:s0 "$_mmm/system" 2>/dev/null
+  _clpkg="$_mpkg"; valid_pkg "$_clpkg" || _clpkg="$(apk_pkgname "$1")"
+  valid_pkg "$_clpkg" && fw pm path "$_clpkg" >/dev/null 2>&1 && install_source_set "$_clpkg" clear >/dev/null 2>&1
   _mlive=false
   if command -v nm >/dev/null 2>&1 && { [ -e /data/adb/ksud ] || [ -d /data/adb/ksu ]; }; then
     _mok=1
@@ -359,6 +363,7 @@ _mount_apks() {   # <apk...>
     done
     [ "$_mok" = 1 ] && _mlive=true
   fi
+  _sysmount_unlock
   audit "install-as-system $_mfolder sub=$_msub apks=$_mn live=$_mlive (integrated on reboot)"
   printf '{"ok":true,"systemed":true,"hide_hint":true,"location":"/system/%s/%s","live":%s,"apks":%s,"reboot_needed":%s}' "$_msub" "$(jstr "$_mfolder")" "$_mlive" "$_mn" "$([ "$_mlive" = true ] && echo false || echo true)"
   return 0
@@ -420,7 +425,7 @@ do_splitset() {   # splitdir OR archive-extracted dir: all apks = ONE app
   _oifs=$IFS; IFS='
 '
   # shellcheck disable=SC2086
-  set -- $_apks; IFS=$_oifs
+  set -f; set -- $_apks; set +f; IFS=$_oifs
   _r="$(install_one "$@")"
   verifier_finish; devverif_finish
   _pkg="$(printf '%s' "$_r" | sed -n 's/.*"package":"\([^"]*\)".*/\1/p')"

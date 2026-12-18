@@ -57,7 +57,23 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `list-ops` | - | `{ops:[{opid, progress}]}` (العمليات المنفصلة التي لا تزال قيد التشغيل، لإعادة الربط) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (الافتراضي /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (حزم الطرف الثالث للمستخدم `target_user` المُهيّأ) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (منفصل) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (منفصل) |
+| `restore-source` | `{backup?}` | `{opid}` (منفصل) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (العدد المنقول من نقطة الوصل القديمة) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (الافتراضي 50) | `{entries:[...]}` (أحدث أسطر سجل التدقيق) |
 | `sanitize` | - | يقلّم السجلات القديمة |
+
+> الأفعال الداخلية الخاصة بالإقلاع فقط (مثل `verifier-restore-boot`، يشغّلها `service.sh` عند الإقلاع) ليست جزءاً من عقد الوكيل.
 
 ## أوضاع التثبيت
 
@@ -77,7 +93,7 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 ## التقدّم
 
 استطلع `progress` بـ `opid`. يحمل الكائن `percent` و`phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`)، و`item` اختيارياً، وعند الاكتمال
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`)، و`item` اختيارياً، وعند الاكتمال
 `done:true` مع `result` (single/split)، أو مصفوفة `results[]` (batch)، أو `error`.
 
 ## حواجز الأمان

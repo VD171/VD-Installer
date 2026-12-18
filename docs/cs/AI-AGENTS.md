@@ -57,7 +57,23 @@ Nescrapujte WebUI, použijte tuto smlouvu.
 | `list-ops` | - | `{ops:[{opid, progress}]}` (odpojené operace, které stále běží, pro opětovné připojení) |
 | `list-users` | - | `{users:[{id,name}]}` |
 | `hma-hint` | - | `{recommend:true}` |
+| `browse` | `{dir?}` (výchozí /sdcard) | `{dir, parent, entries:[{name,type,size}]}` (type = dir \| apk \| archive) |
+| `list-apps` | - | `{apps:[pkg, ...]}` (balíčky třetích stran pro nastavený `target_user`) |
+| `list-backups` | - | `{backups:[{name, ts, size, kind, note}]}` (kind = spoof \| prerestore) |
+| `spoof-source` | `{pkg}` | `{opid}` (oddělené) |
+| `make-system` | `{pkg, priv?, force?}` | `{opid}` (oddělené) |
+| `restore-source` | `{backup?}` | `{opid}` (oddělené) |
+| `sysmount-status` | - | `{nomount, nm, ksu, live_capable, metamodule}` |
+| `sysmount-list` | - | `{mounts:[{package, sub}]}` |
+| `sysmount-del` | `{pkg}` | `{removed, found, container_removed}` |
+| `sysmount-verify` | - | `{mounts:[{name, sub, ok, issues}]}` |
+| `sysmount-migrate` | - | `{migrated}` (počet přenesený ze starého připojení) |
+| `sysmount-gc` | - | `{container_removed}` |
+| `hma-status` | `{packages:[pkg, ...]}` | `{hma_installed, config, results:[{package, hidden}]}` |
+| `history` | `{n?}` (výchozí 50) | `{entries:[...]}` (nedávné řádky auditního logu) |
 | `sanitize` | - | prořízne zastaralé logy |
+
+> Interní slovesa jen pro start (např. `verifier-restore-boot`, které spouští `service.sh` při startu) nejsou součástí kontraktu agenta.
 
 ## Instalační režimy
 
@@ -77,7 +93,7 @@ Nescrapujte WebUI, použijte tuto smlouvu.
 ## Průběh
 
 Dotazujte `progress` s `opid`. Objekt nese `percent`, `phase`
-(`starting` / `extracting` / `installing` / `uninstalling` / `done`), volitelné `item` a při dokončení
+(`starting` / `extracting` / `installing` / `uninstalling` / `mounting` / `spoofing` / `restoring` / `done`), volitelné `item` a při dokončení
 `done:true` s `result` (single/split), polem `results[]` (batch) nebo `error`.
 
 ## Bezpečnostní zábradlí

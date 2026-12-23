@@ -41,7 +41,7 @@
   "verifier_residue_note": "存在一项残留的 Play Protect 验证器设置。请将它恢复为原厂默认值，让痕迹更干净。",
   "verifier_residue_fix": "恢复为原厂默认",
   "verifier_residue_confirm": "将 Play Protect 验证器设置恢复为原厂默认值？",
-  "opt_devverif": "Developer Verification",
+  "opt_devverif": "开发者验证",
   "devverif_note": "Android Developer Verification 由一个独立服务强制执行，而非 Play Protect。一次 root 安装本就已被豁免，所以该开关是尽力而为的。",
   "opt_flags_head": "安装标志",
   "opt_grant": "授予所有运行时权限",
@@ -149,6 +149,6 @@
   "opt_theme_auto": "跟随系统",
   "opt_theme_dark": "深色",
   "opt_theme_light": "浅色",
-  "ui_density": "界面缩放",
-  "ui_density_hint": "拖动以缩放整个界面。100% 为默认大小。"
+  "ui_scale": "界面缩放",
+  "ui_scale_hint": "拖动以缩放整个界面。100% 为默认大小。"
 }

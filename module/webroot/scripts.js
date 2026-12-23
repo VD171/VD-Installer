@@ -32,7 +32,6 @@
   function b64(s) { return btoa(unescape(encodeURIComponent(String(s)))); }
   function $(id) { return document.getElementById(id); }
   var Shell = window.Shell;
-  function updateDensityLabel(pct) { var e = $("set-density-val"); if (e) e.textContent = Math.round(pct) + "%"; }
 
   function execCommand(cmd) {
     return new Promise(function (resolve, reject) {
@@ -165,7 +164,6 @@
 
   // --- install + progress ----------------------------------------------
   var timer = null, curOpid = null, lastItemLog = "";
-  function setBusy(on) { $("install-btn").disabled = on; $("progress-card").classList.toggle("hidden", !on && !curOpid); }
   function logLine(s) { var l = $("log"); l.textContent += (l.textContent ? "\n" : "") + s; l.scrollTop = l.scrollHeight; }
   function phaseText(p) { var k = "phase_" + (p || "starting"); var s = T(k); return s === k ? (p || "") : s; }
 
@@ -231,6 +229,9 @@
   });
 
   // --- options (persisted in config.json) -------------------------------
+  // The shared cs-dropdown auto-enhances every data-cs select on load; a programmatic .value fires no
+  // change/childList, so re-sync the themed trigger with csSync after setting a value.
+  function csSyncSel(id) { var s = $(id); if (s && typeof csSync === "function") csSync(s); }
   function loadUsers() {
     return api("list-users", {}).then(function (r) {
       var sel = $("o-user"); if (!sel) return;
@@ -244,9 +245,7 @@
     }).catch(function () {}).then(function () { loadOptions(); });
   }
   function loadOptions() {
-    if ($("set-theme")) $("set-theme").value = Shell.getTheme();
-    var _ds = $("set-density");
-    if (_ds) { var _pct = Math.round(Shell.getScale() * 100); _ds.value = _pct; updateDensityLabel(_pct); }
+    if ($("set-theme")) { $("set-theme").value = Shell.getTheme(); csSyncSel("set-theme"); }
     api("config-get", {}).then(function (c) {
       if (!c || c.config === null) return;
       $("o-spoof").checked = c.spoof_installer !== false;
@@ -259,6 +258,7 @@
       setRadio("verifier", c.verifier_mode || "restore");
       setRadio("devverif", c.devverif_mode || "restore");
       updateVerifierWarn();
+      csSyncSel("o-user");
     });
     checkVerifierResidue();
   }
@@ -282,7 +282,6 @@
     } });
   });
   if ($("set-theme")) $("set-theme").onchange = function () { Shell.applyTheme(this.value); };
-  if ($("set-density")) $("set-density").oninput = function () { var pct = +this.value; Shell.applyScale(pct / 100); updateDensityLabel(pct); };
   var saveTimer = null;
   function saveOptions() {
     clearTimeout(saveTimer);
@@ -301,7 +300,10 @@
       });
     }, 300);
   }
-  $("tab-options").addEventListener("change", function () { updateVerifierWarn(); saveOptions(); });
+  $("tab-options").addEventListener("change", function (e) {
+    var t = e.target; if (t && (t.id === "set-theme" || t.id === "set-density")) return;   // appearance is Shell-handled, not config
+    updateVerifierWarn(); saveOptions();
+  });
   $("o-spoofpkg").addEventListener("input", saveOptions);
   $("o-user").addEventListener("input", saveOptions);
 
@@ -519,7 +521,6 @@
   // --- boot -------------------------------------------------------------
   if (window.I18N.primeFromCache) window.I18N.primeFromCache();   // paint the saved language before the async config-get (no English flash)
   Shell.applyTheme(Shell.getTheme());
-  Shell.applyScale(Shell.getScale());
   api("config-get", {}).then(function (c) {
     var lang = (c && c.language && c.language !== "auto") ? c.language : null;
     window.I18N.init(lang).then(function () { selectMode("single"); });

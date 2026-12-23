@@ -68,11 +68,12 @@ configurações ficam em `/data/adb/vdinstaller` e sobrevivem às atualizações
 
 ## 4. Tour pela WebUI
 
-Três abas:
+Quatro abas:
 
 - **Install**, escolha um modo, selecione o APK ou a pasta, instale e acompanhe o progresso ao vivo.
-- **Options**, origem de instalação, o botão do verificador do Play Protect e as flags de instalação.
-  Tudo é salvo automaticamente.
+- **Options**, origem de instalação, o botão do verificador do Play Protect, as flags de instalação e os
+  controles de aparência (tema e escala da interface). Tudo é salvo automaticamente.
+- **Updates**, verifica e aplica as atualizações do próprio módulo, com um banner quando há uma reinicialização pendente.
 - **About**, versão, o que faz, requisitos, links e licença.
 
 ## 5. Instalando APKs
@@ -96,8 +97,6 @@ idioma, eles precisam ser instalados **juntos** em uma sessão, o que os modos S
 - Toque em uma **pasta** para entrar nela, **Up** vai para a pasta pai.
 - Em um modo de arquivo (Single APK / Split archive), toque em um **arquivo** para selecioná-lo.
 - Em um modo de pasta (Folder of APKs / Split folder), navegue até a pasta e toque em **Use this folder**.
-
-Você também pode digitar ou colar um caminho diretamente (por exemplo `/sdcard/Download/app.apk`).
 
 ### 5.2 Progresso, cancelar, retomar
 

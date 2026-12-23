@@ -149,6 +149,6 @@
   "opt_theme_auto": "Systemowy",
   "opt_theme_dark": "Ciemny",
   "opt_theme_light": "Jasny",
-  "ui_density": "Skala interfejsu",
-  "ui_density_hint": "Przeciągnij, aby przeskalować cały interfejs. 100% to rozmiar domyślny."
+  "ui_scale": "Skala interfejsu",
+  "ui_scale_hint": "Przeciągnij, aby przeskalować cały interfejs. 100% to rozmiar domyślny."
 }

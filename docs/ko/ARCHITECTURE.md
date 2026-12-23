@@ -79,7 +79,7 @@ WebUI (webroot/)                scripts/                         Android
 - `pm` / `dumpsys` / `settings` / `cmd` 가 사용되는 유일한 프레임워크 도구이며, 모두 `/system/bin` 을
   경유합니다.
 - 번들 바이너리(`jq`, `abx2xml`/`xml2abx`)는 일반 경로에서는 선택 사항이며 출처를 지닙니다. ABX
-  컨버터는 존재할 경우 기기 자체의 `/system/bin/abx2xml` 로 폴백합니다.
+  컨버터는 존재할 경우 기기 자체의 `/system/bin/abx2xml` 을 사용하고, 번들 복사본으로 폴백합니다.
 
 <!-- doc-footer -->
 

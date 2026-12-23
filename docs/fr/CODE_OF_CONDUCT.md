@@ -35,10 +35,7 @@ Soyez respectueux et constructif. Le harcelement, les attaques personnelles et l
 les bienvenus. Concentrez-vous sur le travail, presumez la bonne foi et aidez les nouveaux venus, humains
 comme agents IA.
 
-Signalez tout comportement inacceptable en prive au mainteneur:
-
-- Telegram : [@VD_Priv8](https://t.me/VD_Priv8)
-- E-mail   : vd.priv8@pm.me
+Signalez tout comportement inacceptable en prive au mainteneur (voir [SECURITY.md](SECURITY.md) pour le contact).
 
 Les mainteneurs peuvent supprimer, modifier ou rejeter les contributions et commentaires qui enfreignent ce
 code, et peuvent bannir temporairement ou definitivement tout contributeur pour un comportement qu'ils

@@ -34,10 +34,7 @@ Detta projekt följer andan i [Contributor Covenant](https://www.contributor-cov
 Var respektfull och konstruktiv. Trakasserier, personangrepp och diskriminering är inte välkomna.
 Fokusera på arbetet, utgå från god tro och hjälp nykomlingar, både människor och AI-agenter.
 
-Rapportera oacceptabelt beteende privat till underhållaren:
-
-- Telegram : [@VD_Priv8](https://t.me/VD_Priv8)
-- E-mail   : vd.priv8@pm.me
+Rapportera oacceptabelt beteende privat till underhållaren (se [SECURITY.md](SECURITY.md) för kontakt).
 
 Underhållare får ta bort, redigera eller avvisa bidrag och kommentarer som bryter mot denna kod, och får
 tillfälligt eller permanent bannlysa en bidragsgivare för beteende de anser olämpligt.

@@ -149,6 +149,6 @@
   "opt_theme_auto": "시스템",
   "opt_theme_dark": "어두움",
   "opt_theme_light": "밝음",
-  "ui_density": "인터페이스 배율",
-  "ui_density_hint": "드래그하여 전체 인터페이스 크기를 조절하세요. 100%가 기본 크기입니다."
+  "ui_scale": "인터페이스 배율",
+  "ui_scale_hint": "드래그하여 전체 인터페이스 크기를 조절하세요. 100%가 기본 크기입니다."
 }

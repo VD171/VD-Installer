@@ -77,6 +77,11 @@ cần dùng session API bằng tay, và một app vừa cài sẽ tự khai là 
   nút giả.
 - **Không phải "sideloaded":** tùy chọn trình bày nguồn cài đặt là Play Store, cả phần trình cài (lúc
   cài) lẫn phần khởi tạo (qua một chỉnh sửa `packages.xml` có nhận biết ABX).
+- **Cài như một ứng dụng hệ thống:** tùy chọn gắn một ứng dụng vào lớp phủ system hoặc priv-app kiểu
+  systemless (kèm một allowlist quyền đặc quyền được tạo sẵn), thay vì một lần cài đặt người dùng
+  thông thường.
+- **Sửa cả một ứng dụng đã cài sẵn:** giả mạo nguồn cài đặt của một ứng dụng bạn đã có, hoặc khôi phục
+  nó từ một ảnh chụp đã lưu.
 - **Tách rời và có thể tiếp tục:** các bản cài chạy như một tiến trình root tách rời, đóng WebUI không
   bao giờ làm gián đoạn chúng, và giao diện gắn kết lại theo operation id.
 - **Bạn quyết định:** gói test, cấp mọi quyền runtime, người dùng đích, bỏ qua chặn target

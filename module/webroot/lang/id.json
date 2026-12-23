@@ -41,7 +41,7 @@
   "verifier_residue_note": "Ada setelan verifier Play Protect yang tersisa. Pulihkan ke default bawaan untuk jejak yang lebih bersih.",
   "verifier_residue_fix": "Pulihkan ke bawaan",
   "verifier_residue_confirm": "Pulihkan setelan verifier Play Protect ke default bawaan?",
-  "opt_devverif": "Developer Verification",
+  "opt_devverif": "Verifikasi Pengembang",
   "devverif_note": "Android Developer Verification dijalankan oleh layanan terpisah, bukan Play Protect. Pemasangan root sudah dikecualikan, jadi sakelar ini bersifat best effort.",
   "opt_flags_head": "Flag pemasangan",
   "opt_grant": "Berikan semua izin runtime",
@@ -134,7 +134,7 @@
   "msg_system_ok_reboot": "${pkg} menjadi aplikasi sistem setelah reboot berikutnya.",
   "msg_system_fail": "Tidak dapat mount: ${msg}",
   "sysmount_none": "Tidak ada aplikasi yang di-mount sebagai sistem.",
-  "sysmount_remove": "Unmount",
+  "sysmount_remove": "Lepaskan",
   "about_trademarks": "Android, KernelSU, APatch, Magisk, Google Play dan Play Protect milik pemiliknya masing-masing. Proyek ini independen serta tidak berafiliasi dengan atau didukung oleh mereka.",
   "about_seealso": "Lihat juga",
   "about_contacts": "Kontak",
@@ -149,6 +149,6 @@
   "opt_theme_auto": "Sistem",
   "opt_theme_dark": "Gelap",
   "opt_theme_light": "Terang",
-  "ui_density": "Skala antarmuka",
-  "ui_density_hint": "Seret untuk menskalakan seluruh antarmuka. 100% adalah ukuran default."
+  "ui_scale": "Skala antarmuka",
+  "ui_scale_hint": "Seret untuk menskalakan seluruh antarmuka. 100% adalah ukuran default."
 }

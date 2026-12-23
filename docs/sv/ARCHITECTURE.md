@@ -85,7 +85,7 @@ WebUI (webroot/)                scripts/                         Android
 - `pm` / `dumpsys` / `settings` / `cmd` är de enda ramverksverktygen som används, alla via
   `/system/bin`.
 - Medföljande binärer (`jq`, `abx2xml`/`xml2abx`) är valfria för den vanliga vägen och bär proveniens;
-  ABX-konverteraren faller tillbaka på enhetens egen `/system/bin/abx2xml` där den finns.
+  ABX-konverteraren använder enhetens egen `/system/bin/abx2xml` där den finns och faller tillbaka på den medföljande kopian.
 
 <!-- doc-footer -->
 

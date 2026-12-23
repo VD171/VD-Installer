@@ -149,6 +149,6 @@
   "opt_theme_auto": "Systeem",
   "opt_theme_dark": "Donker",
   "opt_theme_light": "Licht",
-  "ui_density": "Interfaceschaal",
-  "ui_density_hint": "Sleep om de hele interface te schalen. 100% is de standaardgrootte."
+  "ui_scale": "Interfaceschaal",
+  "ui_scale_hint": "Sleep om de hele interface te schalen. 100% is de standaardgrootte."
 }

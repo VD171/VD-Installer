@@ -68,11 +68,12 @@ survive updates.
 
 ## 4. The WebUI tour
 
-Three tabs:
+Four tabs:
 
 - **Install**, pick a mode, choose the APK or folder, install, watch live progress.
-- **Options**, install source, the Play Protect verifier toggle, and install flags. Everything is
-  saved automatically.
+- **Options**, install source, the Play Protect verifier toggle, install flags, and the appearance
+  controls (theme and interface scale). Everything is saved automatically.
+- **Updates**, check for and apply the module's own updates, with a banner when a reboot is pending.
 - **About**, version, what it does, requirements, links and license.
 
 ## 5. Installing APKs
@@ -96,8 +97,6 @@ they must be installed **together** in one session, which the Split modes do for
 - Tap a **folder** to go into it, **Up** goes to the parent.
 - In a file mode (Single APK / Split archive), tap a **file** to select it.
 - In a folder mode (Folder of APKs / Split folder), navigate into the folder and tap **Use this folder**.
-
-You can also type or paste a path directly (for example `/sdcard/Download/app.apk`).
 
 ### 5.2 Progress, cancel, resume
 

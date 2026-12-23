@@ -149,6 +149,6 @@
   "opt_theme_auto": "システム",
   "opt_theme_dark": "ダーク",
   "opt_theme_light": "ライト",
-  "ui_density": "表示倍率",
-  "ui_density_hint": "ドラッグしてインターフェイス全体を拡大縮小します。100% が既定のサイズです。"
+  "ui_scale": "表示倍率",
+  "ui_scale_hint": "ドラッグしてインターフェイス全体を拡大縮小します。100% が既定のサイズです。"
 }

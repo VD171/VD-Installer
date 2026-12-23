@@ -37,7 +37,7 @@ ARGS="$(printf '%s' "$ARGS_B64" | base64 -d 2>/dev/null)"
 # freeze a detached install when the manager goes to cache.
 echo $$ > /sys/fs/cgroup/cgroup.procs 2>/dev/null || true
 
-# Survive Android's low-memory killer during a detached install: lower our own oom score (children
+# Survive Android's low-memory killer during a detached install: lower its own oom score (children
 # inherit it) and hold a best-effort wakelock. SIGKILL cannot be trapped, but the low oom score makes
 # the LMK pick something else first. Both are released on exit.
 echo -1000 > /proc/$$/oom_score_adj 2>/dev/null || true
@@ -286,7 +286,7 @@ install_apks() {   # <apk...>  installs as ONE package; 0 = Success
   INSTALL_MSG=""
   SESSION="$(fw pm install-create $(pm_install_flags) $(installer_flag) $(user_flag) 2>/dev/null | sed -n 's/.*\[\([0-9]*\)\].*/\1/p')"
   [ -n "$SESSION" ] || { INSTALL_MSG="install-create failed"; return 1; }
-  # pm runs as system_server, which SELinux bars from reading our staging or /sdcard; it can read
+  # pm runs as system_server, which SELinux bars from reading the staging dir or /sdcard; it can read
   # /data/local/tmp (shell_data_file). Stage each apk there, install-write from it, then wipe.
   _stage_new || { INSTALL_MSG="cannot create /data/local/tmp staging"; fw pm install-abandon "$SESSION" >/dev/null 2>&1; return 1; }
   _wtmp="$STAGE_NEW"
@@ -373,7 +373,7 @@ install_one() {   # <apk...>
   snap_before
   if install_apks "$@"; then
     _pkg="$(detect_pkg)"; _deepapplied=false; _upd=false
-    [ -n "$_pkg" ] || { _pkg="$(apk_pkgname "$1")"; [ -n "$_pkg" ] && _upd=true; }
+    [ -n "$_pkg" ] || { _pkg="$(apk_pkgname "$1")"; valid_pkg "$_pkg" || _pkg=""; [ -n "$_pkg" ] && _upd=true; }
     if [ -n "$_pkg" ]; then
       if [ "$(arg_or_cfg .deep_spoof)" = true ] && [ "$(arg_or_cfg .spoof_installer)" != false ]; then
         _dip="$(arg_or_cfg .spoof_installer_pkg)"; { [ -z "$_dip" ] || [ "$_dip" = null ]; } && _dip=com.android.vending

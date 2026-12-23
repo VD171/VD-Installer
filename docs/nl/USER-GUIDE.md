@@ -68,11 +68,12 @@ leven in `/data/adb/vdinstaller` en overleven updates.
 
 ## 4. De WebUI-rondleiding
 
-Drie tabbladen:
+Vier tabbladen:
 
 - **Install**, kies een modus, kies de APK of map, installeer, bekijk de live voortgang.
-- **Options**, installatiebron, de Play Protect-verifier-schakelaar, en installatievlaggen. Alles wordt
-  automatisch opgeslagen.
+- **Options**, installatiebron, de Play Protect-verifier-schakelaar, installatievlaggen en de
+  uiterlijkinstellingen (thema en interfaceschaal). Alles wordt automatisch opgeslagen.
+- **Updates**, controleer op en pas de eigen updates van de module toe, met een banner wanneer een herstart in behandeling is.
 - **About**, versie, wat het doet, vereisten, links en licentie.
 
 ## 5. APK's installeren
@@ -96,8 +97,6 @@ ze moeten **samen** in een sessie worden geinstalleerd, wat de Split-modi voor j
 - Tik op een **map** om erin te gaan, **Up** gaat naar de bovenliggende map.
 - In een bestandsmodus (Single APK / Split archive) tik je op een **bestand** om het te selecteren.
 - In een mapmodus (Folder of APKs / Split folder) navigeer je in de map en tik je op **Use this folder**.
-
-Je kunt ook rechtstreeks een pad typen of plakken (bijvoorbeeld `/sdcard/Download/app.apk`).
 
 ### 5.2 Voortgang, annuleren, hervatten
 

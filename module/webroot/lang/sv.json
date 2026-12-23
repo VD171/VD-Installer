@@ -149,6 +149,6 @@
   "opt_theme_auto": "System",
   "opt_theme_dark": "Mörkt",
   "opt_theme_light": "Ljust",
-  "ui_density": "Gränssnittsskala",
-  "ui_density_hint": "Dra för att skala hela gränssnittet. 100 % är standardstorleken."
+  "ui_scale": "Gränssnittsskala",
+  "ui_scale_hint": "Dra för att skala hela gränssnittet. 100 % är standardstorleken."
 }

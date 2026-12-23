@@ -34,10 +34,7 @@ This project follows the spirit of the [Contributor Covenant](https://www.contri
 Be respectful and constructive. Harassment, personal attacks and discrimination are not welcome.
 Focus on the work, assume good faith, and help newcomers, humans and AI agents alike.
 
-Report unacceptable behavior privately to the maintainer:
-
-- Telegram : [@VD_Priv8](https://t.me/VD_Priv8)
-- E-mail   : vd.priv8@pm.me
+Unacceptable behavior can be reported privately to the maintainer (see [SECURITY.md](SECURITY.md) for contact).
 
 Maintainers may remove, edit or reject contributions and comments that violate this code, and may
 ban temporarily or permanently any contributor for behavior they deem inappropriate.

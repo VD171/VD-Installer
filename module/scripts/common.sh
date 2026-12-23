@@ -28,7 +28,7 @@
 STATE=/data/adb/vdinstaller
 VDTOOL=vdinstaller
 
-# >>> VD-KIT COMMON SSOT >>>  (common-parity: byte-identical to templates/scripts/common.sh)
+# >>> COMMON SSOT >>>  (common-parity: byte-identical to the canonical scripts/common.sh)
 LOGS="$STATE/logs"
 STAGING="$STATE/staging"
 CONFIG="$STATE/config.json"
@@ -190,5 +190,5 @@ xml_edit() {  # <file> <editor> <count-pat> <verify> <bakdir>
   rm -f "$_xi" "$_xo" "$_xn" "$_xc"
   return 0
 }
-# <<< VD-KIT COMMON SSOT <<<
+# <<< COMMON SSOT <<<
 audit() { audit_line "$(printf '"msg":"%s"' "$(jstr "$1")")"; }

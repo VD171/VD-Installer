@@ -140,3 +140,5 @@ ul { line-height: 1.6; }
 }
 .scale-slider:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 #set-theme { width: 100%; }
+/* the shared cs-dropdown.css now styles the .version-select box; the page selectors just want full width */
+.version-select { width: 100%; }

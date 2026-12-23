@@ -115,12 +115,12 @@
           <option value="dark" data-i18n="opt_theme_dark">Dark</option>
           <option value="light" data-i18n="opt_theme_light">Light</option>
         </select>
-        <label class="field" for="set-density" data-i18n="ui_density">Interface scale</label>
+        <label class="field" for="set-density" data-i18n="ui_scale">Interface scale</label>
         <div class="density-row">
-          <input id="set-density" class="scale-slider" type="range" min="85" max="120" step="5" value="100" aria-describedby="set-density-val">
-          <span id="set-density-val" class="density-val">100%</span>
+          <input id="set-density" class="scale-slider" type="range" data-scale min="0.85" max="1.2" step="0.05" aria-describedby="set-density-val">
+          <span id="set-density-val" class="density-val" data-scale-readout></span>
         </div>
-        <div class="hint" data-i18n="ui_density_hint">Drag to scale the whole interface. 100% is the default size.</div>
+        <div class="hint" data-i18n="ui_scale_hint">Drag to scale the whole interface. 100% is the default size.</div>
       </div>
       <div class="card">
         <h2 data-i18n="opt_source_head">Install source</h2>

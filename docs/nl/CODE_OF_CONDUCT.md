@@ -33,10 +33,7 @@ Dit project volgt de geest van het [Contributor Covenant](https://www.contributo
 
 Wees respectvol en constructief. Intimidatie, persoonlijke aanvallen en discriminatie zijn niet welkom. Richt je op het werk, ga uit van goede trouw en help nieuwkomers, mensen en AI-agents evengoed.
 
-Meld onaanvaardbaar gedrag privé aan de maintainer:
-
-- Telegram : [@VD_Priv8](https://t.me/VD_Priv8)
-- E-mail   : vd.priv8@pm.me
+Meld onaanvaardbaar gedrag privé aan de maintainer (zie [SECURITY.md](SECURITY.md) voor contact).
 
 Maintainers mogen bijdragen en opmerkingen die deze code schenden verwijderen, bewerken of weigeren, en mogen elke bijdrager tijdelijk of permanent verbannen voor gedrag dat zij ongepast achten.
 

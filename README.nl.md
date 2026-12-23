@@ -76,6 +76,10 @@ allemaal voor je, al als root, zonder "verleen su"-prompt en zonder terminal.
   Ontwikkelaarsverificatie van 2026, de schakelaar is best-effort en zegt dat ook, nooit een nep-knop.
 - **Niet "gesideload":** presenteert optioneel de installatiebron als de Play Store, zowel de
   installer (op installatietijd) als de initiator (via een ABX-bewuste `packages.xml`-bewerking).
+- **Installeren als systeem-app:** mount optioneel een app in een systemless system- of
+  priv-app-overlay (met een gegenereerde allowlist voor bevoorrechte permissies), in plaats van een normale gebruikersinstallatie.
+- **Repareer ook een al geinstalleerde app:** spooft de installatiebron van een app die je al hebt, of
+  herstelt die vanuit een opgeslagen snapshot.
 - **Losgekoppeld en hervatbaar:** installaties draaien als een losgekoppeld root-proces, het sluiten
   van de WebUI onderbreekt ze nooit, en de UI koppelt opnieuw aan op operatie-id.
 - **Jouw keuze:** testpakketten, alle runtime-machtigingen verlenen, doelgebruiker, de

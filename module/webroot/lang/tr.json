@@ -41,7 +41,7 @@
   "verifier_residue_note": "Play Protect doğrulayıcısından kalan bir ayar var. Daha temiz bir iz için fabrika varsayılanına geri yükleyin.",
   "verifier_residue_fix": "Varsayılana geri yükle",
   "verifier_residue_confirm": "Play Protect doğrulayıcı ayarı fabrika varsayılanına geri yüklensin mi?",
-  "opt_devverif": "Developer Verification",
+  "opt_devverif": "Geliştirici Doğrulaması",
   "devverif_note": "Android Developer Verification, Play Protect tarafından değil ayrı bir servis tarafından uygulanır. Bir root yüklemesi zaten muaftır, bu yüzden bu anahtar yalnızca elden geldiğince çalışır.",
   "opt_flags_head": "Yükleme bayrakları",
   "opt_grant": "Tüm çalışma zamanı izinlerini ver",
@@ -149,6 +149,6 @@
   "opt_theme_auto": "Sistem",
   "opt_theme_dark": "Koyu",
   "opt_theme_light": "Açık",
-  "ui_density": "Arayüz ölçeği",
-  "ui_density_hint": "Tüm arayüzü ölçeklendirmek için sürükleyin. 100% varsayılan boyuttur."
+  "ui_scale": "Arayüz ölçeği",
+  "ui_scale_hint": "Tüm arayüzü ölçeklendirmek için sürükleyin. 100% varsayılan boyuttur."
 }

@@ -41,7 +41,7 @@
   "verifier_residue_note": "یک تنظیم باقی‌مانده از بررسی‌کننده Play Protect وجود دارد. آن را به پیش‌فرض کارخانه بازگردانید تا ردپای تمیزتری داشته باشید.",
   "verifier_residue_fix": "بازگرداندن به پیش‌فرض",
   "verifier_residue_confirm": "تنظیم بررسی‌کننده Play Protect به پیش‌فرض کارخانه بازگردانده شود؟",
-  "opt_devverif": "Developer Verification",
+  "opt_devverif": "تأیید توسعه‌دهنده",
   "devverif_note": "Developer Verification اندروید توسط یک سرویس جداگانه اعمال می‌شود، نه Play Protect. نصب با روت پیشاپیش معاف است، پس این کلید در حد تلاش است.",
   "opt_flags_head": "flagهای نصب",
   "opt_grant": "اعطای همه مجوزهای runtime",
@@ -149,6 +149,6 @@
   "opt_theme_auto": "سیستم",
   "opt_theme_dark": "تیره",
   "opt_theme_light": "روشن",
-  "ui_density": "مقیاس رابط کاربری",
-  "ui_density_hint": "برای تغییر مقیاس کل رابط بکشید. 100% اندازهٔ پیش‌فرض است."
+  "ui_scale": "مقیاس رابط کاربری",
+  "ui_scale_hint": "برای تغییر مقیاس کل رابط بکشید. 100% اندازهٔ پیش‌فرض است."
 }

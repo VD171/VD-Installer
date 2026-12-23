@@ -34,10 +34,7 @@ Ten projekt kieruje się duchem [Contributor Covenant](https://www.contributor-c
 Bądź pełen szacunku i konstruktywny. Nękanie, ataki osobiste i dyskryminacja są niemile widziane. Skup
 się na pracy, zakładaj dobrą wolę i pomagaj nowym osobom, zarówno ludziom, jak i agentom AI.
 
-Nieakceptowalne zachowanie zgłaszaj prywatnie do opiekuna projektu:
-
-- Telegram : [@VD_Priv8](https://t.me/VD_Priv8)
-- E-mail   : vd.priv8@pm.me
+Nieakceptowalne zachowanie zgłaszaj prywatnie do opiekuna projektu (zobacz [SECURITY.md](SECURITY.md), aby uzyskać kontakt).
 
 Opiekunowie mogą usuwać, edytować lub odrzucać wkłady i komentarze naruszające ten kodeks, a także
 tymczasowo lub na stałe zablokować każdego współtwórcę za zachowanie, które uznają za niewłaściwe.

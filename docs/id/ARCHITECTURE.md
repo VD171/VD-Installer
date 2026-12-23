@@ -83,7 +83,7 @@ WebUI (webroot/)                scripts/                         Android
 - `pm` / `dumpsys` / `settings` / `cmd` adalah satu-satunya alat framework yang dipakai, semuanya lewat
   `/system/bin`.
 - Biner bawaan (`jq`, `abx2xml`/`xml2abx`) bersifat opsional untuk jalur umum dan membawa provenans-nya;
-  konverter ABX jatuh kembali ke `/system/bin/abx2xml` milik perangkat bila ada.
+  konverter ABX menggunakan `/system/bin/abx2xml` milik perangkat bila ada dan jatuh kembali ke salinan bawaan.
 
 <!-- doc-footer -->
 

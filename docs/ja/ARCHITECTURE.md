@@ -84,7 +84,7 @@ WebUI (webroot/)                scripts/                         Android
 - `pm` / `dumpsys` / `settings` / `cmd` が唯一使われるフレームワークツールで、すべて `/system/bin`
   経由です。
 - 同梱バイナリ（`jq`、`abx2xml`/`xml2abx`）は一般的な経路では任意であり、来歴を携えています。ABX
-  コンバーターは、存在する場合はデバイス自身の `/system/bin/abx2xml` にフォールバックします。
+  コンバーターは、存在する場合はデバイス自身の `/system/bin/abx2xml` を使用し、同梱のコピーにフォールバックします。
 
 <!-- doc-footer -->
 

@@ -82,7 +82,7 @@ WebUI (webroot/)                scripts/                         Android
 - `pm` / `dumpsys` / `settings` / `cmd` là các công cụ framework duy nhất được dùng, tất cả qua
   `/system/bin`.
 - Các tệp nhị phân đi kèm (`jq`, `abx2xml`/`xml2abx`) là tùy chọn cho đường đi thông thường và mang
-  theo nguồn gốc, trình chuyển đổi ABX quay về dùng `/system/bin/abx2xml` của chính thiết bị khi có.
+  theo nguồn gốc, trình chuyển đổi ABX dùng `/system/bin/abx2xml` của chính thiết bị khi có và quay về dùng bản sao đi kèm.
 
 <!-- doc-footer -->
 

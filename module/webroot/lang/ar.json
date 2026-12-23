@@ -41,7 +41,7 @@
   "verifier_residue_note": "بقي إعداد لمُدقِّق Play Protect. أعِده إلى القيمة الافتراضية للمصنع للحصول على أثر أنظف.",
   "verifier_residue_fix": "استعادة الإعداد الافتراضي",
   "verifier_residue_confirm": "استعادة إعداد مُدقِّق Play Protect إلى القيمة الافتراضية للمصنع؟",
-  "opt_devverif": "Developer Verification",
+  "opt_devverif": "التحقق من المطور",
   "devverif_note": "تفرض Android Developer Verification خدمة منفصلة، وليست Play Protect. تثبيت الجذر مُعفًى أصلًا، لذا يبذل هذا المفتاح أقصى جهد.",
   "opt_flags_head": "أعلام التثبيت",
   "opt_grant": "منح كل أذونات وقت التشغيل",
@@ -149,6 +149,6 @@
   "opt_theme_auto": "النظام",
   "opt_theme_dark": "داكن",
   "opt_theme_light": "فاتح",
-  "ui_density": "مقياس الواجهة",
-  "ui_density_hint": "اسحب لتغيير مقياس الواجهة بالكامل. 100% هو الحجم الافتراضي."
+  "ui_scale": "مقياس الواجهة",
+  "ui_scale_hint": "اسحب لتغيير مقياس الواجهة بالكامل. 100% هو الحجم الافتراضي."
 }

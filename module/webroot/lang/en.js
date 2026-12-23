@@ -183,6 +183,6 @@ window.__I18N_EN = {
   opt_theme_auto: "System",
   opt_theme_dark: "Dark",
   opt_theme_light: "Light",
-  ui_density: "Interface scale",
-  ui_density_hint: "Drag to scale the whole interface. 100% is the default size."
+  ui_scale: "Interface scale",
+  ui_scale_hint: "Drag to scale the whole interface. 100% is the default size."
 };

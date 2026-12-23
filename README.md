@@ -76,6 +76,10 @@ app that reads its install source. VDInstaller does all of that for you, already
   Developer Verification, the toggle is best-effort and says so, never a fake switch.
 - **Not "sideloaded":** optionally presents the install source as the Play Store, both the
   installer (at install time) and the initiator (via an ABX-aware `packages.xml` edit).
+- **Install as a system app:** optionally mount an app into a systemless system or priv-app
+  overlay (with a generated privileged-permission allowlist), instead of a normal user install.
+- **Fix an already-installed app too:** spoof the install source of an app you already have, or
+  restore it from a saved snapshot.
 - **Detached and resumable:** installs run as a detached root process, closing the WebUI never
   interrupts them, and the UI reattaches by operation id.
 - **Your call:** test packages, grant all runtime permissions, target user, bypass the

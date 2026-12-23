@@ -34,10 +34,7 @@ Questo progetto segue lo spirito del [Contributor Covenant](https://www.contribu
 Sii rispettoso e costruttivo. Molestie, attacchi personali e discriminazioni non sono benvenuti.
 Concentrati sul lavoro, presumi la buona fede, e aiuta i nuovi arrivati, umani e AI agents allo stesso modo.
 
-Segnala comportamenti inaccettabili in privato al maintainer:
-
-- Telegram : [@VD_Priv8](https://t.me/VD_Priv8)
-- E-mail   : vd.priv8@pm.me
+Segnala comportamenti inaccettabili in privato al maintainer (vedi [SECURITY.md](SECURITY.md) per i contatti).
 
 I maintainer possono rimuovere, modificare o rifiutare contributi e commenti che violano questo codice, e
 possono bandire temporaneamente o permanentemente qualsiasi contributore per comportamenti che ritengono inappropriati.

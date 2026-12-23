@@ -41,7 +41,7 @@
   "verifier_residue_note": "Có một thiết lập trình xác minh Play Protect còn sót lại. Hãy khôi phục nó về mặc định gốc để dấu vết gọn gàng hơn.",
   "verifier_residue_fix": "Khôi phục về mặc định gốc",
   "verifier_residue_confirm": "Khôi phục thiết lập trình xác minh Play Protect về mặc định gốc?",
-  "opt_devverif": "Developer Verification",
+  "opt_devverif": "Xác minh nhà phát triển",
   "devverif_note": "Android Developer Verification được thực thi bởi một dịch vụ riêng, không phải Play Protect. Một bản cài qua root vốn đã được miễn trừ, nên công tắc này chỉ là nỗ lực tối đa.",
   "opt_flags_head": "Cờ cài đặt",
   "opt_grant": "Cấp mọi quyền runtime",
@@ -149,6 +149,6 @@
   "opt_theme_auto": "Hệ thống",
   "opt_theme_dark": "Tối",
   "opt_theme_light": "Sáng",
-  "ui_density": "Tỷ lệ giao diện",
-  "ui_density_hint": "Kéo để co giãn toàn bộ giao diện. 100% là kích thước mặc định."
+  "ui_scale": "Tỷ lệ giao diện",
+  "ui_scale_hint": "Kéo để co giãn toàn bộ giao diện. 100% là kích thước mặc định."
 }

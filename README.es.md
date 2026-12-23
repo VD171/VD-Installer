@@ -80,6 +80,10 @@ como root, sin ningún aviso de "conceder su" y sin terminal.
 - **No "sideloaded":** opcionalmente presenta el origen de instalación como la Play Store, tanto el
   instalador (en el momento de instalar) como el iniciador (mediante una edición de `packages.xml`
   consciente de ABX).
+- **Instalar como app de sistema:** monta opcionalmente una app en un overlay systemless de system o
+  priv-app (con una allowlist de permisos privilegiados generada), en lugar de una instalación de usuario normal.
+- **Arreglar también una app ya instalada:** falsifica el origen de instalación de una app que ya
+  tienes, o la restaura desde una instantánea guardada.
 - **Independiente y reanudable:** las instalaciones corren como un proceso root independiente,
   cerrar la WebUI nunca las interrumpe, y la UI se reconecta por id de operación.
 - **Tú decides:** paquetes de prueba, conceder todos los permisos de runtime,

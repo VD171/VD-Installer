@@ -68,11 +68,12 @@ Při flashnutí si instalátor ponechá pouze ABI vašeho zařízení a provede 
 
 ## 4. Prohlídka WebUI
 
-Tři záložky:
+Čtyři záložky:
 
 - **Install**, vyberte režim, zvolte APK nebo složku, nainstalujte, sledujte živý průběh.
-- **Options**, zdroj instalace, přepínač verifikátoru Play Protect a instalační příznaky. Vše se ukládá
+- **Options**, zdroj instalace, přepínač verifikátoru Play Protect, instalační příznaky a ovládací prvky vzhledu (motiv a měřítko rozhraní). Vše se ukládá
   automaticky.
+- **Updates**, zkontrolujte a použijte vlastní aktualizace modulu, s bannerem, když čeká restart.
 - **About**, verze, co to dělá, požadavky, odkazy a licence.
 
 ## 5. Instalace APK
@@ -96,8 +97,6 @@ jazyky, musí se nainstalovat **společně** v jedné relaci, což za vás reži
 - Klepnutím na **složku** do ní vejdete, **Up** jde do nadřazené složky.
 - V souborovém režimu (Single APK / Split archive) klepnutím na **soubor** jej vyberete.
 - Ve složkovém režimu (Folder of APKs / Split folder) přejděte do složky a klepněte na **Use this folder**.
-
-Cestu můžete také přímo napsat nebo vložit (například `/sdcard/Download/app.apk`).
 
 ### 5.2 Průběh, zrušení, pokračování
 

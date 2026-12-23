@@ -41,7 +41,7 @@
   "verifier_residue_note": "È impostata una configurazione residua del verificatore di Play Protect. Ripristina il valore di fabbrica per un'impronta più pulita.",
   "verifier_residue_fix": "Ripristina il valore di fabbrica",
   "verifier_residue_confirm": "Ripristinare la configurazione del verificatore di Play Protect al valore di fabbrica?",
-  "opt_devverif": "Developer Verification",
+  "opt_devverif": "Verifica sviluppatore",
   "devverif_note": "La Android Developer Verification è imposta da un servizio separato, non da Play Protect. Un'installazione con root ne è già esente, quindi questo selettore è best effort.",
   "opt_flags_head": "Flag di installazione",
   "opt_grant": "Concedi tutti i permessi di runtime",
@@ -149,6 +149,6 @@
   "opt_theme_auto": "Sistema",
   "opt_theme_dark": "Scuro",
   "opt_theme_light": "Chiaro",
-  "ui_density": "Scala dell'interfaccia",
-  "ui_density_hint": "Trascina per ridimensionare l'intera interfaccia. 100% è la dimensione predefinita."
+  "ui_scale": "Scala dell'interfaccia",
+  "ui_scale_hint": "Trascina per ridimensionare l'intera interfaccia. 100% è la dimensione predefinita."
 }

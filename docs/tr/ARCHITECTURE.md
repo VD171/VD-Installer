@@ -83,8 +83,8 @@ WebUI (webroot/)                scripts/                         Android
 - Kullanılan tek çerçeve araçları `pm` / `dumpsys` / `settings` / `cmd`'dir, hepsi `/system/bin`
   üzerinden.
 - Paketlenmiş ikili dosyalar (`jq`, `abx2xml`/`xml2abx`) yaygın yol için isteğe bağlıdır ve köken
-  taşır, ABX dönüştürücü, mevcut olduğu yerlerde cihazın kendi `/system/bin/abx2xml` dosyasına geri
-  döner.
+  taşır, ABX dönüştürücü, mevcut olduğu yerlerde cihazın kendi `/system/bin/abx2xml` dosyasını kullanır
+  ve paketlenmiş kopyaya geri döner.
 
 <!-- doc-footer -->
 

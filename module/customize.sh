@@ -69,7 +69,7 @@ if [ -d "$MODPATH/vdlu/verify" ]; then
 fi
 
 # --- integrity: flash-time .sha256 gate (STANDARDS 8; ABORT on mismatch) ---
-# Vendored byte-identical from VD-ModuleKit/tooling/sha256-gate.sh (guarded by vendor-parity.sh).
+# Vendored byte-identical from the shared module tooling's sha256-gate.sh (guarded by vendor-parity.sh).
 # Runs after the per-ABI pruning, so it checks the files that stay, and aborts the flash if any
 # shipped file does not match its .sha256 companion. Skips safely without `sha256sum -c`.
 . "$MODPATH/.vd/sha256-gate.sh"
@@ -126,7 +126,7 @@ set_perm "$MODPATH/service.sh" 0 0 0755
 # --- ready without a reboot --------------------------------------------
 # Self-contained (WebUI + helper + bundled binaries under the module dir): no magic mount,
 # Zygisk or sepolicy. Managers stage modules under modules_update/ and only activate on reboot;
-# since we have nothing to mount, copy ourselves into the active modules/ dir so the WebUI works NOW.
+# since there is nothing to mount, copy the module into the active modules/ dir so the WebUI works now.
 MID="${MODID:-vdinstaller}"
 ACTIVE="/data/adb/modules/$MID"
 if [ "$BOOTMODE" = "true" ] && [ "$MODPATH" != "$ACTIVE" ]; then

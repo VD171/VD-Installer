@@ -68,13 +68,13 @@ jobs:
           done
           if [ -n "$ps" ]; then sh "$ps" .; else echo "selinux-pm-stage: not vendored here; enforced in the local pre-push ritual"; fi
           # vendor-parity: every vendored kit-tool copy must have the SAME LOGIC as the canonical
-          # (banner preserved). STANDARDS §8. Needs VD-ModuleKit's tooling/ as the reference, so
-          # check the kit out beside this repo (../VD-ModuleKit) for this step to run.
+          # (banner preserved). STANDARDS §8. Needs the shared kit tooling as the reference, so
+          # check the kit out beside this repo (../kit) for this step to run.
           vp=""
-          for c in tooling/vendor-parity.sh ../VD-ModuleKit/tooling/vendor-parity.sh; do
+          for c in tooling/vendor-parity.sh ../kit/tooling/vendor-parity.sh; do
             [ -f "$c" ] && { vp="$c"; break; }
           done
-          if [ -n "$vp" ]; then sh "$vp" .; else echo "vendor-parity: compares against the PRIVATE VD-ModuleKit canonical, unreachable in CI; enforced in the local pre-push ritual (intentionally not a CI gate)"; fi
+          if [ -n "$vp" ]; then sh "$vp" .; else echo "vendor-parity: compares against the PRIVATE canonical kit, unreachable in CI; enforced in the local pre-push ritual (intentionally not a CI gate)"; fi
 
       # Engine parity (STANDARDS §8): the VDLU engine (module/vdlu/) is vendored from a SEPARATE
       # canonical repo (VDLiveUpdate), OUTSIDE vendor-parity's filename scope. This guards the
@@ -85,7 +85,7 @@ jobs:
       - name: Engine parity (vendored VDLU engine vs canonical)
         run: |
           ep=""
-          for c in tooling/engine-parity.sh ../VD-ModuleKit/tooling/engine-parity.sh; do
+          for c in tooling/engine-parity.sh ../kit/tooling/engine-parity.sh; do
             [ -f "$c" ] && { ep="$c"; break; }
           done
           if [ -n "$ep" ]; then sh "$ep" .; else echo "engine-parity: canonical (VDLiveUpdate) not checked out; enforced in the local pre-push ritual (could gate in CI via a PUBLIC VDLiveUpdate checkout - no secret)"; fi

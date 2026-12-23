@@ -68,11 +68,12 @@ dan bertahan melewati pembaruan.
 
 ## 4. Tur WebUI
 
-Tiga tab:
+Empat tab:
 
 - **Install**, pilih sebuah mode, pilih APK atau folder, pasang, pantau progres langsung.
-- **Options**, sumber pemasangan, sakelar verifikator Play Protect, dan flag pemasangan. Semuanya
-  disimpan otomatis.
+- **Options**, sumber pemasangan, sakelar verifikator Play Protect, flag pemasangan, dan kontrol
+  tampilan (tema dan skala antarmuka). Semuanya disimpan otomatis.
+- **Updates**, periksa dan terapkan pembaruan modul itu sendiri, dengan banner saat reboot masih tertunda.
 - **About**, versi, apa yang dilakukannya, persyaratan, tautan dan lisensi.
 
 ## 5. Memasang APK
@@ -97,8 +98,6 @@ untuk Anda.
 - Ketuk sebuah **folder** untuk masuk ke dalamnya, **Up** naik ke folder induk.
 - Pada mode berkas (APK tunggal / Arsip split), ketuk sebuah **berkas** untuk memilihnya.
 - Pada mode folder (Folder APK / Folder split), masuk ke dalam folder lalu ketuk **Use this folder**.
-
-Anda juga dapat mengetik atau menempelkan jalur secara langsung (misalnya `/sdcard/Download/app.apk`).
 
 ### 5.2 Progres, batal, lanjutkan
 

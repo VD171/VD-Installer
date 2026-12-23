@@ -34,10 +34,7 @@ Tento projekt se řídí duchem [Contributor Covenant](https://www.contributor-c
 Buďte uctiví a konstruktivní. Obtěžování, osobní útoky a diskriminace nejsou vítány. Soustřeďte se
 na práci, předpokládejte dobrý úmysl a pomáhejte nováčkům, lidem i AI agentům.
 
-Nepřijatelné chování nahlaste soukromě správci:
-
-- Telegram : [@VD_Priv8](https://t.me/VD_Priv8)
-- E-mail   : vd.priv8@pm.me
+Nepřijatelné chování nahlaste soukromě správci (kontakt viz [SECURITY.md](SECURITY.md)).
 
 Správci mohou odstranit, upravit nebo odmítnout příspěvky a komentáře, které porušují tento kodex,
 a mohou dočasně nebo trvale zablokovat jakéhokoli přispěvatele za chování, které považují za nevhodné.

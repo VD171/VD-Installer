@@ -41,7 +41,7 @@
   "verifier_residue_note": "Zůstalo nastavení ověřovače Play Protect. Obnov je na výchozí tovární hodnotu pro čistší stopu.",
   "verifier_residue_fix": "Obnovit výchozí",
   "verifier_residue_confirm": "Obnovit nastavení ověřovače Play Protect na výchozí tovární hodnotu?",
-  "opt_devverif": "Developer Verification",
+  "opt_devverif": "Ověření vývojáře",
   "devverif_note": "Android Developer Verification vynucuje samostatná služba, ne Play Protect. Root instalace je už vyňatá, takže tento přepínač dělá, co může.",
   "opt_flags_head": "Příznaky instalace",
   "opt_grant": "Udělit všechna runtime oprávnění",
@@ -149,6 +149,6 @@
   "opt_theme_auto": "Systém",
   "opt_theme_dark": "Tmavý",
   "opt_theme_light": "Světlý",
-  "ui_density": "Měřítko rozhraní",
-  "ui_density_hint": "Tažením změníte měřítko celého rozhraní. 100 % je výchozí velikost."
+  "ui_scale": "Měřítko rozhraní",
+  "ui_scale_hint": "Tažením změníte měřítko celého rozhraní. 100 % je výchozí velikost."
 }

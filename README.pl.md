@@ -76,6 +76,10 @@ monitu "przyznaj su" i bez terminala.
   Verification z 2026 roku, przełącznik działa w miarę możliwości i tak to opisuje, nigdy nie jest fikcyjny.
 - **Nie "sideloaded":** opcjonalnie przedstawia źródło instalacji jako Play Store, zarówno instalatora
   (w chwili instalacji), jak i inicjatora (poprzez edycję `packages.xml` świadomą ABX).
+- **Zainstaluj jako aplikację systemową:** opcjonalnie montuje aplikację do nakładki system lub priv-app
+  typu systemless (z wygenerowaną listą dozwolonych uprawnień uprzywilejowanych), zamiast zwykłej instalacji użytkownika.
+- **Napraw także już zainstalowaną aplikację:** podszywa źródło instalacji aplikacji, którą już masz,
+  lub przywraca je z zapisanego snapshotu.
 - **Odłączalne i wznawialne:** instalacje działają jako odłączony proces root, zamknięcie WebUI nigdy ich
   nie przerywa, a interfejs ponownie się podłącza po identyfikatorze operacji.
 - **Twoja decyzja:** pakiety testowe, przyznanie wszystkich uprawnień czasu działania,

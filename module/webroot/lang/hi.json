@@ -41,7 +41,7 @@
   "verifier_residue_note": "एक छूटी हुई Play Protect वेरिफ़ायर सेटिंग मौजूद है। साफ़ फ़ुटप्रिंट के लिए इसे स्टॉक डिफ़ॉल्ट पर पुनर्स्थापित करें।",
   "verifier_residue_fix": "स्टॉक पर पुनर्स्थापित करें",
   "verifier_residue_confirm": "Play Protect वेरिफ़ायर सेटिंग को स्टॉक डिफ़ॉल्ट पर पुनर्स्थापित करें?",
-  "opt_devverif": "Developer Verification",
+  "opt_devverif": "डेवलपर सत्यापन",
   "devverif_note": "Android Developer Verification को Play Protect नहीं, बल्कि एक अलग सेवा लागू करती है। रूट इंस्टॉल पहले से ही इससे मुक्त है, इसलिए यह टॉगल best effort है।",
   "opt_flags_head": "इंस्टॉल फ़्लैग",
   "opt_grant": "सभी रनटाइम अनुमतियाँ दें",
@@ -149,6 +149,6 @@
   "opt_theme_auto": "सिस्टम",
   "opt_theme_dark": "डार्क",
   "opt_theme_light": "लाइट",
-  "ui_density": "इंटरफ़ेस स्केल",
-  "ui_density_hint": "पूरे इंटरफ़ेस का आकार बदलने के लिए खींचें। 100% डिफ़ॉल्ट आकार है।"
+  "ui_scale": "इंटरफ़ेस स्केल",
+  "ui_scale_hint": "पूरे इंटरफ़ेस का आकार बदलने के लिए खींचें। 100% डिफ़ॉल्ट आकार है।"
 }

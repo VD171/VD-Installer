@@ -68,12 +68,13 @@ Au flash, l'installateur ne conserve que l'ABI de votre appareil et exécute un 
 
 ## 4. Visite de la WebUI
 
-Trois onglets :
+Quatre onglets :
 
 - **Install**, choisissez un mode, sélectionnez l'APK ou le dossier, installez, suivez la progression en
   direct.
-- **Options**, source d'installation, l'interrupteur du vérificateur de Play Protect et les flags
-  d'installation. Tout est enregistré automatiquement.
+- **Options**, source d'installation, l'interrupteur du vérificateur de Play Protect, les flags
+  d'installation et les commandes d'apparence (thème et échelle de l'interface). Tout est enregistré automatiquement.
+- **Updates**, recherchez et appliquez les mises à jour propres au module, avec une bannière lorsqu'un redémarrage est en attente.
 - **About**, version, ce qu'il fait, prérequis, liens et licence.
 
 ## 5. Installer des APK
@@ -99,8 +100,6 @@ chemin :
 - Touchez un **dossier** pour y entrer, **Up** remonte au parent.
 - Dans un mode fichier (APK unique / Archive split), touchez un **fichier** pour le sélectionner.
 - Dans un mode dossier (Dossier d'APK / Dossier split), naviguez dans le dossier et touchez **Use this folder**.
-
-Vous pouvez aussi saisir ou coller un chemin directement (par exemple `/sdcard/Download/app.apk`).
 
 ### 5.2 Progression, annuler, reprendre
 

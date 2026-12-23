@@ -149,6 +149,6 @@
   "opt_theme_auto": "Système",
   "opt_theme_dark": "Sombre",
   "opt_theme_light": "Clair",
-  "ui_density": "Échelle de l'interface",
-  "ui_density_hint": "Faites glisser pour mettre à l'échelle toute l'interface. 100 % correspond à la taille par défaut."
+  "ui_scale": "Échelle de l'interface",
+  "ui_scale_hint": "Faites glisser pour mettre à l'échelle toute l'interface. 100 % correspond à la taille par défaut."
 }

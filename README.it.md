@@ -79,6 +79,10 @@ questo al posto tuo, già con permessi di root, senza richieste di "concedi su" 
 - **Non "sideloaded":** presenta facoltativamente l'origine di installazione come Play Store, sia come
   installatore (al momento dell'installazione) sia come iniziatore (tramite una modifica di
   `packages.xml` consapevole di ABX).
+- **Installa come app di sistema:** monta facoltativamente un'app in un overlay system o priv-app
+  systemless (con una allowlist di permessi privilegiati generata), invece di una normale installazione utente.
+- **Correggi anche un'app già installata:** falsifica l'origine di installazione di un'app che hai già,
+  oppure ripristinala da uno snapshot salvato.
 - **Distaccato e ripristinabile:** le installazioni girano come processo root distaccato, chiudere la
   WebUI non le interrompe mai, e l'interfaccia si riaggancia tramite l'id dell'operazione.
 - **Scelta tua:** pacchetti di test, concessione di tutti i permessi di runtime, utente di

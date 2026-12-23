@@ -27,6 +27,16 @@
 
 All notable changes to VDInstaller are documented here. This file is English only.
 
+## v1.12
+
+- The Theme and Target user selectors now render as the themed dropdown instead of falling back to the plain native control.
+- The Theme and Target user dropdowns are now fully keyboard-navigable and screen-reader friendly (ARIA listbox, arrow keys, typeahead, Escape).
+- The self-updater no longer re-applies the current version over an already up-to-date install, so a redundant check never re-hashes or rewrites the live module tree.
+- The self-updater no longer stalls while comparing a large update journal.
+- Opening the Updates panel no longer blocks the WebUI while an automatic check runs, the check now runs in the background and the panel stays responsive.
+- Changing the theme or the interface scale no longer rewrites the saved install options.
+- Further hardened the backend against a crafted APK manifest on the update path.
+
 ## v1.11
 
 - The WebUI follows the device language again. It was falling back to English on non-English devices because the saved automatic-language setting was never resolved to a detected language.

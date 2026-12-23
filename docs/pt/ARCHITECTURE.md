@@ -85,7 +85,7 @@ WebUI (webroot/)                scripts/                         Android
 - `pm` / `dumpsys` / `settings` / `cmd` são as únicas ferramentas de framework usadas, todas via
   `/system/bin`.
 - Binários embutidos (`jq`, `abx2xml`/`xml2abx`) são opcionais para o caminho comum e carregam
-  procedência, o conversor ABX recorre ao próprio `/system/bin/abx2xml` do dispositivo quando presente.
+  procedência, o conversor ABX usa o próprio `/system/bin/abx2xml` do dispositivo quando presente e recorre à cópia embutida.
 
 <!-- doc-footer -->
 

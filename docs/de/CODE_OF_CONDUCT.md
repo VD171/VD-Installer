@@ -35,10 +35,7 @@ Sei respektvoll und konstruktiv. Belästigung, persönliche Angriffe und Diskrim
 willkommen. Konzentriere dich auf die Arbeit, unterstelle guten Willen und hilf Neulingen, Menschen
 wie KI-Agenten gleichermaßen.
 
-Melde inakzeptables Verhalten privat an den Maintainer:
-
-- Telegram : [@VD_Priv8](https://t.me/VD_Priv8)
-- E-mail   : vd.priv8@pm.me
+Melde inakzeptables Verhalten privat an den Maintainer (Kontakt siehe [SECURITY.md](SECURITY.md)).
 
 Maintainer können Beiträge und Kommentare, die gegen diesen Kodex verstoßen, entfernen, bearbeiten
 oder ablehnen und können jeden Mitwirkenden vorübergehend oder dauerhaft für Verhalten sperren, das

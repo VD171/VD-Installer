@@ -34,10 +34,7 @@ Proyek ini mengikuti semangat [Contributor Covenant](https://www.contributor-cov
 Bersikaplah hormat dan konstruktif. Pelecehan, serangan pribadi dan diskriminasi tidak diterima.
 Fokus pada pekerjaan, asumsikan niat baik, dan bantu pendatang baru, baik manusia maupun AI agents.
 
-Laporkan perilaku yang tidak dapat diterima secara pribadi kepada maintainer:
-
-- Telegram : [@VD_Priv8](https://t.me/VD_Priv8)
-- E-mail   : vd.priv8@pm.me
+Laporkan perilaku yang tidak dapat diterima secara pribadi kepada maintainer (lihat [SECURITY.md](SECURITY.md) untuk kontak).
 
 Maintainer dapat menghapus, menyunting atau menolak kontribusi dan komentar yang melanggar kode ini, dan
 dapat memblokir sementara atau permanen kontributor mana pun atas perilaku yang mereka anggap tidak pantas.

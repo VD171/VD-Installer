@@ -80,7 +80,7 @@ WebUI (webroot/)                scripts/                         Android
 - POSIX `sh` on the device (`sh -n` passes, no bashisms beyond `local`). The binary-manifest reader (an app's package name and permissions, read from its AndroidManifest) uses `awk`, provided by the root manager's BusyBox.
 - `pm` / `dumpsys` / `settings` / `cmd` are the only framework tools used, all via `/system/bin`.
 - Bundled binaries (`jq`, `abx2xml`/`xml2abx`) are optional for the common path and carry provenance;
-  the ABX converter falls back to the device's own `/system/bin/abx2xml` where present.
+  the ABX converter uses the device's own `/system/bin/abx2xml` where present and falls back to the bundled copy.
 
 <!-- doc-footer -->
 

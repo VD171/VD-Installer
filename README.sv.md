@@ -76,6 +76,11 @@ su"-dialog och utan terminal.
   Verification från 2026, växeln gör sitt bästa och säger det, aldrig en falsk omkopplare.
 - **Inte "sideloaded":** presenterar valfritt installationskällan som Play Store, både installeraren
   (vid installationstillfället) och initieraren (via en ABX-medveten `packages.xml`-redigering).
+- **Installera som systemapp:** monterar valfritt en app i ett systemless system- eller priv-app-överlägg
+  (med en genererad allowlist för privilegierade behörigheter), i stället för en vanlig
+  användarinstallation.
+- **Fixa en redan installerad app också:** förfalskar installationskällan för en app du redan har, eller
+  återställer den från en sparad ögonblicksbild.
 - **Fristående och återupptagbar:** installationer kör som en fristående root-process, att stänga WebUI:t
   avbryter dem aldrig, och gränssnittet återansluter via operations-id.
 - **Ditt val:** testpaket, bevilja alla körningsbehörigheter, målanvändare, kringgå

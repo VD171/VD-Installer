@@ -34,10 +34,7 @@ Dự án này tuân theo tinh thần của [Contributor Covenant](https://www.co
 Hãy tôn trọng và mang tính xây dựng. Quấy rối, công kích cá nhân và phân biệt đối xử không được hoan
 nghênh. Hãy tập trung vào công việc, giả định thiện chí, và giúp đỡ những người mới, cả con người lẫn AI agent.
 
-Hãy báo cáo hành vi không thể chấp nhận một cách riêng tư cho người bảo trì:
-
-- Telegram : [@VD_Priv8](https://t.me/VD_Priv8)
-- E-mail   : vd.priv8@pm.me
+Hãy báo cáo hành vi không thể chấp nhận một cách riêng tư cho người bảo trì (xem [SECURITY.md](SECURITY.md) để biết thông tin liên hệ).
 
 Người bảo trì có thể xóa, chỉnh sửa hoặc từ chối các đóng góp và bình luận vi phạm quy tắc này, và có thể
 cấm tạm thời hoặc vĩnh viễn bất kỳ người đóng góp nào vì hành vi mà họ cho là không phù hợp.

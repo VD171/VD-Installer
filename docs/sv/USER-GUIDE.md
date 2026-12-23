@@ -68,11 +68,12 @@ integritetskontroll som **avbryter** om zip-filen är skadad eller trunkerad. In
 
 ## 4. Rundtur i WebUI
 
-Tre flikar:
+Fyra flikar:
 
 - **Install**, välj ett läge, välj APK-fil eller mapp, installera, följ förloppet live.
-- **Options**, installationskälla, växeln för Play Protect-verifieraren och installationsflaggor.
+- **Options**, installationskälla, växeln för Play Protect-verifieraren, installationsflaggor och utseendekontrollerna (tema och gränssnittsskala).
   Allt sparas automatiskt.
+- **Updates**, sök efter och tillämpa modulens egna uppdateringar, med en banner när en omstart väntar.
 - **About**, version, vad den gör, krav, länkar och licens.
 
 ## 5. Installera APK-filer
@@ -96,8 +97,6 @@ språk, de måste installeras **tillsammans** i en session, vilket de delade lä
 - Tryck på en **mapp** för att gå in i den, **Up** går till den överordnade.
 - I ett fil-läge (Enskild APK / Delat arkiv), tryck på en **fil** för att välja den.
 - I ett mapp-läge (Mapp med APK-filer / Delmapp), navigera in i mappen och tryck på **Use this folder**.
-
-Du kan också skriva eller klistra in en sökväg direkt (till exempel `/sdcard/Download/app.apk`).
 
 ### 5.2 Förlopp, avbryt, återuppta
 

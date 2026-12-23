@@ -85,7 +85,7 @@ WebUI (webroot/)                scripts/                         Android
 - POSIX `sh` op het apparaat (`sh -n` slaagt, geen bashisms voorbij `local`, geen `awk`-afhankelijkheid).
 - `pm` / `dumpsys` / `settings` / `cmd` zijn de enige gebruikte framework-tools, alle via `/system/bin`.
 - Gebundelde binaries (`jq`, `abx2xml`/`xml2abx`) zijn optioneel voor het gangbare pad en dragen
-  herkomst, de ABX-converter valt terug op de eigen `/system/bin/abx2xml` van het apparaat waar aanwezig.
+  herkomst, de ABX-converter gebruikt de eigen `/system/bin/abx2xml` van het apparaat waar aanwezig en valt terug op de gebundelde kopie.
 
 <!-- doc-footer -->
 

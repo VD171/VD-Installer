@@ -79,6 +79,10 @@ pour vous, déjà en root, sans aucune invite "accorder su" ni terminal.
 - **Pas "sideloaded":** présente en option la source d'installation comme le Play Store, à la fois
   l'installateur (au moment de l'installation) et l'initiateur (via une édition de `packages.xml`
   consciente d'ABX).
+- **Installer comme application système:** monte en option une application dans un overlay systemless
+  system ou priv-app (avec une allowlist de permissions privilégiées générée), au lieu d'une installation utilisateur normale.
+- **Réparer aussi une application déjà installée:** usurpe la source d'installation d'une application
+  que vous avez déjà, ou la restaure depuis un instantané enregistré.
 - **Détaché et reprenable:** les installations tournent comme un processus root détaché, fermer la
   WebUI ne les interrompt jamais, et l'interface se rattache par identifiant d'opération.
 - **À vous de choisir:** paquets de test, accorder toutes les permissions runtime,

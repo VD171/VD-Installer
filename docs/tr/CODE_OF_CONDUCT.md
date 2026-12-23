@@ -34,10 +34,7 @@ Bu proje [Contributor Covenant](https://www.contributor-covenant.org/) ruhunu ta
 Saygılı ve yapıcı olun. Taciz, kişisel saldırılar ve ayrımcılık hoş karşılanmaz. İşe odaklanın, iyi niyet
 varsayın ve yeni gelenlere yardım edin, insanlar ve yapay zeka ajanları dahil.
 
-Kabul edilemez davranışları özel olarak sorumluya bildirin:
-
-- Telegram : [@VD_Priv8](https://t.me/VD_Priv8)
-- E-mail   : vd.priv8@pm.me
+Kabul edilemez davranışları özel olarak sorumluya bildirin (iletişim için bkz. [SECURITY.md](SECURITY.md)).
 
 Sorumlular, bu kuralları ihlal eden katkıları ve yorumları kaldırabilir, düzenleyebilir veya reddedebilir
 ve uygunsuz bulduğu davranışlar için herhangi bir katkıcıyı geçici veya kalıcı olarak yasaklayabilir.

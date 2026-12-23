@@ -65,10 +65,11 @@ VDInstaller 是一个用于 KernelSU / APatch / Magisk 的 **WebUI 模块**，�
 
 ## 4. WebUI 导览
 
-三个标签页：
+四个标签页：
 
 - **Install**, 选择一种模式，选取 APK 或文件夹，进行安装，观看实时进度。
-- **Options**, 安装来源、Play Protect 验证器开关，以及安装标志。一切都会自动保存。
+- **Options**, 安装来源、Play Protect 验证器开关、安装标志，以及外观控制（主题和界面缩放）。一切都会自动保存。
+- **Updates**, 检查并应用模块自身的更新，并在有待处理的重启时显示横幅。
 - **About**, 版本、功能说明、要求、链接和许可证。
 
 ## 5. 安装 APK
@@ -92,8 +93,6 @@ VDInstaller 是一个用于 KernelSU / APatch / Magisk 的 **WebUI 模块**，�
 - 点按一个**文件夹**进入其中，**Up** 回到上一级。
 - 在文件模式（Single APK / Split archive）中，点按一个**文件**来选中它。
 - 在文件夹模式（Folder of APKs / Split folder）中，进入该文件夹并点按 **Use this folder**。
-
-你也可以直接输入或粘贴一个路径（例如 `/sdcard/Download/app.apk`）。
 
 ### 5.2 进度、取消、恢复
 

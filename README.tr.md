@@ -80,6 +80,11 @@ olmadan yapar.
   anahtar değildir.
 - **"Sideload edilmiş" değil:** isteğe bağlı olarak yükleme kaynağını Play Store olarak gösterir,
   hem yükleyici (yükleme anında) hem de başlatıcı (ABX uyumlu bir `packages.xml` düzenlemesiyle).
+- **Sistem uygulaması olarak kur:** bir uygulamayı normal bir kullanıcı kurulumu yerine isteğe bağlı
+  olarak systemless bir system veya priv-app kaplamasına bağlar (oluşturulmuş bir ayrıcalıklı izin
+  listesiyle).
+- **Zaten kurulu bir uygulamayı da düzelt:** zaten sahip olduğunuz bir uygulamanın yükleme kaynağını
+  taklit eder veya kaydedilmiş bir anlık görüntüden geri yükler.
 - **Ayrık ve sürdürülebilir:** yüklemeler ayrık bir root süreci olarak çalışır, WebUI'yi kapatmak
   onları asla kesmez ve arayüz işlem kimliğiyle yeniden bağlanır.
 - **Sizin kararınız:** test paketleri, tüm çalışma zamanı izinlerini verme, hedef

@@ -18,7 +18,6 @@
  *  E-mail         : vd.priv8@pm.me
  * ======================================================================
  */
-
 /*
  * VDLU, flashless update widget for a root-manager WebUI (KernelSU/APatch).
  * Vanilla JS, no framework, no build, no CDN. Drop-in into a host index.html.
@@ -403,7 +402,13 @@
   function writeB64Chunked(path, u8) {
     var CH = 49152, p = ex('rm -f ' + q(path) + ' && mkdir -p ' + q(path.replace(/\/[^/]*$/, '')));
     for (var off = 0; off < u8.length; off += CH) {
-      (function (slice) { p = p.then(function () { return ex('printf %s ' + q(b64(slice)) + ' | base64 -d >> ' + q(path)); }); })(u8.subarray(off, off + CH));
+      // Yield to the event loop after each chunk write, so a non-yielding ksu.exec cannot monopolise the
+      // WebView thread across a whole binary (~20 writes for curl): the UI stays interactive (tabs, repaint)
+      // during the one-time toolchain bootstrap. The download itself is already async (browser fetch()).
+      (function (slice) {
+        p = p.then(function () { return ex('printf %s ' + q(b64(slice)) + ' | base64 -d >> ' + q(path)); })
+             .then(function () { return new Promise(function (r) { setTimeout(r, 0); }); });
+      })(u8.subarray(off, off + CH));
     }
     return p;
   }
@@ -487,17 +492,41 @@
     });
   }
 
+  // 2>&1 merges the engine's stderr log with its stdout JSON; pick the LAST JSON object line so a
+  // trailing diagnostic can never shadow the result (the engine always emits one, even on failure).
+  function lastJsonLine(out) {
+    var lines = String(out).trim().split('\n').filter(function (l) { return l.trim(); });
+    for (var i = lines.length - 1; i >= 0; i--) { if (/^\s*\{/.test(lines[i])) return lines[i]; }
+    return '';
+  }
+
+  // The check must NOT block the WebView. Some managers' ksu.exec does not yield the UI thread, so a
+  // FOREGROUND check (a network round-trip) froze the whole WebUI (tabs dead, nothing repaints) until it
+  // returned. Run it in the BACKGROUND writing the result atomically (tmp then mv, so a poll never reads a
+  // half-written file), then poll that file -- the same non-blocking model `run` already uses. The UI stays
+  // interactive throughout. Widget-only: the engine already prints the JSON result on `check`.
   function check() {
     return ensureToolchain().then(function () {
-      return ex(envPrefix() + engine() + ' check 2>&1');
-    }).then(function (out) {
-      // 2>&1 merges the engine's stderr log with its stdout JSON; pick the LAST JSON object line so a
-      // trailing diagnostic can never shadow the result (the engine always emits one, even on failure).
-      var lines = String(out).trim().split('\n').filter(function (l) { return l.trim(); });
-      var line = ''; for (var li = lines.length - 1; li >= 0; li--) { if (/^\s*\{/.test(lines[li])) { line = lines[li]; break; } }
-      var r;
-      try { r = JSON.parse(line); } catch (e) { throw new Error(out.trim() || T('checkFail')); }
-      return r;
+      var f = C.vdluDir + '/check.json';
+      var cmd = 'rm -f ' + q(f) + ' ' + q(f + '.tmp') + ' 2>/dev/null; ( ( '
+        + envPrefix() + engine() + ' check >' + q(f + '.tmp') + ' 2>&1; mv -f ' + q(f + '.tmp') + ' ' + q(f)
+        + ' ) & ) ; echo started';
+      return ex(cmd).then(function () { return pollCheckFile(f); });
+    });
+  }
+
+  function pollCheckFile(f) {
+    return new Promise(function (resolve, reject) {
+      var tries = 0, max = 60;                           // pollMs=1000 => ~60s; the engine check self-caps its fetch
+      (function tick() {
+        ex('cat ' + q(f) + ' 2>/dev/null').then(function (out) {
+          var raw = String(out || '').trim();
+          if (!raw) { if (++tries > max) reject(new Error(T('checkFail'))); else setTimeout(tick, C.pollMs); return; }
+          ex('rm -f ' + q(f) + ' 2>/dev/null');          // consume the one-shot result file
+          var r; try { r = JSON.parse(lastJsonLine(raw)); } catch (e) { reject(new Error(raw || T('checkFail'))); return; }
+          resolve(r);
+        }, function () { if (++tries > max) reject(new Error(T('checkFail'))); else setTimeout(tick, C.pollMs); });
+      })();
     });
   }
 
@@ -529,9 +558,9 @@
       + '<div class="vdlu-sec">'
       + '  <div class="vdlu-sec-ttl">' + esc(T('source')) + '</div>'
       + '  <label class="vdlu-fld"><span>source</span><input class="vdlu-inp" data-cfg="source" type="text" inputmode="url" spellcheck="false" placeholder="' + T('srcPlaceholder') + '"></label>'
-      + '  <label class="vdlu-fld"><span>channel</span><select class="vdlu-sel" data-cfg="channel"><option value="stable">stable</option><option value="canary">canary</option></select></label>'
-      + '  <label class="vdlu-fld"><span>profile</span><select class="vdlu-sel" data-cfg="profile"><option value="trusted">trusted</option><option value="hardened">hardened</option></select></label>'
-      + '  <label class="vdlu-fld"><span>' + esc(T('netPolicy')) + '</span><select class="vdlu-sel" data-cfg="net_policy"><option value="any">' + esc(T('netAny')) + '</option><option value="wifi">' + esc(T('netWifi')) + '</option><option value="mobile">' + esc(T('netMobile')) + '</option></select></label>'
+      + '  <label class="vdlu-fld"><span>channel</span><select class="vdlu-sel" data-cs data-cfg="channel"><option value="stable">stable</option><option value="canary">canary</option></select></label>'
+      + '  <label class="vdlu-fld"><span>profile</span><select class="vdlu-sel" data-cs data-cfg="profile"><option value="hardened">hardened</option></select></label>'
+      + '  <label class="vdlu-fld"><span>' + esc(T('netPolicy')) + '</span><select class="vdlu-sel" data-cs data-cfg="net_policy"><option value="any">' + esc(T('netAny')) + '</option><option value="wifi">' + esc(T('netWifi')) + '</option><option value="mobile">' + esc(T('netMobile')) + '</option></select></label>'
       + '  <button class="vdlu-btn" type="button" data-a="save" hidden>' + esc(T('saveSource')) + '</button>'
       + '  <div class="vdlu-hint" data-a="saved" hidden>' + esc(T('savedDot')) + '</div>'
       + '</div>';
@@ -570,6 +599,21 @@
   function fillPanelFromConfig(cfg) {
     if (!panelEl) return;
     var m = (cfg || cfgCache || { map: {} }).map;
+    // profile: the UI offers `hardened` only. `trusted` (signature best-effort, for private file:///SSH
+    // feeds) is NOT user-selectable - one click would downgrade a public root module to accept unsigned,
+    // MITM-able manifests (RCE). If the shipped config IS already trusted (a private feed), surface the
+    // value so the panel reflects reality and a save never silently flips it to hardened.
+    var profSel = panelEl.querySelector('select[data-cfg=profile]');
+    if (profSel) {
+      var hasOpt = [].some.call(profSel.options, function (o) { return o.value === 'trusted'; });
+      var isTrusted = String(m.profile == null ? '' : m.profile).trim() === 'trusted';
+      if (isTrusted && !hasOpt) {
+        var o = document.createElement('option'); o.value = 'trusted'; o.textContent = 'trusted';
+        profSel.insertBefore(o, profSel.firstChild);
+      } else if (!isTrusted && hasOpt) {
+        [].forEach.call(profSel.querySelectorAll('option[value=trusted]'), function (x) { x.parentNode.removeChild(x); });
+      }
+    }
     [].forEach.call(panelEl.querySelectorAll('.vdlu-sw[data-cfg]'), function (sw) {
       var on = truthy(m[sw.getAttribute('data-cfg')]);
       sw.classList.toggle('on', on); sw.classList.toggle('off', !on);
@@ -577,6 +621,10 @@
     [].forEach.call(panelEl.querySelectorAll('.vdlu-fld [data-cfg]'), function (f) {
       var v = m[f.getAttribute('data-cfg')]; if (v != null) f.value = v;
     });
+    // cs-dropdown ($SHARED): enhance the <select>s after values are set; guarded for a build without the shared file yet
+    if (typeof csEnhance === 'function') {
+      [].forEach.call(panelEl.querySelectorAll('select.vdlu-sel'), function (s) { csEnhance(s, 'vdlu-sel'); });
+    }
   }
   function truthy(v) { v = String(v == null ? '' : v).trim().toLowerCase(); return v === '1' || v === 'true' || v === 'on' || v === 'yes'; }
 

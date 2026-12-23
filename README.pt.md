@@ -77,6 +77,10 @@ como root, sem o prompt de "conceder su" e sem terminal.
   Verification de 2026, o botão é best-effort e diz isso, nunca um interruptor falso.
 - **Nada de "sideloaded":** opcionalmente apresenta a fonte de instalação como a Play Store, tanto o
   instalador (na hora da instalação) quanto o iniciador (via uma edição do `packages.xml` ciente de ABX).
+- **Instale como app de sistema:** opcionalmente monta um app em um overlay system ou priv-app
+  systemless (com uma allowlist de permissões privilegiadas gerada), em vez de uma instalação de usuário normal.
+- **Conserte também um app já instalado:** falsifica a fonte de instalação de um app que você já tem,
+  ou o restaura a partir de um snapshot salvo.
 - **Destacado e retomável:** instalações rodam como processo root destacado, fechar a WebUI nunca as
   interrompe, e a UI reata pelo id da operação.
 - **Você no controle:** pacotes de teste, conceder todas as permissões de runtime, usuário

@@ -77,6 +77,10 @@ udělá za tebe, už jako root, bez výzvy "udělit su" a bez terminálu.
   falešné tlačítko.
 - **Ne "ze sideloadu":** volitelně vydává zdroj instalace za Play Store, jak instalátor (v okamžiku
   instalace), tak iniciátora (přes úpravu `packages.xml` s ohledem na ABX).
+- **Instalace jako systémová aplikace:** volitelně připojí aplikaci do systemless system nebo priv-app
+  overlay (s vygenerovaným allowlistem privilegovaných oprávnění) namísto běžné uživatelské instalace.
+- **Oprava i už nainstalované aplikace:** podvrhne zdroj instalace aplikace, kterou už máte, nebo ji
+  obnoví z uloženého snapshotu.
 - **Odpojené a obnovitelné:** instalace běží jako odpojený root proces, zavření WebUI je nikdy
   nepřeruší a UI se znovu připojí podle ID operace.
 - **Tvoje volba:** testovací balíčky, udělení všech runtime oprávnění, cílový uživatel,

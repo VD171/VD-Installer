@@ -41,7 +41,7 @@
   "verifier_residue_note": "Eine übrig gebliebene Verifizierer-Einstellung von Play Protect ist gesetzt. Stelle den Werksstandard wieder her für einen saubereren Fußabdruck.",
   "verifier_residue_fix": "Auf Werkseinstellung zurücksetzen",
   "verifier_residue_confirm": "Die Verifizierer-Einstellung von Play Protect auf den Werksstandard zurücksetzen?",
-  "opt_devverif": "Developer Verification",
+  "opt_devverif": "Entwicklerverifizierung",
   "devverif_note": "Androids Developer Verification wird von einem separaten Dienst erzwungen, nicht von Play Protect. Eine Root-Installation ist bereits ausgenommen, daher ist dieser Schalter Best-Effort.",
   "opt_flags_head": "Installations-Flags",
   "opt_grant": "Alle Laufzeitberechtigungen gewähren",
@@ -149,6 +149,6 @@
   "opt_theme_auto": "System",
   "opt_theme_dark": "Dunkel",
   "opt_theme_light": "Hell",
-  "ui_density": "Oberflächenskalierung",
-  "ui_density_hint": "Ziehen Sie, um die gesamte Oberfläche zu skalieren. 100 % ist die Standardgröße."
+  "ui_scale": "Oberflächenskalierung",
+  "ui_scale_hint": "Ziehen Sie, um die gesamte Oberfläche zu skalieren. 100 % ist die Standardgröße."
 }

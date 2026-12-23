@@ -80,6 +80,10 @@ alles für dich, bereits als root, ohne "su gewähren"-Abfrage und ohne Terminal
 - **Nicht "per Sideload installiert":** stellt die Installationsquelle optional als Play Store dar,
   sowohl den Installer (zum Installationszeitpunkt) als auch den Initiator (über eine ABX-bewusste
   `packages.xml`-Bearbeitung).
+- **Als System-App installieren:** bindet eine App optional in ein systemless System- oder priv-app-
+  Overlay ein (mit einer generierten Allowlist privilegierter Berechtigungen) statt einer normalen Nutzerinstallation.
+- **Auch eine bereits installierte App reparieren:** fälscht die Installationsquelle einer App, die du
+  schon hast, oder stellt sie aus einem gespeicherten Snapshot wieder her.
 - **Abgekoppelt und fortsetzbar:** Installationen laufen als abgekoppelter Root-Prozess, das
   Schließen der WebUI unterbricht sie nie, und die UI klinkt sich über die Operations-ID wieder ein.
 - **Deine Entscheidung:** Test-Pakete, alle Laufzeitberechtigungen gewähren, Zielnutzer,

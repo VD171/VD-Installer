@@ -77,6 +77,10 @@ itu untuk Anda, sudah sebagai root, tanpa permintaan "beri izin su" dan tanpa te
   Android 2026, sakelar ini bersifat best-effort dan menyatakannya, bukan sakelar palsu.
 - **Bukan "sideloaded":** secara opsional menampilkan sumber pemasangan sebagai Play Store, baik sebagai
   pemasang (saat pemasangan) maupun penginisiasi (melalui penyuntingan `packages.xml` yang sadar ABX).
+- **Pasang sebagai aplikasi sistem:** secara opsional memuat (mount) sebuah aplikasi ke dalam overlay
+  system atau priv-app systemless (dengan allowlist izin istimewa yang dihasilkan), alih-alih pemasangan pengguna biasa.
+- **Perbaiki juga aplikasi yang sudah terpasang:** palsukan sumber pemasangan aplikasi yang sudah Anda
+  miliki, atau pulihkan dari snapshot yang tersimpan.
 - **Terlepas dan dapat dilanjutkan:** pemasangan berjalan sebagai proses root yang terlepas, menutup
   WebUI tidak pernah menghentikannya, dan antarmuka tersambung kembali melalui id operasi.
 - **Keputusan Anda:** paket uji, berikan semua izin runtime, pengguna target, lewati blokir

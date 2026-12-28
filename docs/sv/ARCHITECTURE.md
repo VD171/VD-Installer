@@ -81,10 +81,10 @@ WebUI (webroot/)                scripts/                         Android
 
 ## Kompatibilitetsgaranti
 
-- POSIX `sh` på enheten (`sh -n` går igenom, inga bashismer utöver `local`, inget `awk`-beroende).
+- POSIX `sh` på enheten (`sh -n` går igenom, inga bashismer utöver `local`). Läsaren av det binära manifestet (en apps paketnamn och behörigheter, lästa ur dess AndroidManifest) använder `awk`, som tillhandahålls av root-hanterarens BusyBox.
 - `pm` / `dumpsys` / `settings` / `cmd` är de enda ramverksverktygen som används, alla via
   `/system/bin`.
-- Medföljande binärer (`jq`, `abx2xml`/`xml2abx`) är valfria för den vanliga vägen och bär proveniens;
+- Medföljande binärer (`jq`, `abx2xml`/`xml2abx`) är valfria för den vanliga vägen och bär proveniens,
   ABX-konverteraren använder enhetens egen `/system/bin/abx2xml` där den finns och faller tillbaka på den medföljande kopian.
 
 <!-- doc-footer -->

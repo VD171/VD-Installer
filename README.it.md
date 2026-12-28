@@ -112,7 +112,7 @@ mai la sicurezza del dispositivo in silenzio: per impostazione predefinita il ve
 al suo esatto stato precedente, e non tocca mai la tua configurazione di HMA-OSS. Segnala i problemi secondo
 [SECURITY.md](SECURITY.md).
 
-## Build
+## Compilazione
 
 Sempre release, mai debug. `.github/scripts/build_bin.sh` scarica `jq` dal repository apt di Termux (con la
 sua chiusura di librerie condivise) e i convertitori standalone `abx2xml` / `xml2abx`, per tutti e quattro
@@ -123,12 +123,12 @@ companion `.sha256`, compila `update.json` e pubblica come `github-actions[bot]`
 
 VD Installer include l'engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (incorporato in `module/vdlu/`): il modulo si aggiorna scaricando solo i
 file che sono cambiati (blob indirizzati per contenuto + un `manifest.json` firmato), invece di riscaricare
-l'intero `.zip`. Profilo **irrobustito**: la firma ed25519 è obbligatoria e i downgrade sono bloccati, il
+l'intero `.zip`. Profilo **Hardened**: la firma ed25519 è obbligatoria e i downgrade sono bloccati, il
 `.zip` completo resta valido come ripiego.
 
 - **Solo LIVE** (senza riavvio): gli aggiornamenti si applicano al boot successivo tramite `service.sh`, in background, senza effetto quando nessun feed è raggiungibile.
 - **Stato** in `/data/adb/vdinstaller/vdlu/`, fuori dal modulo, così da sopravvivere a un reflash.
-- **WebUI:** un pannello **Aggiornamenti** con un toast di avanzamento e annullamento, l'aggiornamento automatico è opt-in.
+- **WebUI:** un pannello **Aggiornamenti** con un toast di avanzamento e annullamento, l'aggiornamento automatico è attivo per impostazione predefinita e si può disattivare lì.
 
 ## Documentazione
 
@@ -137,7 +137,7 @@ Le guide si trovano in [docs/](docs/) e si rispecchiano nella wiki di GitHub. Ve
 
 ## Vedi anche
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: spoofing globale dell'impronta del dispositivo e di Play Integrity, sull'intero dispositivo con ambito per app e una WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: spoofing globale dell'impronta del dispositivo, sull'intero dispositivo con ambito per app e una WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: backup e ripristino completi di app e dati come root, gestiti interamente da una WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: un demone SSH autonomo con root (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: i tuoi servizi Google (RCS, Wallet, attestazioni Play Integrity), letti sul tuo dispositivo tramite root.
@@ -170,7 +170,7 @@ COPYLEFT: esegui una versione modificata, anche come servizio, e devi offrirne i
 Android, KernelSU, APatch, Magisk, Google Play e Play Protect appartengono ai rispettivi proprietari.
 Questo progetto è indipendente e non è affiliato a loro né approvato da loro.
 
-## Tags
+## Etichette
 
 `android` `root` `kernelsu` `magisk` `apatch` `webui` `apk-installer` `sideload` `split-apk` `xapk` `vdinstaller`
 

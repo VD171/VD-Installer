@@ -47,7 +47,7 @@ scrape the WebUI, use this contract.
 | `config-get` | - | the config object |
 | `config-set` | any config keys to merge | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}` (detached) |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}` (detached) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (detached) |
 | `progress` | base64 of the opid string (not JSON) | the live progress object, `done:true` when finished |
 | `cancel` | base64 of the opid string | `{cancelled}` |

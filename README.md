@@ -124,7 +124,7 @@ full `.zip` stays valid as a fallback.
 - **LIVE-only** (no reboot): updates apply on the next boot via `service.sh`, backgrounded, a no-op when
   no feed is reachable.
 - **State** in `/data/adb/vdinstaller/vdlu/`, outside the module, so it survives a reflash.
-- **WebUI:** an **Updates** panel with a progress toast and cancel, auto-update is opt-in.
+- **WebUI:** an **Updates** panel with a progress toast and cancel, auto-update is on by default and can be turned off there.
 
 ## Documentation
 
@@ -133,7 +133,7 @@ Guides live in [docs/](docs/) and mirror to the GitHub wiki. See
 
 ## See also
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: global device fingerprint and Play Integrity spoofing, whole-device with per-app scope and a WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: global device fingerprint spoofing, whole-device with per-app scope and a WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: full app and data backup and restore as root, driven entirely from a WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: a standalone rooted SSH daemon (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: your Google services (RCS, Wallet, Play Integrity attestations), read on your device via root.

@@ -29,7 +29,7 @@
 
 # Arsitektur
 
-VDInstaller adalah WebUI tipis di atas mesin shell root. Tidak ada bagian antarmuka yang punya hak istimewa;
+VDInstaller adalah WebUI tipis di atas mesin shell root. Tidak ada bagian antarmuka yang punya hak istimewa,
 setiap tindakan berhak istimewa adalah satu panggilan shell yang mengembalikan satu objek JSON.
 
 ```
@@ -79,11 +79,11 @@ WebUI (webroot/)                scripts/                         Android
 
 ## Jaminan kompatibilitas
 
-- `sh` POSIX di perangkat (`sh -n` lolos, tanpa bashism selain `local`, tanpa ketergantungan pada `awk`).
+- `sh` POSIX di perangkat (`sh -n` lolos, tanpa bashism selain `local`). Pembaca manifes biner (nama paket dan izin sebuah aplikasi, dibaca dari AndroidManifest-nya) menggunakan `awk`, yang disediakan oleh BusyBox milik pengelola root.
 - `pm` / `dumpsys` / `settings` / `cmd` adalah satu-satunya alat framework yang dipakai, semuanya lewat
   `/system/bin`.
-- Biner bawaan (`jq`, `abx2xml`/`xml2abx`) bersifat opsional untuk jalur umum dan membawa provenans-nya;
-  konverter ABX menggunakan `/system/bin/abx2xml` milik perangkat bila ada dan jatuh kembali ke salinan bawaan.
+- Biner bawaan (`jq`, `abx2xml`/`xml2abx`) bersifat opsional untuk jalur umum dan membawa provenans-nya,
+  konverter ABX menggunakan `/system/bin/abx2xml` milik perangkat bila ada, dan jika tidak ada menggunakan salinan bawaan.
 
 <!-- doc-footer -->
 

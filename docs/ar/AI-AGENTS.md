@@ -47,7 +47,7 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `config-get` | - | كائن الإعدادات |
 | `config-set` | أي مفاتيح إعدادات للدمج | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}` (منفصل) |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}` (منفصل) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (منفصل) |
 | `progress` | base64 لسلسلة opid (لا JSON) | كائن التقدّم الحي؛ `done:true` عند الانتهاء |
 | `cancel` | base64 لسلسلة opid | `{cancelled}` |

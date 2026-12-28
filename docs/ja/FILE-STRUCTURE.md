@@ -30,32 +30,32 @@
 # ファイル構成
 
 ```
-module/                         flashable module root (module.prop at the top of the zip)
-├── module.prop                 id/name/version/author/updateJson
-├── customize.sh                flash hook: per-ABI prune, .sha256 gate, config seed, reboot-free activation
-├── service.sh                  boot: VDLU flashless-update check (detached, no-op without a feed)
-├── uninstall.sh                cleanup of transient state (keeps config)
-├── update.json                 version + zipUrl for the in-app updater
-├── META-INF/.../update-binary  Magisk/KernelSU installer stub
-├── .vd/sha256-gate.sh          vendored flash-time integrity gate (aborts on mismatch)
+module/                         # フラッシュ可能なモジュールのルート (module.prop は zip の直下)
+├── module.prop                 # id/name/version/author/updateJson
+├── customize.sh                # フラッシュフック: ABI ごとのプルーニング、.sha256 ゲート、config のシード、再起動不要のアクティベーション
+├── service.sh                  # 起動時: VDLU のフラッシュレス更新チェック (デタッチ、フィードがなければ何もしない)
+├── uninstall.sh                # 一時的な状態のクリーンアップ (config は保持する)
+├── update.json                 # アプリ内アップデーター用の version + zipUrl
+├── META-INF/.../update-binary  # KernelSU/APatch/Magisk インストーラースタブ
+├── .vd/sha256-gate.sh          # 同梱されたフラッシュ時の整合性ゲート (不一致なら中断する)
 ├── scripts/
-│   ├── common.sh               shared library: ABI/PATH, pm/dumpsys/fw wrappers, JSON+jq, ABX xml_edit
-│   ├── helper.sh               WebUI JSON contract (verbs; long ops detach + opid)
-│   └── worker.sh               detached install engine (4 modes, verifier toggle, install-source spoof, session API)
-├── webroot/                    the WebUI
+│   ├── common.sh               # 共有ライブラリ: ABI/PATH、pm/dumpsys/fw ラッパー、JSON+jq、ABX xml_edit
+│   ├── helper.sh               # WebUI の JSON コントラクト (verb、長い操作はデタッチ + opid)
+│   └── worker.sh               # デタッチされたインストールエンジン (4 モード、ベリファイアのトグル、インストール元の偽装、セッション API)
+├── webroot/                    # WebUI
 │   ├── index.html scripts.js styles.css config.json i18n.js
-│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   shared WebUI shell (theme, scale, fonts)
-│   ├── cs-dropdown.js cs-dropdown.css                       themed custom-select
-│   ├── vdlu.js vdlu.css vdlu-i18n/                          VDLU self-update widget
-│   ├── lang/en.js + <code>.json    22-language strings
+│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   # 共有 WebUI シェル (テーマ、スケール、フォント)
+│   ├── cs-dropdown.js cs-dropdown.css                       # テーマ対応の custom-select
+│   ├── vdlu.js vdlu.css vdlu-i18n/                          # VDLU セルフアップデートウィジェット
+│   ├── lang/en.js + <code>.json    # 22 言語の文字列
 │   └── assets/logo-icon.svg
-├── bin/<abi>/                  jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [built by CI, 4 ABIs]
-└── vdlu/                       vendored VDLiveUpdate engine (update.sh, vdlu-verify, verify/<abi>, keyring)
-docs/                           these guides (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
+├── bin/<abi>/                  # jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [CI によってビルド、4 ABI]
+└── vdlu/                       # 同梱の VDLiveUpdate エンジン (update.sh, vdlu-verify, verify/<abi>, keyring)
+docs/                           # これらのガイド (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
 .github/
-├── workflows/                  VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
-└── scripts/                    build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, vdlu-pack
-README.md + README.<code>.md    22 languages
+├── workflows/                  # VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
+└── scripts/                    # build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack
+README.md + README.<code>.md    # 22 言語
 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 ```
 
@@ -71,10 +71,10 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 ## ドキュメント
 
-- [USER-GUIDE](USER-GUIDE.md), インストール、モード、オプション、トラブルシューティング。
-- [ARCHITECTURE](ARCHITECTURE.md), WebUI、helper、worker がどう組み合わさるか。
-- [BINARIES](BINARIES.md), 同梱バイナリ、来歴、監査。
-- [AI-AGENTS](AI-AGENTS.md), ヘッドレスの JSON コントラクト。
+- [USER-GUIDE](USER-GUIDE.md)、インストール、モード、オプション、トラブルシューティング。
+- [ARCHITECTURE](ARCHITECTURE.md)、WebUI、helper、worker がどう組み合わさるか。
+- [BINARIES](BINARIES.md)、同梱バイナリ、来歴、監査。
+- [AI-AGENTS](AI-AGENTS.md)、ヘッドレスの JSON コントラクト。
 
 <!-- doc-footer -->
 

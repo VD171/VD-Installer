@@ -30,32 +30,32 @@
 # Struktura souborů
 
 ```
-module/                         flashable module root (module.prop at the top of the zip)
-├── module.prop                 id/name/version/author/updateJson
-├── customize.sh                flash hook: per-ABI prune, .sha256 gate, config seed, reboot-free activation
-├── service.sh                  boot: VDLU flashless-update check (detached, no-op without a feed)
-├── uninstall.sh                cleanup of transient state (keeps config)
-├── update.json                 version + zipUrl for the in-app updater
-├── META-INF/.../update-binary  Magisk/KernelSU installer stub
-├── .vd/sha256-gate.sh          vendored flash-time integrity gate (aborts on mismatch)
+module/                         # kořen flashovatelného modulu (module.prop v kořeni zipu)
+├── module.prop                 # id/name/version/author/updateJson
+├── customize.sh                # flash hook: prořezání podle ABI, kontrola .sha256, výchozí konfigurace, aktivace bez restartu
+├── service.sh                  # boot: kontrola aktualizace VDLU bez flashování (oddělená, bez efektu bez feedu)
+├── uninstall.sh                # úklid přechodného stavu (zachovává konfiguraci)
+├── update.json                 # verze + zipUrl pro aktualizátor v aplikaci
+├── META-INF/.../update-binary  # instalační stub KernelSU/APatch/Magisk
+├── .vd/sha256-gate.sh          # přibalená kontrola integrity při flashování (přeruší při neshodě)
 ├── scripts/
-│   ├── common.sh               shared library: ABI/PATH, pm/dumpsys/fw wrappers, JSON+jq, ABX xml_edit
-│   ├── helper.sh               WebUI JSON contract (verbs; long ops detach + opid)
-│   └── worker.sh               detached install engine (4 modes, verifier toggle, install-source spoof, session API)
-├── webroot/                    the WebUI
+│   ├── common.sh               # sdílená knihovna: ABI/PATH, obaly pm/dumpsys/fw, JSON+jq, ABX xml_edit
+│   ├── helper.sh               # JSON smlouva WebUI (slovesa, dlouhé operace se odpojí + opid)
+│   └── worker.sh               # oddělený instalační engine (4 režimy, přepínač ověřovače, podvržení zdroje instalace, session API)
+├── webroot/                    # WebUI
 │   ├── index.html scripts.js styles.css config.json i18n.js
-│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   shared WebUI shell (theme, scale, fonts)
-│   ├── cs-dropdown.js cs-dropdown.css                       themed custom-select
-│   ├── vdlu.js vdlu.css vdlu-i18n/                          VDLU self-update widget
-│   ├── lang/en.js + <code>.json    22-language strings
+│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   # sdílený shell WebUI (motiv, měřítko, písma)
+│   ├── cs-dropdown.js cs-dropdown.css                       # custom-select s motivem
+│   ├── vdlu.js vdlu.css vdlu-i18n/                          # widget samoaktualizace VDLU
+│   ├── lang/en.js + <code>.json    # řetězce ve 22 jazycích
 │   └── assets/logo-icon.svg
-├── bin/<abi>/                  jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [built by CI, 4 ABIs]
-└── vdlu/                       vendored VDLiveUpdate engine (update.sh, vdlu-verify, verify/<abi>, keyring)
-docs/                           these guides (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
+├── bin/<abi>/                  # jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [sestaveno pomocí CI, 4 ABI]
+└── vdlu/                       # přibalený engine VDLiveUpdate (update.sh, vdlu-verify, verify/<abi>, keyring)
+docs/                           # tyto příručky (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
 .github/
-├── workflows/                  VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
-└── scripts/                    build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, vdlu-pack
-README.md + README.<code>.md    22 languages
+├── workflows/                  # VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
+└── scripts/                    # build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack
+README.md + README.<code>.md    # 22 jazyků
 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 ```
 

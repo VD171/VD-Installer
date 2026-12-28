@@ -48,7 +48,7 @@ consultas. No raspes la WebUI, usa este contrato.
 | `config-get` | - | el objeto de configuración |
 | `config-set` | cualquier clave de config a fusionar | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}` (desacoplado) |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}` (desacoplado) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (desacoplado) |
 | `progress` | base64 de la cadena opid (no JSON) | el objeto de progreso en vivo, `done:true` al terminar |
 | `cancel` | base64 de la cadena opid | `{cancelled}` |

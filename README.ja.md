@@ -77,7 +77,7 @@ root 化した端末でサイドロードした APK をインストールする�
 - **「サイドロード済み」にしない:** 任意で、インストール元を Play ストアとして提示します。インストーラー
   (インストール時) と開始者 (ABX 対応の `packages.xml` 編集経由) の両方。
 - **システムアプリとしてインストール:** 通常のユーザーインストールの代わりに、任意でアプリを
-  systemless な system または priv-app オーバーレイにマウントします (生成された特権パーミッションの許可リスト付き)。
+  systemless な system または priv-app オーバーレイにマウントします (生成された特権権限の許可リスト付き)。
 - **インストール済みのアプリも修正:** すでに持っているアプリのインストール元を偽装したり、保存した
   スナップショットから復元したりします。
 - **デタッチ可能かつ再開可能:** インストールはデタッチされた root プロセスとして実行されます。WebUI
@@ -91,7 +91,7 @@ root 化した端末でサイドロードした APK をインストールする�
 
 このプロジェクトは AI およびエージェントの貢献者を歓迎します。エンジンは小さなヘッドレス契約
 (`scripts/helper.sh <verb> <base64(JSON)>`) 上で JSON を話し、[docs/AI-AGENTS.md](docs/AI-AGENTS.md)
-に文書化されているため、エージェントは WebUI が行えるすべての操作を駆動できます, WebUI をスクレイプ
+に文書化されているため、エージェントは WebUI が行えるすべての操作を駆動できます、WebUI をスクレイプ
 しないでください。AI からのパッチも他と同じレビュー基準で扱われます。
 
 ## インストール
@@ -118,11 +118,11 @@ VDInstaller は root として実行され、あなたが選んだ APK をイン
 
 ## 差分アップデート (VDLU)
 
-VD Installer は **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** エンジンを同梱しています (`module/vdlu/` に同梱)。モジュールは `.zip` 全体を再ダウンロードするのではなく、変更されたファイルだけを取得して自分自身を更新します (コンテンツアドレス指定のブロブ + 署名付きの `manifest.json`)。**堅牢化** プロファイル: ed25519 署名は必須で、ダウングレードはブロックされます。完全な `.zip` はフォールバックとして引き続き有効です。
+VD Installer は **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** エンジンを同梱しています (`module/vdlu/` に同梱)。モジュールは `.zip` 全体を再ダウンロードするのではなく、変更されたファイルだけを取得して自分自身を更新します (コンテンツアドレス指定のブロブ + 署名付きの `manifest.json`)。**Hardened** プロファイル: ed25519 署名は必須で、ダウングレードはブロックされます。完全な `.zip` はフォールバックとして引き続き有効です。
 
 - **LIVE のみ** (再起動なし): アップデートは `service.sh` 経由で次回起動時にバックグラウンドで適用され、到達可能なフィードがない場合は何もしません。
 - **状態** は `/data/adb/vdinstaller/vdlu/` にあり、モジュールの外にあるため再フラッシュしても残ります。
-- **WebUI:** 進捗トーストとキャンセルを備えた **アップデート** パネル。自動更新はオプトインです。
+- **WebUI:** 進捗トーストとキャンセルを備えた **アップデート** パネル。自動更新は既定で有効で、そこで無効にできます。
 
 ## ドキュメント
 
@@ -131,13 +131,13 @@ VD Installer は **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)*
 
 ## 関連項目
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: アプリごとのスコープと WebUI を備えた、端末全体のグローバルなデバイスフィンガープリントと Play Integrity の偽装。
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: アプリごとのスコープと WebUI を備えた、端末全体のグローバルなデバイスフィンガープリントの偽装。
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: root でアプリとデータを丸ごとバックアップ・復元し、すべて WebUI から操作します。
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: 単体で動作する root 権限の SSH デーモン (Dropbear)。
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: あなたのGoogleサービス（RCS、Wallet、Play Integrity認証）を、root 経由で端末上で読み取ります。
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: 各項目を、それを読み取れるあらゆる方法で読み取り、結果を並べて比較する端末メソッドのデバッガー。
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: KernelSU・APatch・Magisk モジュールに組み込む、フラッシュ不要の差分自己更新エンジン。
-- **[VDModules](https://github.com/VD171/VD-Modules)**: VD171のAndroidエコシステムの拠点でありカタログ.
+- **[VDModules](https://github.com/VD171/VD-Modules)**: VD171のAndroidエコシステムの拠点でありカタログ。
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: Pixel の `build.prop` フィンガープリントのデータセット（[@T3SL4](https://github.com/0x11DFE) のフォーク）。
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: 小さな Go CLI から Telegram をオブジェクトストアとして使えます。
 

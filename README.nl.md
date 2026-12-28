@@ -77,9 +77,8 @@ allemaal voor je, al als root, zonder "verleen su"-prompt en zonder terminal.
 - **Niet "gesideload":** presenteert optioneel de installatiebron als de Play Store, zowel de
   installer (op installatietijd) als de initiator (via een ABX-bewuste `packages.xml`-bewerking).
 - **Installeren als systeem-app:** mount optioneel een app in een systemless system- of
-  priv-app-overlay (met een gegenereerde allowlist voor bevoorrechte permissies), in plaats van een normale gebruikersinstallatie.
-- **Repareer ook een al geinstalleerde app:** spooft de installatiebron van een app die je al hebt, of
-  herstelt die vanuit een opgeslagen snapshot.
+  priv-app-overlay (met een gegenereerde allowlist voor bevoorrechte machtigingen), in plaats van een normale gebruikersinstallatie.
+- **Repareer ook een al geïnstalleerde app:** spoof de installatiebron van een app die je al hebt, of herstel die vanuit een opgeslagen snapshot.
 - **Losgekoppeld en hervatbaar:** installaties draaien als een losgekoppeld root-proces, het sluiten
   van de WebUI onderbreekt ze nooit, en de UI koppelt opnieuw aan op operatie-id.
 - **Jouw keuze:** testpakketten, alle runtime-machtigingen verlenen, doelgebruiker, de
@@ -91,8 +90,7 @@ allemaal voor je, al als root, zonder "verleen su"-prompt en zonder terminal.
 
 Dit project verwelkomt AI- en agent-bijdragers. De engine spreekt JSON over een klein headless
 contract (`scripts/helper.sh <verb> <base64(JSON)>`), gedocumenteerd in
-[docs/AI-AGENTS.md](docs/AI-AGENTS.md), zodat een agent elke actie kan aansturen die de WebUI kan -
-scrape de WebUI niet. Patches van AI worden aan dezelfde reviewlat gehouden als alle andere.
+[docs/AI-AGENTS.md](docs/AI-AGENTS.md), zodat een agent elke actie kan aansturen die de WebUI kan, scrape de WebUI niet. Patches van AI worden aan dezelfde reviewlat gehouden als alle andere.
 
 ## Installeren
 
@@ -119,12 +117,12 @@ vier ABI's, elk met een `PROVENANCE.json`. De release-workflow stelt de flashbar
 
 VD Installer bevat de **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)**-engine (ingebouwd in `module/vdlu/`): de module werkt zichzelf bij door alleen de
 bestanden op te halen die zijn gewijzigd (inhoud-geadresseerde blobs + een ondertekende `manifest.json`), in
-plaats van de hele `.zip` opnieuw te downloaden. **Gehard** profiel: de ed25519-handtekening is verplicht en
+plaats van de hele `.zip` opnieuw te downloaden. **Hardened**-profiel: de ed25519-handtekening is verplicht en
 downgrades worden geblokkeerd, de volledige `.zip` blijft geldig als terugval.
 
 - **Alleen LIVE** (geen herstart): updates worden bij de volgende start toegepast via `service.sh`, op de achtergrond, een no-op wanneer er geen feed bereikbaar is.
 - **Status** in `/data/adb/vdinstaller/vdlu/`, buiten de module, zodat het een herflash overleeft.
-- **WebUI:** een paneel **Updates** met een voortgangstoast en annuleren, automatisch bijwerken is opt-in.
+- **WebUI:** een paneel **Updates** met een voortgangstoast en annuleren, automatisch bijwerken staat standaard aan en kan daar worden uitgezet.
 
 ## Documentatie
 
@@ -133,7 +131,7 @@ Gidsen staan in [docs/](docs/) en spiegelen naar de GitHub-wiki. Zie
 
 ## Zie ook
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globale spoofing van apparaatvingerafdruk en Play Integrity, voor het hele apparaat met bereik per app en een WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globale spoofing van de apparaatvingerafdruk, voor het hele apparaat met bereik per app en een WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: volledige back-up en herstel van apps en gegevens als root, volledig aangestuurd vanuit een WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: een zelfstandige SSH-daemon met root (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: je Google-diensten (RCS, Wallet, Play Integrity-attestaties), op je apparaat gelezen via root.
@@ -166,7 +164,7 @@ draai een gewijzigde versie, zelfs als een service, en je moet de bron ervan aan
 Android, KernelSU, APatch, Magisk, Google Play en Play Protect behoren toe aan hun respectieve
 eigenaren. Dit project is onafhankelijk en niet verbonden met of onderschreven door hen.
 
-## Tags
+## Labels
 
 `android` `root` `kernelsu` `magisk` `apatch` `webui` `apk-installer` `sideload` `split-apk` `xapk` `vdinstaller`
 

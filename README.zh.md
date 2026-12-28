@@ -72,22 +72,21 @@ session API，而刚装好的应用会向每一个读取其安装来源的应用
 - **没有验证墙:** 针对 Play Protect 软件包验证器的三态开关：保持原样（仅在安装期间关闭，之后精确恢复）、
   始终开启，或始终关闭。
 - **对 Developer Verification 诚实:** 一次 root 安装本就已被豁免于 Android 的 2026 Developer
-  Verification；该开关是尽力而为的，并会如实说明，绝非一个假开关。
+  Verification，该开关是尽力而为的，并会如实说明，绝非一个假开关。
 - **不是 "sideloaded":** 可选地将安装来源呈现为 Play Store，既包括安装者（在安装时），也包括发起者
   （通过一次可识别 ABX 的 `packages.xml` 编辑）。
-- **作为系统应用安装:** 可选地将一个应用挂载进一个 systemless 的 system 或 priv-app 叠加层（带一份生成的特权
-  权限白名单），而不是进行普通的用户安装。
-- **也能修复已安装的应用:** 伪装一个你已拥有的应用的安装来源，或从保存的快照中还原它。
-- **可分离且可续传:** 安装以一个分离的 root 进程运行；关闭 WebUI 绝不会打断它们，界面会按 operation id
+- **作为系统应用安装:** 可选地将一个应用挂载进一个 systemless 的 system 或 priv-app 叠加层（带一份生成的特权权限允许列表），而不是进行普通的用户安装。
+- **也能修复已安装的应用:** 伪装已安装应用的安装来源，或从已保存的快照中恢复其安装来源。
+- **可分离且可续传:** 安装以一个分离的 root 进程运行，关闭 WebUI 绝不会打断它们，界面会按 operation id
   重新连接。
 - **由你决定:** 测试包、授予所有运行时权限、目标用户、绕过低目标 SDK 拦截：全部可选。
-- **离线、自成一体、无需重启:** 一个自带二进制文件的 WebUI 模块；刷入即可使用。
+- **离线、自成一体、无需重启:** 一个自带二进制文件的 WebUI 模块，刷入即可使用。
 
 ## AI 代理
 
 本项目欢迎 AI 和代理贡献者。引擎通过一份小巧的无头契约
 （`scripts/helper.sh <verb> <base64(JSON)>`）以 JSON 通信，记录于
-[docs/AI-AGENTS.md](docs/AI-AGENTS.md)，因此代理可以驱动 WebUI 能做的每一个动作, 请勿抓取 WebUI。
+[docs/AI-AGENTS.md](docs/AI-AGENTS.md)，因此代理可以驱动 WebUI 能做的每一个动作，请勿抓取 WebUI。
 来自 AI 的补丁与其他任何贡献受同样的审查标准约束。
 
 ## 安装
@@ -98,7 +97,7 @@ session API，而刚装好的应用会向每一个读取其安装来源的应用
 
 ## 安全
 
-VDInstaller 以 root 运行并安装你选择的 APK；为某次安装关闭软件包验证器会停用一次恶意软件扫描，所以只安装
+VDInstaller 以 root 运行并安装你选择的 APK，为某次安装关闭软件包验证器会停用一次恶意软件扫描，所以只安装
 你信任的 APK。它绝不会悄悄削弱设备安全：默认情况下验证器会被恢复到其之前的确切状态，而且它绝不触碰你的
 HMA-OSS 配置。请按 [SECURITY.md](SECURITY.md) 报告问题。
 
@@ -111,11 +110,11 @@ HMA-OSS 配置。请按 [SECURITY.md](SECURITY.md) 报告问题。
 
 ## 增量更新 (VDLU)
 
-VD Installer 附带 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** 引擎 (内置于 `module/vdlu/`)：模块只获取已更改的文件 (内容寻址的 blob + 一个带签名的 `manifest.json`) 来自我更新，而不是重新下载整个 `.zip`。**加固**配置：ed25519 签名是强制的，降级被阻止；完整的 `.zip` 仍作为回退保持有效。
+VD Installer 附带 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** 引擎 (内置于 `module/vdlu/`)：模块只获取已更改的文件 (内容寻址的 blob + 一个带签名的 `manifest.json`) 来自我更新，而不是重新下载整个 `.zip`。**Hardened** 配置：ed25519 签名是强制的，降级被阻止，完整的 `.zip` 仍作为回退保持有效。
 
 - **仅 LIVE** (无需重启)：更新会在下次启动时通过 `service.sh` 在后台应用，当没有可达的 feed 时则为空操作。
 - **状态**位于 `/data/adb/vdinstaller/vdlu/`，在模块之外，因此重新刷入后仍然保留。
-- **WebUI:** 一个带有进度 toast 和取消的 **更新** 面板；自动更新为可选 (opt-in)。
+- **WebUI:** 一个带有进度 toast 和取消的 **更新** 面板，自动更新默认开启，可在该面板中关闭。
 
 ## 文档
 
@@ -124,7 +123,7 @@ VD Installer 附带 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDL
 
 ## 另见
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: 对整个设备进行全局设备指纹和 Play Integrity 伪装，支持按应用范围和 WebUI。
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: 对整个设备进行全局设备指纹伪装，支持按应用范围和 WebUI。
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: 以 root 权限完整备份和恢复应用与数据，全部通过 WebUI 操作。
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: 一个独立的 root SSH 守护进程（Dropbear）。
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: 你的 Google 服务（RCS、Wallet、Play Integrity 认证），在设备上通过 root 读取。
@@ -157,7 +156,7 @@ VDInstaller 以 GNU AGPL-3.0-or-later 授权。参见 [LICENSE](LICENSE)。NETWO
 Android、KernelSU、APatch、Magisk、Google Play 和 Play Protect 归各自所有者所有。
 本项目是独立的，不隶属于它们，也未获其认可。
 
-## Tags
+## 标签
 
 `android` `root` `kernelsu` `magisk` `apatch` `webui` `apk-installer` `sideload` `split-apk` `xapk` `vdinstaller`
 

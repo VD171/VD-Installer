@@ -30,32 +30,32 @@
 # Dateistruktur
 
 ```
-module/                         flashable module root (module.prop at the top of the zip)
-├── module.prop                 id/name/version/author/updateJson
-├── customize.sh                flash hook: per-ABI prune, .sha256 gate, config seed, reboot-free activation
-├── service.sh                  boot: VDLU flashless-update check (detached, no-op without a feed)
-├── uninstall.sh                cleanup of transient state (keeps config)
-├── update.json                 version + zipUrl for the in-app updater
-├── META-INF/.../update-binary  Magisk/KernelSU installer stub
-├── .vd/sha256-gate.sh          vendored flash-time integrity gate (aborts on mismatch)
+module/                         # flashbares Modul-Wurzelverzeichnis (module.prop in der obersten Ebene der Zip)
+├── module.prop                 # id/name/version/author/updateJson
+├── customize.sh                # Flash-Hook: Bereinigung pro ABI, .sha256-Prüfung, Konfiguration anlegen, Aktivierung ohne Neustart
+├── service.sh                  # Boot: VDLU-Update-Prüfung ohne Flashen (abgekoppelt, ohne Feed wirkungslos)
+├── uninstall.sh                # Bereinigung des flüchtigen Zustands (behält die Konfiguration)
+├── update.json                 # Version + zipUrl für den In-App-Updater
+├── META-INF/.../update-binary  # KernelSU/APatch/Magisk-Installer-Stub
+├── .vd/sha256-gate.sh          # mitgelieferte Integritätsprüfung zur Flash-Zeit (bricht bei Nichtübereinstimmung ab)
 ├── scripts/
-│   ├── common.sh               shared library: ABI/PATH, pm/dumpsys/fw wrappers, JSON+jq, ABX xml_edit
-│   ├── helper.sh               WebUI JSON contract (verbs; long ops detach + opid)
-│   └── worker.sh               detached install engine (4 modes, verifier toggle, install-source spoof, session API)
-├── webroot/                    the WebUI
+│   ├── common.sh               # gemeinsame Bibliothek: ABI/PATH, pm/dumpsys/fw-Wrapper, JSON+jq, ABX xml_edit
+│   ├── helper.sh               # JSON-Vertrag der WebUI (Verben, lange Operationen werden abgekoppelt + opid)
+│   └── worker.sh               # abgekoppelte Installations-Engine (4 Modi, Verifizierer-Schalter, Fälschung der Installationsquelle, Session-API)
+├── webroot/                    # die WebUI
 │   ├── index.html scripts.js styles.css config.json i18n.js
-│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   shared WebUI shell (theme, scale, fonts)
-│   ├── cs-dropdown.js cs-dropdown.css                       themed custom-select
-│   ├── vdlu.js vdlu.css vdlu-i18n/                          VDLU self-update widget
-│   ├── lang/en.js + <code>.json    22-language strings
+│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   # gemeinsame WebUI-Shell (Theme, Skalierung, Schriften)
+│   ├── cs-dropdown.js cs-dropdown.css                       # custom-select mit Theme
+│   ├── vdlu.js vdlu.css vdlu-i18n/                          # VDLU-Selbstaktualisierungs-Widget
+│   ├── lang/en.js + <code>.json    # Strings in 22 Sprachen
 │   └── assets/logo-icon.svg
-├── bin/<abi>/                  jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [built by CI, 4 ABIs]
-└── vdlu/                       vendored VDLiveUpdate engine (update.sh, vdlu-verify, verify/<abi>, keyring)
-docs/                           these guides (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
+├── bin/<abi>/                  # jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [gebaut von CI, 4 ABIs]
+└── vdlu/                       # mitgelieferte VDLiveUpdate-Engine (update.sh, vdlu-verify, verify/<abi>, keyring)
+docs/                           # diese Anleitungen (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
 .github/
-├── workflows/                  VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
-└── scripts/                    build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, vdlu-pack
-README.md + README.<code>.md    22 languages
+├── workflows/                  # VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
+└── scripts/                    # build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack
+README.md + README.<code>.md    # 22 Sprachen
 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 ```
 

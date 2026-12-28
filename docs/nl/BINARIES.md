@@ -38,7 +38,7 @@
   flash-installer snoeit tot die van het apparaat.
 - Ze draaien zelfstandig: de gedeelde-bibliotheek-closure van elke binary wordt ernaast meegeleverd en de
   engine stelt `LD_LIBRARY_PATH` in op de gebundelde `lib/`, dus er is geen afhankelijkheid van een
-  geinstalleerde Termux.
+  geïnstalleerde Termux.
 
 ## Wat wordt meegeleverd, en vanwaar
 

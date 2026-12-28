@@ -48,9 +48,9 @@ interrogez. Ne scrapez pas la WebUI, utilisez ce contrat.
 | `config-get` | - | l'objet de configuration |
 | `config-set` | toute clé de config à fusionner | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}` (détaché) |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}` (détaché) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (détaché) |
-| `progress` | base64 de la chaîne opid (pas du JSON) | l'objet de progression en direct , `done:true` une fois terminé |
+| `progress` | base64 de la chaîne opid (pas du JSON) | l'objet de progression en direct, `done:true` une fois terminé |
 | `cancel` | base64 de la chaîne opid | `{cancelled}` |
 | `verifier-status` | - | les réglages actuels du vérificateur |
 | `verifier-health` | - | `{enable, consent, adb, is_tell}` (`is_tell` signale un réglage résiduel du vérificateur qui mérite d'être rétabli) |

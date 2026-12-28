@@ -48,11 +48,22 @@ _release_wakelock() { echo "vdinstaller_$OPID" > /sys/power/wake_unlock 2>/dev/n
 # wakelock, restore the verifier and clear its crash-recovery snapshot, reap all staging, and drop the
 # VDLU apply-busy marker unless another op is still live (a dead op's pid self-heals).
 cleanup() {
-  _release_wakelock; verifier_finish; devverif_finish
-  [ "${_SM_HELD:-0}" = 1 ] && _sysmount_unlock
+  trap '' TERM INT HUP   # cancel signals both the group and the pid: the second one must not cut this short
+  _release_wakelock; _lock_free "$VFDIR.lock"; verifier_finish; devverif_finish
+  _sysmount_unlock; _pkgxml_unlock   # only if this op owns them: an install takes them in a subshell, unseen here
   _stage_free_all
+  # an op that dies before its own result still ends for the UI, and leaves no half-written pm session
+  if [ "${_FIN:-0}" != 1 ]; then
+    # an install runs in a subshell, so what it created is known here only through these per-op records
+    while IFS= read -r _sr; do case "$_sr" in /data/local/tmp/.?*) _stage_free "$_sr" ;; esac; done 2>/dev/null < "$STAGING/roots.$OPID"
+    _md="$(cat "$STAGING/mount.$OPID" 2>/dev/null)"
+    case "$_md" in *..*) : ;; "$SMMOD"/system/app/?*|"$SMMOD"/system/priv-app/?*) rm -rf "$_md"; audit "partial mount removed $_md" ;; esac
+    _cs="$(cat "$STAGING/session.$OPID" 2>/dev/null)"; [ -n "$_cs" ] && fw pm install-abandon "$_cs" >/dev/null 2>&1
+    if [ "${_SIG:-0}" = 1 ]; then audit "op $OPID ($VERB) cancelled"; finish_prog false 100 done '"error":"ERR_CANCELLED","message":"cancelled"'
+    else finish_prog false 100 done '"error":"ERR_VANISHED","message":""'; fi
+  fi
   [ -n "$STAGING" ] && [ -n "$OPID" ] && rm -rf "$STAGING"/*."$OPID" "$STAGING"/*."$OPID".* 2>/dev/null
-  rm -f "$LOGS/$OPID.pid"
+  rm -f "$LOGS/$OPID.pid" "$LOGS/$OPID.start"
   _ab=0
   for _pf in "$LOGS"/*.pid; do
     [ -e "$_pf" ] || continue
@@ -73,22 +84,26 @@ cleanup() {
   [ "$_ab" = 0 ] && rm -f "$APPLY_BUSY"
 }
 trap cleanup EXIT
-trap 'exit 143' TERM
-trap 'exit 130' INT
-trap 'exit 129' HUP
+trap '_SIG=1; exit 143' TERM
+trap '_SIG=1; exit 130' INT
+trap '_SIG=1; exit 129' HUP
+# Who this op is, for the UI and for a cancel. Start time first: a pid file never stands without it.
+_pid_start $$ > "$LOGS/$OPID.start.t" 2>/dev/null; mv -f "$LOGS/$OPID.start.t" "$LOGS/$OPID.start"; echo $$ > "$LOGS/$OPID.pid"
 
 set_prog() { # <percent> <phase> <item> <done-bool>
-  printf '{"opid":"%s","percent":%s,"phase":"%s","item":"%s","done":%s}\n' \
-    "$OPID" "$1" "$(jstr "$2")" "$(jstr "$3")" "$4" > "$LOGS/progress-$OPID.json.tmp" 2>/dev/null
+  printf '{"opid":"%s","verb":"%s","percent":%s,"phase":"%s","item":"%s","done":%s}\n' \
+    "$OPID" "$(jstr "$VERB")" "$1" "$(jstr "$2")" "$(jstr "$3")" "$4" > "$LOGS/progress-$OPID.json.tmp" 2>/dev/null
   mv -f "$LOGS/progress-$OPID.json.tmp" "$LOGS/progress-$OPID.json" 2>/dev/null
 }
 finish_prog() { # <ok-bool> <percent> <phase> <extra-json>
-  printf '{"opid":"%s","percent":%s,"phase":"%s","ok":%s,"done":true%s}\n' \
-    "$OPID" "$2" "$(jstr "$3")" "$1" "${4:+,$4}" > "$LOGS/progress-$OPID.json.tmp" 2>/dev/null
+  _FIN=1
+  # one argument: the results of a big batch are too long for the printf program
+  printf '%s\n' "{\"opid\":\"$OPID\",\"verb\":\"$(jstr "$VERB")\",\"percent\":$2,\"phase\":\"$(jstr "$3")\",\"ok\":$1,\"done\":true${4:+,$4}}" > "$LOGS/progress-$OPID.json.tmp" 2>/dev/null
   mv -f "$LOGS/progress-$OPID.json.tmp" "$LOGS/progress-$OPID.json" 2>/dev/null
 }
 
 # --- per-op override, else config.json ----------------------------------
+# Per-op argument first, then the saved option.
 arg_or_cfg() { _v="$(jget "$ARGS" "$1")"; case "$_v" in ""|null) cfg "$1" ;; *) printf '%s' "$_v" ;; esac; }
 
 # --- pm install flags (toggles) -----------------------------------------
@@ -101,7 +116,19 @@ pm_install_flags() {
   fi
   printf '%s' "$_f"
 }
-user_flag() { _u="$(arg_or_cfg .target_user)"; case "$_u" in ''|null|*[!0-9]*) _u=0 ;; esac; printf -- '--user %s' "$_u"; }
+# Never `printf -- ...`: on Android 11 it prints just "--", and the option is lost without an error.
+user_flag() { _u="$(arg_or_cfg .target_user)"; case "$_u" in ''|null|*[!0-9]*) _u=0 ;; esac; printf '%s' "--user $_u"; }
+# Installed APK paths of a package. `pm path` without --user answers for user 0 only, so an app that lives in
+# another profile looked not installed. The target user first, then any other: packages.xml and a system mount
+# are shared by all of them.
+pkg_paths() {   # <pkg>; rc 1 = not installed for anyone
+  _ppt="$(user_flag)"; _ppt="${_ppt#--user }"
+  for _ppu in "$_ppt" $(fw pm list users 2>/dev/null | sed -n 's/.*UserInfo{\([0-9][0-9]*\):.*/\1/p'); do
+    _ppl="$(fw pm path --user "$_ppu" "$1" 2>/dev/null | sed -n 's/^package://p')"
+    [ -n "$_ppl" ] && { printf '%s\n' "$_ppl"; return 0; }
+  done
+  return 1
+}
 # Install-source: present the source as the Play Store (installerPackageName) at install time via
 # install-create -i. pm set-installer is rejected for uid 0, so it must be the session installer.
 installer_flag() {
@@ -109,7 +136,7 @@ installer_flag() {
   [ "$_sp" = true ] || return 0
   _ip="$(arg_or_cfg .spoof_installer_pkg)"; { [ -z "$_ip" ] || [ "$_ip" = null ]; } && _ip=com.android.vending
   valid_pkg "$_ip" || _ip=com.android.vending
-  printf -- '-i %s' "$_ip"
+  printf '%s' "-i $_ip"
 }
 
 # --- Play Protect package verifier: 3-mode toggle -----------------------
@@ -117,30 +144,26 @@ installer_flag() {
 # absent: a 0/1 where there was none is itself a stealth tell). always_on / always_off: force and
 # persist. Canonical knobs: verifier_verify_adb_installs + package_verifier_user_consent (NOT
 # package_verifier_enable, which the fleet health check reads as a fidelity signal).
-V_OLD=""; C_OLD=""; VMODE=""; V_SAVED=""
+VMODE=""; V_HELD=""
+# The worker's own stdout/stderr are a log under /data/adb, which system_server may not touch: a `settings`
+# or `pm` call that inherits either one fails ("Failed transaction"). Every call must redirect BOTH.
 verifier_apply() {
   VMODE="$(arg_or_cfg .verifier_mode)"; case "$VMODE" in always_on|always_off|restore) ;; *) VMODE=restore ;; esac
-  V_OLD="$(fw settings get global verifier_verify_adb_installs 2>/dev/null)"
-  C_OLD="$(fw settings get global package_verifier_user_consent 2>/dev/null)"
-  V_SAVED=1
+  # V_HELD is set first: a cancel may land in the middle. A refusal is not fatal, the install goes on with
+  # the verifier as it is and fails with its own message if that blocks it.
+  _vrc=0
   case "$VMODE" in
-    restore|always_off) fw settings put global verifier_verify_adb_installs 0 2>/dev/null; fw settings put global package_verifier_user_consent -1 2>/dev/null ;;
-    always_on)          fw settings put global verifier_verify_adb_installs 1 2>/dev/null; fw settings put global package_verifier_user_consent 1 2>/dev/null ;;
+    restore)    V_HELD=1; verifier_hold "vdi-$OPID" || _vrc=1 ;;
+    always_on)  verifier_keep 1 1 || _vrc=1 ;;
+    always_off) verifier_keep 0 -1 || _vrc=1 ;;
   esac
-  printf 'adb=%s\nconsent=%s\nmode=%s\n' "$V_OLD" "$C_OLD" "$VMODE" > "$STATE/verifier.snap" 2>/dev/null
-  audit "verifier mode=$VMODE prior adb=$V_OLD consent=$C_OLD"
+  [ "$_vrc" = 0 ] || audit "verifier NOT changed: Android refused, or the state is busy"
+  audit "verifier mode=$VMODE now adb=$(_vf_get verifier_verify_adb_installs) consent=$(_vf_get package_verifier_user_consent)"
 }
 verifier_finish() {
-  [ -n "$V_SAVED" ] || return 0
-  case "$VMODE" in
-    restore)
-      case "$V_OLD" in ""|null) fw settings delete global verifier_verify_adb_installs 2>/dev/null ;; *) fw settings put global verifier_verify_adb_installs "$V_OLD" 2>/dev/null ;; esac
-      case "$C_OLD" in ""|null) fw settings delete global package_verifier_user_consent 2>/dev/null ;; *) fw settings put global package_verifier_user_consent "$C_OLD" 2>/dev/null ;; esac ;;
-    always_on)  fw settings put global verifier_verify_adb_installs 1 2>/dev/null; fw settings put global package_verifier_user_consent 1 2>/dev/null ;;
-    always_off) fw settings put global verifier_verify_adb_installs 0 2>/dev/null; fw settings put global package_verifier_user_consent -1 2>/dev/null ;;
-  esac
-  rm -f "$STATE/verifier.snap" 2>/dev/null
-  V_SAVED=""
+  [ -n "$V_HELD" ] || return 0
+  verifier_release "vdi-$OPID" || { [ -s "$VFDIR/snap" ] && ! _vf_held && audit "verifier NOT restored yet: kept for the next sweep"; }
+  V_HELD=""
 }
 
 # --- Android Developer Verification (2026) ------------------------------
@@ -162,7 +185,17 @@ devverif_finish() { :; }
 # (works even when the attributes are absent) to look Play-installed; "clear" strips installer/initiator/
 # originator to the system-app pattern (packageSource 0). The <package> element is global: this applies
 # to every user.
+# Every read-edit-write of packages.xml runs under one lock, or two concurrent ops would each write back
+# their own copy and the last one would silently drop the other's change. Shared with the other tools.
+PXLOCK=/data/adb/.vdpkgxml.lock
+_pkgxml_lock()   { _lock_take "$PXLOCK" 375; }   # up to 75 s
+_pkgxml_unlock() { _lock_free "$PXLOCK"; }
 install_source_set() {   # <pkg> <clear|store> [installer-pkg]
+  _pkgxml_lock || { audit "install-source $2 failed, packages.xml busy $1"; return 1; }
+  _install_source_edit "$@"; _isr=$?
+  _pkgxml_unlock; return $_isr
+}
+_install_source_edit() {   # <pkg> <clear|store> [installer-pkg]
   _p="$1"; _ism="$2"; _iip="${3:-com.android.vending}"; _f=/data/system/packages.xml
   [ -f "$_f" ] || { audit "install-source no packages.xml $_p"; return 1; }
   valid_pkg "$_iip" || _iip=com.android.vending
@@ -193,9 +226,12 @@ install_source_set() {   # <pkg> <clear|store> [installer-pkg]
 }
 VIS_INST=""; VIS_INIT=""
 verify_install_source() {   # <pkg>; readback into VIS_INST/VIS_INIT, also audited
-  _ivs="$(dumpsys package "$1" 2>/dev/null)"
+  _ivs="$(dumpsys package "$1" 2>/dev/null | grep -E 'Package \[|nstallerPackageName=|nitiatingPackageName=')"   # the whole text passes 2 MB for some apps
   VIS_INST="$(printf '%s' "$_ivs" | sed -n 's/.*installerPackageName=\([^ ,}]*\).*/\1/p' | head -1)"
   VIS_INIT="$(printf '%s' "$_ivs" | sed -n 's/.*[iI]nitiatingPackageName=\([^ ,}]*\).*/\1/p' | head -1)"
+  # Android 11 does not print it in dumpsys: "none" would be wrong
+  [ -n "$VIS_INST" ] || VIS_INST="$(fw pm list packages -i "$1" 2>/dev/null | sed -n "s/^package:$(printf '%s' "$1" | sed 's/\./\\./g')  *installer=//p" | grep -vx null | head -1)"
+  [ -n "$VIS_INIT" ] || case "$_ivs" in *nitiatingPackageName*) ;; *) VIS_INIT=- ;; esac   # not printed is not "none"
   audit "install-source $1 installer=${VIS_INST:-none} initiating=${VIS_INIT:-none}"
 }
 
@@ -286,10 +322,11 @@ install_apks() {   # <apk...>  installs as ONE package; 0 = Success
   INSTALL_MSG=""
   SESSION="$(fw pm install-create $(pm_install_flags) $(installer_flag) $(user_flag) 2>/dev/null | sed -n 's/.*\[\([0-9]*\)\].*/\1/p')"
   [ -n "$SESSION" ] || { INSTALL_MSG="install-create failed"; return 1; }
+  echo "$SESSION" > "$STAGING/session.$OPID" 2>/dev/null
   # pm runs as system_server, which SELinux bars from reading the staging dir or /sdcard; it can read
   # /data/local/tmp (shell_data_file). Stage each apk there, install-write from it, then wipe.
   _stage_new || { INSTALL_MSG="cannot create /data/local/tmp staging"; fw pm install-abandon "$SESSION" >/dev/null 2>&1; return 1; }
-  _wtmp="$STAGE_NEW"
+  _wtmp="$STAGE_NEW"; echo "$_wtmp" >> "$STAGING/roots.$OPID"
   _n=0
   for _apk in "$@"; do
     [ -f "$_apk" ] || continue
@@ -315,7 +352,9 @@ install_hint() {
     *INSUFFICIENT_STORAGE*|*"No space"*) echo storage ;;
     *UPDATE_INCOMPATIBLE*|*INCONSISTENT_CERTIFICATES*|*"signatures do not match"*) echo signature ;;
     *ALREADY_EXISTS*) echo exists ;;
-    *OLDER_SDK*|*DEPRECATED_SDK_VERSION*|*"requires a newer"*) echo lowsdk ;;
+    *NO_MATCHING_ABIS*|*CPU_ABI_INCOMPATIBLE*) echo abi ;;
+    *OLDER_SDK*|*"equires newer"*|*"equires a newer"*) echo newer_android ;;   # its minSdk is above this Android, the bypass is no help
+    *DEPRECATED_SDK_VERSION*) echo lowsdk ;;
     *INVALID_APK*|*PARSE_FAILED*|*"Failed to parse"*|*"Scanning Failed"*) echo invalid_apk ;;
     *) echo "" ;;
   esac
@@ -325,20 +364,29 @@ install_hint() {
 # installed, it is placed under /system and the system integrates it on reboot. Echoes a result object.
 _mount_apks() {   # <apk...>
   _msub=app; [ "$(jget "$ARGS" '.sys_priv')" = true ] && _msub=priv-app
-  _mpkg="$(jget "$ARGS" '.package')"
+  # The folder is the package name: the list, the hide check and Verify mounts all look the app up by it.
+  _mpkg="$(jget "$ARGS" '.package')"; valid_pkg "$_mpkg" || _mpkg="$(apk_pkgname "$1")"
   if valid_pkg "$_mpkg"; then _mfolder="$_mpkg"
-  else _mfolder="$(basename "$1" | sed -e 's/\.[Aa][Pp][Kk]$//' -e 's/[^A-Za-z0-9._-]/_/g')"; [ -n "$_mfolder" ] || _mfolder="app-$OPID"; fi
+  else   # tr, not sed: a file name may hold a line break, and sed would let it through
+    _mfolder="$(printf '%s' "${1##*/}" | tr -c 'A-Za-z0-9._-' '_' | sed -e 's/\.[Aa][Pp][Kk]$//' -e 's/^[._]*//')"; [ -n "$_mfolder" ] || _mfolder="app-$OPID"
+  fi
+  # a system app is copied, not parsed by pm: at least it has to be a zip
+  for _ma in "$@"; do [ "$(head -c2 "$_ma" 2>/dev/null)" = PK ] || { printf '{"ok":false,"message":"not an APK: %s"}' "$(jstr "${_ma##*/}")"; return 1; }; done
   _sysmount_lock || { printf '{"ok":false,"code":"ERR_BUSY","message":"sysmount busy"}'; return 1; }
   if [ "$(jget "$ARGS" '.force')" != true ] && _mcol="$(_sysmount_collision "$_mfolder")"; then
     _sysmount_unlock; printf '{"ok":false,"code":"ERR_ALREADY_MOUNTED","by":"%s","sub":"%s"}' "${_mcol%% *}" "${_mcol##* }"; return 1
   fi
   _mmm="$SMMOD"; _mdir="$_mmm/system/$_msub/$_mfolder"
   _sysmount_seed
+  [ -d "$_mdir" ] || echo "$_mdir" > "$STAGING/mount.$OPID"   # new: a cancel before it is complete removes it
   mkdir -p "$_mdir" || { _sysmount_unlock; printf '{"ok":false,"message":"cannot create mount dir"}'; return 1; }
   _mn=0
-  for _ma in "$@"; do [ -f "$_ma" ] && cp -f "$_ma" "$_mdir/$(basename "$_ma")" 2>/dev/null && _mn=$((_mn+1)); done
+  for _ma in "$@"; do   # a name the mount tools can take: no line break, never hidden, always .apk
+    _mb="$(printf '%s' "${_ma##*/}" | tr -c 'A-Za-z0-9._-' '_' | sed -e 's/\.[Aa][Pp][Kk]$//' -e 's/^[._]*//')"; [ -n "$_mb" ] || _mb="split$_mn"
+    [ -f "$_ma" ] && cp -f "$_ma" "$_mdir/$_mb.apk" 2>/dev/null && _mn=$((_mn+1))
+  done
   [ "$_mn" -gt 0 ] || { rm -rf "$_mdir"; _sysmount_unlock; printf '{"ok":false,"message":"no apk to mount"}'; return 1; }
-  _sysmount_meta "$_msub" "$_mfolder"
+  _sysmount_meta "$_msub" "$_mfolder"; rm -f "$STAGING/mount.$OPID"
   if [ "$_msub" = priv-app ]; then
     _ppkg="$(apk_pkgname "$1")"; valid_pkg "$_ppkg" || _ppkg="$_mpkg"; valid_pkg "$_ppkg" || _ppkg=""
     if [ -n "$_ppkg" ]; then
@@ -354,7 +402,7 @@ _mount_apks() {   # <apk...>
   find "$_mmm" -exec chown 0:0 {} + 2>/dev/null; restorecon -R "$_mmm" 2>/dev/null
   chcon -R u:object_r:system_file:s0 "$_mmm/system" 2>/dev/null
   _clpkg="$_mpkg"; valid_pkg "$_clpkg" || _clpkg="$(apk_pkgname "$1")"
-  valid_pkg "$_clpkg" && fw pm path "$_clpkg" >/dev/null 2>&1 && install_source_set "$_clpkg" clear >/dev/null 2>&1
+  valid_pkg "$_clpkg" && pkg_paths "$_clpkg" >/dev/null && install_source_set "$_clpkg" clear >/dev/null 2>&1
   _mlive=false
   if command -v nm >/dev/null 2>&1 && { [ -e /data/adb/ksud ] || [ -d /data/adb/ksu ]; }; then
     _mok=1
@@ -368,6 +416,8 @@ _mount_apks() {   # <apk...>
   printf '{"ok":true,"systemed":true,"hide_hint":true,"location":"/system/%s/%s","live":%s,"apks":%s,"reboot_needed":%s}' "$_msub" "$(jstr "$_mfolder")" "$_mlive" "$_mn" "$([ "$_mlive" = true ] && echo false || echo true)"
   return 0
 }
+# An install that ended without a word (its subshell died) is still a failure with a body, or the result is not JSON.
+_res() { case "$1" in '{'*'}') printf '%s' "$1" ;; *) printf '{"ok":false,"message":"the install ended without a result"}' ;; esac; }
 install_one() {   # <apk...>
   if [ "$(jget "$ARGS" '.make_system')" = true ]; then _mount_apks "$@"; return $?; fi
   snap_before
@@ -399,7 +449,7 @@ extract_archive() {   # <archive> <destdir>
   command -v unzip >/dev/null 2>&1 || { INSTALL_MSG="no unzip on device"; return 1; }
   mkdir -p "$2"; unzip -o -q "$1" -d "$2" >/dev/null 2>&1 || { INSTALL_MSG="extract failed"; return 1; }
 }
-collect_apks() { find "$1" -type f -name '*.apk' 2>/dev/null | sort; }
+collect_apks() { find "$1" -type f -iname '*.apk' 2>/dev/null | sort; }
 place_obb() {   # <extractdir> <pkg> ; best-effort xapk OBB placement
   [ -n "$2" ] || return 0
   _src="$(find "$1" -type d -path '*Android/obb' 2>/dev/null | head -1)"
@@ -413,7 +463,7 @@ do_single() {
   _p="$(jget "$ARGS" '.path')"; [ -f "$_p" ] || { finish_prog false 100 done '"error":"ERR_PATH","message":"apk not found"'; return; }
   verifier_apply; devverif_apply
   set_prog 30 installing "$(basename "$_p")" false
-  _r="$(install_one "$_p")"
+  _r="$(_res "$(install_one "$_p")")"
   verifier_finish; devverif_finish
   case "$_r" in *'"ok":true'*) finish_prog true 100 done "\"result\":$_r" ;; *) finish_prog false 100 done "\"result\":$_r" ;; esac
 }
@@ -426,7 +476,7 @@ do_splitset() {   # splitdir OR archive-extracted dir: all apks = ONE app
 '
   # shellcheck disable=SC2086
   set -f; set -- $_apks; set +f; IFS=$_oifs
-  _r="$(install_one "$@")"
+  _r="$(_res "$(install_one "$@")")"
   verifier_finish; devverif_finish
   _pkg="$(printf '%s' "$_r" | sed -n 's/.*"package":"\([^"]*\)".*/\1/p')"
   [ -n "$OBB_DIR" ] && [ -n "$_pkg" ] && place_obb "$OBB_DIR" "$_pkg"
@@ -446,14 +496,14 @@ do_splitdir() {
 }
 do_batch() {   # a folder of INDEPENDENT apks: one install per apk
   _dir="$(jget "$ARGS" '.dir')"; [ -d "$_dir" ] || { finish_prog false 100 done '"error":"ERR_DIR","message":"folder not found"'; return; }
-  _list="$STAGING/batch.$OPID"; find "$_dir" -maxdepth 1 -type f -name '*.apk' 2>/dev/null | sort > "$_list"
+  _list="$STAGING/batch.$OPID"; find "$_dir" -maxdepth 1 -type f -iname '*.apk' 2>/dev/null | sort > "$_list"
   _total="$(wc -l < "$_list")"; [ "$_total" -gt 0 ] || { finish_prog false 100 done '"error":"ERR_NO_APK","message":"no .apk in folder"'; rm -f "$_list"; return; }
   verifier_apply; devverif_apply
   _ok=0; _n=0; _results=""
   while IFS= read -r _apk; do
     _n=$((_n+1)); set_prog $(( _n * 100 / (_total + 1) )) installing "$(basename "$_apk")" false
-    _r="$(install_one "$_apk")"; case "$_r" in *'"ok":true'*) _ok=$((_ok+1)) ;; esac
-    _results="${_results:+$_results,}$_r"
+    _r="$(_res "$(install_one "$_apk")")"; case "$_r" in *'"ok":true'*) _ok=$((_ok+1)) ;; esac
+    _results="${_results:+$_results,}{\"file\":\"$(jstr "$(basename "$_apk")")\",${_r#\{}"
   done < "$_list"
   verifier_finish; devverif_finish; rm -f "$_list"
   finish_prog $([ "$_ok" -eq "$_total" ] && echo true || echo false) 100 done \
@@ -472,8 +522,8 @@ do_uninstall() {
 # applying after the next reboot. System apps are refused: a store installer on a pre-installed app is a tell.
 do_spoof_existing() {
   _pkg="$(jget "$ARGS" '.pkg')"; valid_pkg "$_pkg" || { finish_prog false 100 done '"error":"ERR_PKG","message":"invalid package"'; return; }
-  fw pm path "$_pkg" >/dev/null 2>&1 || { finish_prog false 100 done '"error":"ERR_NOT_INSTALLED","message":"package not installed"'; return; }
-  if fw pm list packages -s 2>/dev/null | grep -qx "package:$_pkg"; then
+  pkg_paths "$_pkg" >/dev/null || { finish_prog false 100 done '"error":"ERR_NOT_INSTALLED","message":"package not installed"'; return; }
+  if fw pm list packages -s -u 2>/dev/null | grep -qx "package:$_pkg"; then
     finish_prog false 100 done '"error":"ERR_SYSTEM_APP","message":"system app: a store installer would be a stealth tell"'; return
   fi
   _ip="$(arg_or_cfg .spoof_installer_pkg)"; { [ -z "$_ip" ] || [ "$_ip" = null ]; } && _ip=com.android.vending
@@ -496,19 +546,21 @@ do_make_system() {
   if [ "$(jget "$ARGS" '.force')" != true ] && _col="$(_sysmount_collision "$_pkg")"; then
     finish_prog false 100 done "\"code\":\"ERR_ALREADY_MOUNTED\",\"by\":\"${_col%% *}\",\"sub\":\"${_col##* }\""; return
   fi
-  _base="$(fw pm path "$_pkg" 2>/dev/null | sed -n 's/^package://p' | grep '/base\.apk$' | head -1)"
-  [ -n "$_base" ] || _base="$(fw pm path "$_pkg" 2>/dev/null | sed -n 's/^package://p' | head -1)"
+  _paths="$(pkg_paths "$_pkg")"
+  _base="$(printf '%s\n' "$_paths" | grep '/base\.apk$' | head -1)"; [ -n "$_base" ] || _base="$(printf '%s\n' "$_paths" | head -1)"
   [ -n "$_base" ] || { finish_prog false 100 done '"error":"ERR_NO_APK","message":"not installed or no apk path"'; return; }
   _mm="$SMMOD"; _dir="$_mm/system/$_sub/$_pkg"
   set_prog 20 mounting "$_pkg" false
   _sysmount_seed
+  [ -d "$_dir" ] || echo "$_dir" > "$STAGING/mount.$OPID"
   mkdir -p "$_dir" || { finish_prog false 100 done '"error":"ERR_SYSMOUNT","message":"cannot create module dir"'; return; }
   set_prog 40 mounting "$_pkg" false
   cp -f "$_base" "$_dir/$_pkg.apk" || { rm -rf "$_dir"; finish_prog false 100 done '"error":"ERR_SYSMOUNT","message":"could not stage apk"'; return; }
   _sysmount_meta "$_sub" "$_pkg"
-  fw pm path "$_pkg" 2>/dev/null | sed -n 's/^package://p' | grep '/split_' | while IFS= read -r _sp; do
+  printf '%s\n' "$_paths" | grep '/split_' | while IFS= read -r _sp; do
     [ -f "$_sp" ] && cp -f "$_sp" "$_dir/$(basename "$_sp")" 2>/dev/null
   done
+  rm -f "$STAGING/mount.$OPID"
   if [ "$_priv" = true ]; then
     _pdir="$_mm/system/etc/permissions"; mkdir -p "$_pdir"
     { printf '<?xml version="1.0" encoding="utf-8"?>\n<permissions>\n    <privapp-permissions package="%s">\n' "$_pkg"
@@ -580,7 +632,9 @@ case "$VERB" in
   install-archive)  do_archive ;;
   install-splitdir) do_splitdir ;;
   uninstall)        do_uninstall ;;
-  restore-source)   do_restore_source ;;
+  restore-source)
+    if _pkgxml_lock; then do_restore_source; _pkgxml_unlock
+    else finish_prog false 100 done '"error":"ERR_BUSY","message":"packages.xml busy"'; fi ;;
   spoof-existing)   do_spoof_existing ;;
   make-system)      do_make_system ;;
   *) finish_prog false 100 done '"error":"ERR_VERB","message":"unknown worker verb"' ;;

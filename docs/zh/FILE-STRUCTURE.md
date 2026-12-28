@@ -30,32 +30,32 @@
 # 文件结构
 
 ```
-module/                         flashable module root (module.prop at the top of the zip)
-├── module.prop                 id/name/version/author/updateJson
-├── customize.sh                flash hook: per-ABI prune, .sha256 gate, config seed, reboot-free activation
-├── service.sh                  boot: VDLU flashless-update check (detached, no-op without a feed)
-├── uninstall.sh                cleanup of transient state (keeps config)
-├── update.json                 version + zipUrl for the in-app updater
-├── META-INF/.../update-binary  Magisk/KernelSU installer stub
-├── .vd/sha256-gate.sh          vendored flash-time integrity gate (aborts on mismatch)
+module/                         # 可刷入的模块根目录（module.prop 位于 zip 根目录）
+├── module.prop                 # id/name/version/author/updateJson
+├── customize.sh                # 刷入钩子：按 ABI 裁剪、.sha256 校验、初始化 config、免重启激活
+├── service.sh                  # 启动：VDLU 免刷入更新检查（分离运行，无 feed 时不执行任何操作）
+├── uninstall.sh                # 清理临时状态（保留 config）
+├── update.json                 # 供应用内更新器使用的版本 + zipUrl
+├── META-INF/.../update-binary  # KernelSU/APatch/Magisk 安装器桩
+├── .vd/sha256-gate.sh          # 随包的刷入时完整性校验（不匹配时中止）
 ├── scripts/
-│   ├── common.sh               shared library: ABI/PATH, pm/dumpsys/fw wrappers, JSON+jq, ABX xml_edit
-│   ├── helper.sh               WebUI JSON contract (verbs; long ops detach + opid)
-│   └── worker.sh               detached install engine (4 modes, verifier toggle, install-source spoof, session API)
-├── webroot/                    the WebUI
+│   ├── common.sh               # 共享库：ABI/PATH、pm/dumpsys/fw 封装、JSON+jq、ABX xml_edit
+│   ├── helper.sh               # WebUI 的 JSON 契约（verb、长操作分离 + opid）
+│   └── worker.sh               # 分离的安装引擎（4 种模式、验证器开关、安装来源伪装、session API）
+├── webroot/                    # WebUI
 │   ├── index.html scripts.js styles.css config.json i18n.js
-│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   shared WebUI shell (theme, scale, fonts)
-│   ├── cs-dropdown.js cs-dropdown.css                       themed custom-select
-│   ├── vdlu.js vdlu.css vdlu-i18n/                          VDLU self-update widget
-│   ├── lang/en.js + <code>.json    22-language strings
+│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   # 共享的 WebUI shell（主题、缩放、字体）
+│   ├── cs-dropdown.js cs-dropdown.css                       # 带主题的 custom-select
+│   ├── vdlu.js vdlu.css vdlu-i18n/                          # VDLU 自我更新小部件
+│   ├── lang/en.js + <code>.json    # 22 种语言的字符串
 │   └── assets/logo-icon.svg
-├── bin/<abi>/                  jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [built by CI, 4 ABIs]
-└── vdlu/                       vendored VDLiveUpdate engine (update.sh, vdlu-verify, verify/<abi>, keyring)
-docs/                           these guides (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
+├── bin/<abi>/                  # jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [由 CI 构建，4 个 ABI]
+└── vdlu/                       # 随包的 VDLiveUpdate 引擎（update.sh, vdlu-verify, verify/<abi>, keyring）
+docs/                           # 这些指南（AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE）
 .github/
-├── workflows/                  VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
-└── scripts/                    build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, vdlu-pack
-README.md + README.<code>.md    22 languages
+├── workflows/                  # VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
+└── scripts/                    # build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack
+README.md + README.<code>.md    # 22 种语言
 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 ```
 
@@ -70,10 +70,10 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 ## 文档
 
-- [USER-GUIDE](USER-GUIDE.md), 安装、各种模式、选项、故障排除。
-- [ARCHITECTURE](ARCHITECTURE.md), WebUI、helper 和 worker 如何协同。
-- [BINARIES](BINARIES.md), 捆绑的二进制文件、来源与审计。
-- [AI-AGENTS](AI-AGENTS.md), 无界面的 JSON 契约。
+- [USER-GUIDE](USER-GUIDE.md)，安装、各种模式、选项、故障排除。
+- [ARCHITECTURE](ARCHITECTURE.md)，WebUI、helper 和 worker 如何协同。
+- [BINARIES](BINARIES.md)，捆绑的二进制文件、来源与审计。
+- [AI-AGENTS](AI-AGENTS.md)，无界面的 JSON 契约。
 
 <!-- doc-footer -->
 

@@ -34,7 +34,7 @@
 - Rien d'opaque n'est livré. Chaque binaire intégré est récupéré au **moment de la compilation depuis son
   upstream officiel**, jamais extrait d'un appareil, et chaque fichier porte un sha256 pour que la charge
   puisse être reproduite.
-- Les binaires sont intégrés pour les **quatre ABI** (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) ;
+- Les binaires sont intégrés pour les **quatre ABI** (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) ,
   l'installateur de flash les élague vers la seule de l'appareil.
 - Ils s'exécutent de façon autonome : la fermeture de bibliothèques partagées de chaque binaire est
   livrée à côté et le moteur règle `LD_LIBRARY_PATH` sur le `lib/` intégré, il n'y a donc aucune

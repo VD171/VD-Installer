@@ -30,32 +30,32 @@
 # ساختار فایل‌ها
 
 ```
-module/                         flashable module root (module.prop at the top of the zip)
-├── module.prop                 id/name/version/author/updateJson
-├── customize.sh                flash hook: per-ABI prune, .sha256 gate, config seed, reboot-free activation
-├── service.sh                  boot: VDLU flashless-update check (detached, no-op without a feed)
-├── uninstall.sh                cleanup of transient state (keeps config)
-├── update.json                 version + zipUrl for the in-app updater
-├── META-INF/.../update-binary  Magisk/KernelSU installer stub
-├── .vd/sha256-gate.sh          vendored flash-time integrity gate (aborts on mismatch)
+module/                         # ریشهٔ ماژول قابل فلش (module.prop در بالای zip)
+├── module.prop                 # id/name/version/author/updateJson
+├── customize.sh                # قلاب فلش: هرس برای هر ABI، بررسی .sha256، مقداردهی اولیهٔ پیکربندی، فعال‌سازی بدون راه‌اندازی مجدد
+├── service.sh                  # بوت: بررسی به‌روزرسانی VDLU بدون فلش (جداشده، بدون feed بی‌اثر)
+├── uninstall.sh                # پاک‌سازی وضعیت گذرا (پیکربندی را نگه می‌دارد)
+├── update.json                 # نسخه + zipUrl برای به‌روزرسان درون‌برنامه‌ای
+├── META-INF/.../update-binary  # استاب نصب‌کنندهٔ KernelSU/APatch/Magisk
+├── .vd/sha256-gate.sh          # بررسی یکپارچگی همراه، هنگام فلش (در صورت عدم تطابق لغو می‌کند)
 ├── scripts/
-│   ├── common.sh               shared library: ABI/PATH, pm/dumpsys/fw wrappers, JSON+jq, ABX xml_edit
-│   ├── helper.sh               WebUI JSON contract (verbs; long ops detach + opid)
-│   └── worker.sh               detached install engine (4 modes, verifier toggle, install-source spoof, session API)
-├── webroot/                    the WebUI
+│   ├── common.sh               # کتابخانهٔ مشترک: ABI/PATH، پوشش‌دهنده‌های pm/dumpsys/fw، JSON+jq، ABX xml_edit
+│   ├── helper.sh               # قرارداد JSON مربوط به WebUI (فعل‌ها، عملیات طولانی جدا می‌شوند + opid)
+│   └── worker.sh               # موتور نصب جداشده (4 حالت، کلید بررسی‌کننده، جعل منبع نصب، session API)
+├── webroot/                    # خود WebUI
 │   ├── index.html scripts.js styles.css config.json i18n.js
-│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   shared WebUI shell (theme, scale, fonts)
-│   ├── cs-dropdown.js cs-dropdown.css                       themed custom-select
-│   ├── vdlu.js vdlu.css vdlu-i18n/                          VDLU self-update widget
-│   ├── lang/en.js + <code>.json    22-language strings
+│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   # shell مشترک WebUI (پوسته، مقیاس، فونت‌ها)
+│   ├── cs-dropdown.js cs-dropdown.css                       # custom-select هماهنگ با پوسته
+│   ├── vdlu.js vdlu.css vdlu-i18n/                          # ویجت خودبه‌روزرسانی VDLU
+│   ├── lang/en.js + <code>.json    # رشته‌های 22 زبان
 │   └── assets/logo-icon.svg
-├── bin/<abi>/                  jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [built by CI, 4 ABIs]
-└── vdlu/                       vendored VDLiveUpdate engine (update.sh, vdlu-verify, verify/<abi>, keyring)
-docs/                           these guides (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
+├── bin/<abi>/                  # jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [ساخته‌شده توسط CI، 4 ABI]
+└── vdlu/                       # موتور VDLiveUpdate همراه‌شده (update.sh, vdlu-verify, verify/<abi>, keyring)
+docs/                           # این راهنماها (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
 .github/
-├── workflows/                  VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
-└── scripts/                    build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, vdlu-pack
-README.md + README.<code>.md    22 languages
+├── workflows/                  # VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
+└── scripts/                    # build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack
+README.md + README.<code>.md    # 22 زبان
 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 ```
 
@@ -71,10 +71,10 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 ## مستندات
 
-- [USER-GUIDE](USER-GUIDE.md), نصب، حالت‌ها، گزینه‌ها، عیب‌یابی.
-- [ARCHITECTURE](ARCHITECTURE.md), چگونگی کنار هم قرار گرفتن WebUI، helper و worker.
-- [BINARIES](BINARIES.md), باینری‌های همراه، منشأ و حسابرسی.
-- [AI-AGENTS](AI-AGENTS.md), قرارداد JSON بدون رابط.
+- [USER-GUIDE](USER-GUIDE.md)، نصب، حالت‌ها، گزینه‌ها، عیب‌یابی.
+- [ARCHITECTURE](ARCHITECTURE.md)، چگونگی کنار هم قرار گرفتن WebUI، helper و worker.
+- [BINARIES](BINARIES.md)، باینری‌های همراه، منشأ و حسابرسی.
+- [AI-AGENTS](AI-AGENTS.md)، قرارداد JSON بدون رابط.
 
 <!-- doc-footer -->
 

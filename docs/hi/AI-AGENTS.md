@@ -48,7 +48,7 @@ WebUI को स्क्रैप न करें, इस अनुबंध �
 | `config-get` | - | config ऑब्जेक्ट |
 | `config-set` | मर्ज करने के लिए कोई भी config कुंजियाँ | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}` (अलग किया गया) |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}` (अलग किया गया) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (अलग किया गया) |
 | `progress` | opid स्ट्रिंग का base64 (JSON नहीं) | लाइव प्रगति ऑब्जेक्ट, समाप्त होने पर `done:true` |
 | `cancel` | opid स्ट्रिंग का base64 | `{cancelled}` |

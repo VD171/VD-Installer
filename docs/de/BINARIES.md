@@ -65,7 +65,7 @@ ABI-Reduzierung auf dem Gerät, sodass die Prüfkette mit dem Modul selbst ausge
 2. Beziehe jede fixierte Quelle erneut von der URL, die sie aufzeichnet.
 3. Extrahiere und vergleiche die sha256 jeder Datei mit dem Manifest.
 
-Das flashbare Zip trägt zusätzlich einen `.sha256`-Begleiter neben jeder ausgelieferten Datei;
+Das flashbare Zip trägt zusätzlich einen `.sha256`-Begleiter neben jeder ausgelieferten Datei,
 `customize.sh` prüft sie zur Flash-Zeit und **bricht ab** bei jeder Abweichung (ein beschädigtes oder
 abgeschnittenes Zip).
 

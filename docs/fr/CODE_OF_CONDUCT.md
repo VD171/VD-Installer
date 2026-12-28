@@ -31,15 +31,15 @@
 
 Ce projet suit l'esprit du [Contributor Covenant](https://www.contributor-covenant.org/).
 
-Soyez respectueux et constructif. Le harcelement, les attaques personnelles et la discrimination ne sont pas
-les bienvenus. Concentrez-vous sur le travail, presumez la bonne foi et aidez les nouveaux venus, humains
+Soyez respectueux et constructif. Le harcèlement, les attaques personnelles et la discrimination ne sont pas
+les bienvenus. Concentrez-vous sur le travail, présumez la bonne foi et aidez les nouveaux venus, humains
 comme agents IA.
 
-Signalez tout comportement inacceptable en prive au mainteneur (voir [SECURITY.md](SECURITY.md) pour le contact).
+Signalez tout comportement inacceptable en privé au mainteneur (voir [SECURITY.md](SECURITY.md) pour le contact).
 
 Les mainteneurs peuvent supprimer, modifier ou rejeter les contributions et commentaires qui enfreignent ce
-code, et peuvent bannir temporairement ou definitivement tout contributeur pour un comportement qu'ils
-jugent inapproprie.
+code, et peuvent bannir temporairement ou définitivement tout contributeur pour un comportement qu'ils
+jugent inapproprié.
 
 <!-- doc-footer -->
 

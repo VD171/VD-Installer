@@ -30,32 +30,32 @@
 # फ़ाइल संरचना
 
 ```
-module/                         flashable module root (module.prop at the top of the zip)
-├── module.prop                 id/name/version/author/updateJson
-├── customize.sh                flash hook: per-ABI prune, .sha256 gate, config seed, reboot-free activation
-├── service.sh                  boot: VDLU flashless-update check (detached, no-op without a feed)
-├── uninstall.sh                cleanup of transient state (keeps config)
-├── update.json                 version + zipUrl for the in-app updater
-├── META-INF/.../update-binary  Magisk/KernelSU installer stub
-├── .vd/sha256-gate.sh          vendored flash-time integrity gate (aborts on mismatch)
+module/                         # फ़्लैश करने योग्य मॉड्यूल का रूट (zip के शीर्ष पर module.prop)
+├── module.prop                 # id/name/version/author/updateJson
+├── customize.sh                # फ़्लैश हुक: प्रति-ABI छंटाई, .sha256 गेट, कॉन्फ़िग सीड, बिना रीबूट सक्रियण
+├── service.sh                  # बूट: VDLU फ़्लैशलेस-अपडेट जाँच (अलग किया गया, feed के बिना निष्क्रिय)
+├── uninstall.sh                # क्षणिक स्थिति की सफ़ाई (कॉन्फ़िग रखता है)
+├── update.json                 # इन-ऐप अपडेटर के लिए संस्करण + zipUrl
+├── META-INF/.../update-binary  # KernelSU/APatch/Magisk इंस्टॉलर स्टब
+├── .vd/sha256-gate.sh          # बंडल किया गया फ़्लैश-टाइम इंटीग्रिटी गेट (बेमेल होने पर रद्द कर देता है)
 ├── scripts/
-│   ├── common.sh               shared library: ABI/PATH, pm/dumpsys/fw wrappers, JSON+jq, ABX xml_edit
-│   ├── helper.sh               WebUI JSON contract (verbs; long ops detach + opid)
-│   └── worker.sh               detached install engine (4 modes, verifier toggle, install-source spoof, session API)
-├── webroot/                    the WebUI
+│   ├── common.sh               # साझा लाइब्रेरी: ABI/PATH, pm/dumpsys/fw रैपर, JSON+jq, ABX xml_edit
+│   ├── helper.sh               # WebUI JSON अनुबंध (verbs, लंबे ऑपरेशन अलग हो जाते हैं + opid)
+│   └── worker.sh               # अलग किया गया इंस्टॉल इंजन (4 मोड, वेरिफ़ायर टॉगल, इंस्टॉल स्रोत स्पूफ़, session API)
+├── webroot/                    # WebUI
 │   ├── index.html scripts.js styles.css config.json i18n.js
-│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   shared WebUI shell (theme, scale, fonts)
-│   ├── cs-dropdown.js cs-dropdown.css                       themed custom-select
-│   ├── vdlu.js vdlu.css vdlu-i18n/                          VDLU self-update widget
-│   ├── lang/en.js + <code>.json    22-language strings
+│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   # साझा WebUI shell (थीम, स्केल, फ़ॉन्ट)
+│   ├── cs-dropdown.js cs-dropdown.css                       # थीम वाला custom-select
+│   ├── vdlu.js vdlu.css vdlu-i18n/                          # VDLU सेल्फ़-अपडेट विजेट
+│   ├── lang/en.js + <code>.json    # 22 भाषाओं की स्ट्रिंग्स
 │   └── assets/logo-icon.svg
-├── bin/<abi>/                  jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [built by CI, 4 ABIs]
-└── vdlu/                       vendored VDLiveUpdate engine (update.sh, vdlu-verify, verify/<abi>, keyring)
-docs/                           these guides (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
+├── bin/<abi>/                  # jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [CI द्वारा निर्मित, 4 ABI]
+└── vdlu/                       # बंडल किया गया VDLiveUpdate इंजन (update.sh, vdlu-verify, verify/<abi>, keyring)
+docs/                           # ये गाइड (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
 .github/
-├── workflows/                  VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
-└── scripts/                    build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, vdlu-pack
-README.md + README.<code>.md    22 languages
+├── workflows/                  # VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
+└── scripts/                    # build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack
+README.md + README.<code>.md    # 22 भाषाएँ
 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 ```
 

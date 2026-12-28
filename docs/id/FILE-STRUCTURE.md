@@ -30,32 +30,32 @@
 # Struktur berkas
 
 ```
-module/                         flashable module root (module.prop at the top of the zip)
-├── module.prop                 id/name/version/author/updateJson
-├── customize.sh                flash hook: per-ABI prune, .sha256 gate, config seed, reboot-free activation
-├── service.sh                  boot: VDLU flashless-update check (detached, no-op without a feed)
-├── uninstall.sh                cleanup of transient state (keeps config)
-├── update.json                 version + zipUrl for the in-app updater
-├── META-INF/.../update-binary  Magisk/KernelSU installer stub
-├── .vd/sha256-gate.sh          vendored flash-time integrity gate (aborts on mismatch)
+module/                         # root modul yang bisa di-flash (module.prop di root zip)
+├── module.prop                 # id/name/version/author/updateJson
+├── customize.sh                # hook flash: pemangkasan per-ABI, gerbang .sha256, seed config, aktivasi tanpa reboot
+├── service.sh                  # boot: pemeriksaan pembaruan flashless VDLU (terlepas, no-op tanpa feed)
+├── uninstall.sh                # pembersihan status sementara (config dipertahankan)
+├── update.json                 # versi + zipUrl untuk pembaru dalam aplikasi
+├── META-INF/.../update-binary  # stub pemasang KernelSU/APatch/Magisk
+├── .vd/sha256-gate.sh          # gerbang integritas saat flash yang disertakan (membatalkan jika tidak cocok)
 ├── scripts/
-│   ├── common.sh               shared library: ABI/PATH, pm/dumpsys/fw wrappers, JSON+jq, ABX xml_edit
-│   ├── helper.sh               WebUI JSON contract (verbs; long ops detach + opid)
-│   └── worker.sh               detached install engine (4 modes, verifier toggle, install-source spoof, session API)
-├── webroot/                    the WebUI
+│   ├── common.sh               # pustaka bersama: ABI/PATH, pembungkus pm/dumpsys/fw, JSON+jq, xml_edit ABX
+│   ├── helper.sh               # kontrak JSON WebUI (verb, operasi panjang terlepas + opid)
+│   └── worker.sh               # mesin pemasangan terlepas (4 mode, sakelar verifikator, pemalsuan sumber pemasangan, API sesi)
+├── webroot/                    # WebUI
 │   ├── index.html scripts.js styles.css config.json i18n.js
-│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   shared WebUI shell (theme, scale, fonts)
-│   ├── cs-dropdown.js cs-dropdown.css                       themed custom-select
-│   ├── vdlu.js vdlu.css vdlu-i18n/                          VDLU self-update widget
-│   ├── lang/en.js + <code>.json    22-language strings
+│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   # shell WebUI bersama (tema, skala, font)
+│   ├── cs-dropdown.js cs-dropdown.css                       # custom-select bertema
+│   ├── vdlu.js vdlu.css vdlu-i18n/                          # widget pembaruan mandiri VDLU
+│   ├── lang/en.js + <code>.json    # string untuk 22 bahasa
 │   └── assets/logo-icon.svg
-├── bin/<abi>/                  jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [built by CI, 4 ABIs]
-└── vdlu/                       vendored VDLiveUpdate engine (update.sh, vdlu-verify, verify/<abi>, keyring)
-docs/                           these guides (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
+├── bin/<abi>/                  # jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [dibangun oleh CI, 4 ABI]
+└── vdlu/                       # mesin VDLiveUpdate yang disertakan (update.sh, vdlu-verify, verify/<abi>, keyring)
+docs/                           # panduan ini (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
 .github/
-├── workflows/                  VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
-└── scripts/                    build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, vdlu-pack
-README.md + README.<code>.md    22 languages
+├── workflows/                  # VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
+└── scripts/                    # build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack
+README.md + README.<code>.md    # 22 bahasa
 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 ```
 

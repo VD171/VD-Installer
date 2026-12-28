@@ -38,7 +38,7 @@ Protect doğrulayıcısını kapatmak bir kötü amaçlı yazılım taramasını
 ## Ne yapar ve ne yapmaz
 
 - Paket doğrulayıcısını varsayılan olarak tam olarak önceki durumuna geri yükler (hiç olmayan yerde bir
-  `0`/`1` bırakmak başlı başına bir ipucudur, bu yüzden tekrar silinir).
+  `0`/`1` bırakmak başlı başına ele veren bir işarettir, bu yüzden tekrar silinir).
 - HMA-OSS kurulumunuza asla dokunmaz, uygulamaları gizlemek sizin uygulayacağınız bir öneridir.
 - `packages.xml` yükleme kaynağı düzenlemesi ABX-farkındadır, herhangi bir değişiklikten önce canlı dosyayı
   bayt düzeyinde yedekler, doğrulamak için round-trip yapar ve herhangi bir hatada canlı dosyayı dokunulmadan bırakır.

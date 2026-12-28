@@ -73,14 +73,13 @@ como root, sem o prompt de "conceder su" e sem terminal.
 - **Sem a parede de verificação:** um botão de 3 estados para o verificador de pacotes do Play
   Protect: manter como estava (desligado só durante a instalação, restaurado exatamente), sempre
   ligado, ou sempre desligado.
-- **Honesto sobre a Developer Verification:** uma instalação root já é isenta da Android Developer
-  Verification de 2026, o botão é best-effort e diz isso, nunca um interruptor falso.
+- **Honesto sobre a Verificação de Desenvolvedor:** uma instalação root já é isenta da Verificação de Desenvolvedor de 2026 do Android, o botão é best-effort e diz isso, nunca um interruptor falso.
 - **Nada de "sideloaded":** opcionalmente apresenta a fonte de instalação como a Play Store, tanto o
   instalador (na hora da instalação) quanto o iniciador (via uma edição do `packages.xml` ciente de ABX).
 - **Instale como app de sistema:** opcionalmente monta um app em um overlay system ou priv-app
   systemless (com uma allowlist de permissões privilegiadas gerada), em vez de uma instalação de usuário normal.
 - **Conserte também um app já instalado:** falsifica a fonte de instalação de um app que você já tem,
-  ou o restaura a partir de um snapshot salvo.
+  ou a restaura a partir de um snapshot salvo.
 - **Destacado e retomável:** instalações rodam como processo root destacado, fechar a WebUI nunca as
   interrompe, e a UI reata pelo id da operação.
 - **Você no controle:** pacotes de teste, conceder todas as permissões de runtime, usuário
@@ -108,7 +107,7 @@ uma instalação desliga um scan de malware, então instale só APKs em que voc�
 a segurança do aparelho em silêncio: o verificador é restaurado ao seu exato estado anterior por padrão, e
 ele nunca mexe na sua configuração do HMA-OSS. Reporte problemas conforme o [SECURITY.md](SECURITY.md).
 
-## Build
+## Compilação
 
 Sempre release, nunca debug. O `.github/scripts/build_bin.sh` busca o `jq` no repositório apt do Termux
 (com o fechamento de bibliotecas compartilhadas) e os conversores standalone `abx2xml` / `xml2abx`, para
@@ -119,12 +118,12 @@ os companheiros `.sha256`, preenche o `update.json` e publica como `github-actio
 
 O VD Installer traz o engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (incorporado em `module/vdlu/`): o módulo se atualiza baixando apenas os
 arquivos que mudaram (blobs endereçados por conteúdo + um `manifest.json` assinado), em vez de rebaixar o
-`.zip` inteiro. Perfil **reforçado**: a assinatura ed25519 é obrigatória e os downgrades são bloqueados, o
+`.zip` inteiro. Perfil **Hardened**: a assinatura ed25519 é obrigatória e os downgrades são bloqueados, o
 `.zip` completo continua válido como alternativa.
 
 - **Somente LIVE** (sem reinício): as atualizações se aplicam no próximo boot via `service.sh`, em segundo plano, sem efeito quando nenhum feed está acessível.
 - **Estado** em `/data/adb/vdinstaller/vdlu/`, fora do módulo, para sobreviver a um reflash.
-- **WebUI:** um painel **Atualizações** com um toast de progresso e cancelamento, a atualização automática é opcional.
+- **WebUI:** um painel **Atualizações** com um toast de progresso e cancelamento, a atualização automática vem ligada e pode ser desligada ali.
 
 ## Documentação
 
@@ -133,7 +132,7 @@ Os guias ficam em [docs/](docs/) e espelham para o wiki do GitHub. Veja
 
 ## Veja também
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: spoofing global de fingerprint e Play Integrity do aparelho, por aparelho inteiro com escopo por app e uma WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: spoofing global do fingerprint do aparelho, no aparelho inteiro com escopo por app e uma WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: backup e restauração completos de apps e dados como root, tudo por uma WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: um daemon SSH independente com root (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: seus serviços Google (RCS, Wallet, atestações do Play Integrity), lidos no seu aparelho via root.
@@ -166,7 +165,7 @@ uma versão modificada, mesmo como serviço, e você deve oferecer o código-fon
 Android, KernelSU, APatch, Magisk, Google Play e Play Protect pertencem aos seus respectivos donos. Este
 projeto é independente e não é afiliado nem endossado por eles.
 
-## Tags
+## Etiquetas
 
 `android` `root` `kernelsu` `magisk` `apatch` `webui` `apk-installer` `sideload` `split-apk` `xapk` `vdinstaller`
 

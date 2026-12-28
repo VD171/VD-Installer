@@ -70,22 +70,22 @@ güncellemeler boyunca korunur.
 
 Dört sekme:
 
-- **Install**, bir mod seçin, APK veya klasörü seçin, kurun, ilerlemeyi canlı izleyin.
-- **Options**, kurulum kaynağı, Play Protect doğrulayıcı anahtarı, kurulum bayrakları ve görünüm denetimleri (tema ve arayüz ölçeği). Her şey
+- **Yükle**, bir mod seçin, APK veya klasörü seçin, kurun, ilerlemeyi canlı izleyin.
+- **Seçenekler**, kurulum kaynağı, Play Protect doğrulayıcı anahtarı, kurulum bayrakları ve görünüm denetimleri (tema ve arayüz ölçeği). Her şey
   otomatik olarak kaydedilir.
-- **Updates**, modülün kendi güncellemelerini denetleyip uygular, yeniden başlatma beklediğinde bir afişle.
-- **About**, sürüm, ne yaptığı, gereksinimler, bağlantılar ve lisans.
+- **Güncellemeler**, modülün kendi güncellemelerini denetler ve uygular, bekleyen bir yeniden başlatma varsa bir bildirim şeridi gösterir.
+- **Hakkında**, sürüm, ne yaptığı, gereksinimler, bağlantılar ve lisans.
 
 ## 5. APK kurma
 
-Modu **Install** sekmesinde siz seçersiniz, VDInstaller asla tahmin etmez.
+Modu **Yükle** sekmesinde siz seçersiniz, VDInstaller asla tahmin etmez.
 
 | Mod | Siz verirsiniz | Ne olur |
 |---|---|---|
 | **Tek APK** | bir `.apk` dosyası | tek kurulum oturumu, tek uygulama. |
 | **APK klasörü** (toplu) | bağımsız `.apk` dosyalarından oluşan bir klasör | her APK kendi başına, birbiri ardına kurulur, kısmi bir toplu işlem hangilerinin başarısız olduğunu ve nedenini bildirir. |
-| **Bölünmüş arşiv** | bir `.xapk` / `.apkm` / `.apks` / `.zip` | çıkarılır, ardından `base.apk` + bölümler tek bir oturumda tek uygulama olarak kurulur (varsa XAPK OBB de yerleştirilir). |
-| **Bölüm klasörü** | tek bir uygulamanın dağınık bölünmüş `.apk` dosyalarını içeren bir klasör | bölümler tek bir oturumda tek uygulama olarak kurulur. |
+| **Split arşivi** | bir `.xapk` / `.apkm` / `.apks` / `.zip` | çıkarılır, ardından `base.apk` + bölümler tek bir oturumda tek uygulama olarak kurulur (varsa XAPK OBB de yerleştirilir). |
+| **Split klasörü** | tek bir uygulamanın dağınık bölünmüş `.apk` dosyalarını içeren bir klasör | bölümler tek bir oturumda tek uygulama olarak kurulur. |
 
 "Bölünmüş" bir uygulama, bir tabana artı yoğunluk başına / ABI başına / dil başına yapılandırma
 APK'lerine ayrılmış bir APK'dir, bunlar bir oturumda **birlikte** kurulmalıdır ve bölme modları bunu
@@ -93,16 +93,16 @@ sizin için yapar.
 
 ### 5.1 Gözat iletişim kutusu
 
-**Browse**, bir yoldaki klasörleri ve kurulabilir dosyaları listeleyen bir dosya seçici açar:
+**Gözat**, bir yoldaki klasörleri ve kurulabilir dosyaları listeleyen bir dosya seçici açar:
 
-- İçine girmek için bir **klasöre** dokunun, **Up** üst klasöre gider.
-- Bir dosya modunda (Tek APK / Bölünmüş arşiv), seçmek için bir **dosyaya** dokunun.
-- Bir klasör modunda (APK klasörü / Bölüm klasörü), klasörün içine gidin ve **Use this folder**'a
+- İçine girmek için bir **klasöre** dokunun, **Yukarı** üst klasöre gider.
+- Bir dosya modunda (Tek APK / Split arşivi), seçmek için bir **dosyaya** dokunun.
+- Bir klasör modunda (APK klasörü / Split klasörü), klasörün içine gidin ve **Bu klasörü kullan**'a
   dokunun.
 
 ### 5.2 İlerleme, iptal, sürdürme
 
-Kurulumlar **ayrılmış bir root işlemi** olarak çalışır. Bir ilerleme kartı aşamayı gösterir, **Cancel**
+Kurulumlar **ayrılmış bir root işlemi** olarak çalışır. Bir ilerleme kartı aşamayı gösterir, **İptal**
 onu durdurur. Kurulumun ortasında WebUI'yi kapatırsanız kurulum devam eder ve arayüz yeniden
 açtığınızda işlem kimliğine göre yeniden bağlanır.
 
@@ -115,18 +115,18 @@ Buradaki her şey otomatik olarak kaydedilir ve bir sonraki kuruluma uygulanır.
 Yeni sideload edilmiş bir uygulama, onu okuyan her uygulamaya (ve belgelendirmeye) sideload edildiğini
 bildirir. VDInstaller bunun yerine kaynağı Play Store olarak gösterebilir.
 
-- **Play Store'u kurucu olarak göster** (varsayılan açık), `pm install-create -i com.android.vending`
+- **Yükleyici olarak Play Store'u göster** (varsayılan açık), `pm install-create -i com.android.vending`
   aracılığıyla `installerPackageName` ayarlar. Hemen uygulanır.
 - **Başlatıcıyı da taklit et** (varsayılan açık), `/data/system/packages.xml` dosyasını düzenleyerek
   `installInitiator` ve `packageSource` ayarlar. Bu **ABX-farkındadır** (çöz -> düzenle -> yeniden
   kodla, byte düzeyinde tam bir yedek ve atomik bir takasla) ve paket yöneticisi `packages.xml`
   dosyasını önbelleğe aldığı için **bir sonraki yeniden başlatmadan sonra** uygulanır.
-- **Kurulu bir uygulamanın kaynağını taklit et**, zaten kurulu olan bir uygulamanın yalnızca kurulum
+- **Yüklü bir uygulamanın kaynağını taklit et**, zaten kurulu olan bir uygulamanın yalnızca kurulum
   sırasında değil Play'den kurulmuş gibi görünmesini sağlar. Uygulamayı seçin, onaylayın ve
   `packages.xml` içindeki kurucuyu ve başlatıcıyı aynı ABX-farkında şekilde yeniden yazar, **bir sonraki
   yeniden başlatmadan sonra** uygulanır. Bir mağaza kurucusu, ele veren bir işaret olacağından bir sistem
   uygulamasında reddedilir.
-- **Özgün kurulum kaynağını geri yükle**, bir yedek geçmişini inceler ve seçilen bir noktayı geri yükler.
+- **Özgün yükleme kaynağını geri yükle**, bir yedek geçmişini inceler ve seçilen bir noktayı geri yükler.
   Önce mevcut `packages.xml` anlık görüntüsü alınır, böylece her değişiklik geri alınabilir. Bir sonraki
   yeniden başlatmadan sonra uygulanır.
 
@@ -139,21 +139,21 @@ Sideload edilmiş bir kurulum, Play Protect'in paket doğrulayıcısı tarafınd
   durumuna geri yüklenir (açık bir değer yoksa yeniden silinir, çünkü hiçbir değer olmayan yerde bir
   `0`/`1` kendisi bir stealth cihazında ele veren bir işarettir).
 - **Her zaman açık**, zorla aç ve tut.
-- **Her zaman kapalı**, zorla kapat ve tut. WebUI uyarır: kapalı bırakmak bir stealth ipucudur ve her
+- **Her zaman kapalı**, zorla kapat ve tut. WebUI uyarır: kapalı bırakmak gizliliği ele veren bir işarettir ve her
   kurulum için bir kötü amaçlı yazılım taramasını devre dışı bırakır.
 
 Önceki bir çalıştırma veya başka bir araç geride artık bir doğrulayıcı ayarı bıraktıysa, görünüm bunu
 işaretler ve tek dokunuşla **Varsayılana geri yükle** sunar. Bu sizin seçiminizdir ve asla otomatik
 değildir.
 
-### 6.3 Developer Verification
+### 6.3 Geliştirici Doğrulaması (Developer Verification)
 
 Android'in 2026 Developer Verification özelliği, sertifikalı cihazlarda kayıtlı olmayan
 geliştiricilerden uygulama kurmayı engeller, ancak bu Play Protect tarafından değil **ayrı bir hizmet**
 tarafından uygulanır ve bir **root kurulumu zaten muaftır** (ADB kurulumlarının aldığı muafiyetin
 aynısı). VDInstaller APK'lerinizi yine de kurar, bu yüzden bu anahtar **elinden gelenin en iyisini
-yapan ve dürüsttür**: gerçek bir düğme yalnızca varsa uygular ve hiçbir şey yapmayan bir anahtarı
-çevirdiğini asla iddia etmez.
+yapan ve dürüsttür**: gerçek bir ayarı yalnızca varsa uygular ve hiçbir şey yapmayan bir anahtarı
+çevirdiğini asla iddia etmez. Yukarıdaki doğrulayıcıyla aynı üç seçeneği sunar (Olduğu gibi bırak / Her zaman açık / Her zaman kapalı). Gerçek bir ayarın bulunmadığı yerde bu seçim hiçbir şey yapmaz ve WebUI bunu söyler.
 
 ### 6.4 Kurulum bayrakları
 
@@ -180,7 +180,7 @@ başlatıcı) temizlenir, böylece mağazadan kurulmuş gibi görünmez, bir son
 uygulanır. Bağlama systemless ve geri alınabilirdir: destekleyen bir yöneticide veya bir sonraki yeniden
 başlatmadan sonra etkinleşir ve bağlantısı kaldırılabilir.
 
-Bir **Doğrula** eylemi her bağlamayı denetler, SELinux bağlamını, kurulum kaynağının tüm kullanıcılar
+Bir **Bağlamaları doğrula** eylemi her bağlamayı denetler, SELinux bağlamını, kurulum kaynağının tüm kullanıcılar
 için yok olduğunu ve ayrıcalıklı bir uygulamanın izin listesini taşıdığını doğrular, böylece her bağlı
 uygulamanın sistem uygulaması deseni içinde kaldığını görebilirsiniz.
 

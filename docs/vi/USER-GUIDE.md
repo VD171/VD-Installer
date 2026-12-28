@@ -70,40 +70,40 @@ Khi flash, trình cài đặt chỉ giữ lại ABI của thiết bị bạn và
 
 Bốn thẻ:
 
-- **Install**, chọn một chế độ, chọn APK hoặc thư mục, cài đặt, theo dõi tiến trình trực tiếp.
-- **Options**, nguồn cài đặt, công tắc trình xác minh của Play Protect, các cờ cài đặt, và các điều khiển diện mạo (giao diện và tỷ lệ giao diện). Mọi thứ
+- **Cài đặt**, chọn một chế độ, chọn APK hoặc thư mục, cài đặt, theo dõi tiến trình trực tiếp.
+- **Tùy chọn**, nguồn cài đặt, công tắc trình xác minh của Play Protect, các cờ cài đặt, và các điều khiển diện mạo (giao diện và tỷ lệ giao diện). Mọi thứ
   được lưu tự động.
-- **Updates**, kiểm tra và áp dụng các bản cập nhật của chính mô-đun, kèm một biểu ngữ khi có một lần khởi động lại đang chờ.
-- **About**, phiên bản, nó làm gì, yêu cầu, liên kết và giấy phép.
+- **Cập nhật**, kiểm tra và áp dụng các bản cập nhật của chính mô-đun, kèm biểu ngữ khi đang chờ khởi động lại.
+- **Giới thiệu**, phiên bản, nó làm gì, yêu cầu, liên kết và giấy phép.
 
 ## 5. Cài đặt APK
 
-Bạn chọn chế độ trên thẻ **Install**, VDInstaller không bao giờ đoán.
+Bạn chọn chế độ trên thẻ **Cài đặt**, VDInstaller không bao giờ đoán.
 
 | Chế độ | Bạn cung cấp | Điều gì xảy ra |
 |---|---|---|
-| **Single APK** | một tập tin `.apk` | một phiên cài đặt, một ứng dụng. |
-| **Folder of APKs** (hàng loạt) | một thư mục chứa các tập tin `.apk` độc lập | mỗi APK được cài đặt riêng, lần lượt từng cái, một lô cài đặt một phần sẽ báo cáo cái nào thất bại và vì sao. |
-| **Split archive** | một `.xapk` / `.apkm` / `.apks` / `.zip` | được giải nén, sau đó `base.apk` + các split được cài làm một ứng dụng trong một phiên duy nhất (OBB của XAPK cũng được đặt vào, khi có). |
-| **Split folder** | một thư mục chứa các tập tin split `.apk` rời rạc của một ứng dụng | các split được cài làm một ứng dụng trong một phiên duy nhất. |
+| **APK đơn lẻ** | một tập tin `.apk` | một phiên cài đặt, một ứng dụng. |
+| **Thư mục các APK** (hàng loạt) | một thư mục chứa các tập tin `.apk` độc lập | mỗi APK được cài đặt riêng, lần lượt từng cái, một lô cài đặt một phần sẽ báo cáo cái nào thất bại và vì sao. |
+| **Archive chia nhỏ** | một `.xapk` / `.apkm` / `.apks` / `.zip` | được giải nén, sau đó `base.apk` + các split được cài làm một ứng dụng trong một phiên duy nhất (OBB của XAPK cũng được đặt vào, khi có). |
+| **Thư mục split** | một thư mục chứa các tập tin split `.apk` rời rạc của một ứng dụng | các split được cài làm một ứng dụng trong một phiên duy nhất. |
 
 Một ứng dụng "split" là một APK được chia thành một bản base cộng với các APK cấu hình theo từng mật độ
 / từng ABI / từng ngôn ngữ, chúng phải được cài đặt **cùng nhau** trong một phiên, điều mà các chế độ
 Split làm thay cho bạn.
 
-### 5.1 Hộp thoại Browse
+### 5.1 Hộp thoại Duyệt
 
-**Browse** mở trình chọn tập tin, liệt kê các thư mục và các tập tin có thể cài đặt tại một đường dẫn:
+**Duyệt** mở trình chọn tập tin, liệt kê các thư mục và các tập tin có thể cài đặt tại một đường dẫn:
 
-- Chạm vào một **thư mục** để đi vào trong đó, **Up** quay về thư mục cha.
-- Trong chế độ tập tin (Single APK / Split archive), chạm vào một **tập tin** để chọn nó.
-- Trong chế độ thư mục (Folder of APKs / Split folder), điều hướng vào thư mục rồi chạm
-  **Use this folder**.
+- Chạm vào một **thư mục** để đi vào trong đó, **Lên** quay về thư mục cha.
+- Trong chế độ tập tin (APK đơn lẻ / Archive chia nhỏ), chạm vào một **tập tin** để chọn nó.
+- Trong chế độ thư mục (Thư mục các APK / Thư mục split), điều hướng vào thư mục rồi chạm
+  **Dùng thư mục này**.
 
 ### 5.2 Tiến trình, hủy, tiếp tục
 
-Các lần cài đặt chạy như một **tiến trình root tách rời**. Một thẻ tiến trình hiển thị pha hiện tại;
-**Cancel** dừng nó lại. Nếu bạn đóng WebUI giữa chừng cài đặt, việc cài đặt vẫn tiếp tục và giao diện
+Các lần cài đặt chạy như một **tiến trình root tách rời**. Một thẻ tiến trình hiển thị pha hiện tại,
+**Hủy** dừng nó lại. Nếu bạn đóng WebUI giữa chừng cài đặt, việc cài đặt vẫn tiếp tục và giao diện
 gắn lại theo id thao tác khi bạn mở lại.
 
 ## 6. Tùy chọn
@@ -115,17 +115,17 @@ Mọi thứ ở đây được lưu tự động và áp dụng cho lần cài �
 Một ứng dụng vừa được sideload sẽ thông báo cho mọi ứng dụng đọc nó (và cho chứng thực) rằng nó đã được
 sideload. VDInstaller có thể trình bày nguồn là Play Store thay vào đó.
 
-- **Show the Play Store as installer** (mặc định bật), đặt `installerPackageName` qua
+- **Hiển thị Play Store là trình cài** (mặc định bật), đặt `installerPackageName` qua
   `pm install-create -i com.android.vending`. Áp dụng ngay lập tức.
-- **Also spoof the initiator** (mặc định bật), đặt `installInitiator` và `packageSource` bằng cách
+- **Ngụy trang cả phần khởi tạo** (mặc định bật), đặt `installInitiator` và `packageSource` bằng cách
   chỉnh sửa `/data/system/packages.xml`. Việc này **nhận biết ABX** (giải mã -> chỉnh sửa -> mã hóa
   lại, với một bản sao lưu chính xác từng byte và một lần hoán đổi nguyên tử) và áp dụng **sau lần khởi
   động lại kế tiếp**, vì trình quản lý gói lưu cache `packages.xml`.
-- **Spoof an installed app's source**, làm cho một ứng dụng đã được cài trông như được cài từ Play, không
+- **Ngụy trang nguồn của app đã cài**, làm cho một ứng dụng đã được cài trông như được cài từ Play, không
   chỉ vào lúc cài đặt. Chọn ứng dụng, xác nhận, và nó ghi lại trình cài đặt và trình khởi tạo trong
   `packages.xml` theo cùng cách nhận biết ABX, áp dụng **sau lần khởi động lại kế tiếp**. Một trình cài
   đặt cửa hàng bị từ chối trên ứng dụng hệ thống, vì nó sẽ là một dấu hiệu lộ.
-- **Restore the original install-source**, xem lại lịch sử sao lưu và khôi phục một điểm đã chọn.
+- **Khôi phục nguồn cài gốc**, xem lại lịch sử sao lưu và khôi phục một điểm đã chọn.
   `packages.xml` hiện tại được chụp ảnh (snapshot) trước, nên mọi thay đổi đều có thể đảo ngược. Áp dụng
   sau lần khởi động lại kế tiếp.
 
@@ -134,34 +134,34 @@ sideload. VDInstaller có thể trình bày nguồn là Play Store thay vào đ�
 Một lần cài đặt sideload có thể bị từ chối với `INSTALL_FAILED_VERIFICATION_FAILURE` bởi trình xác minh
 gói của Play Protect. Một công tắc 3 trạng thái:
 
-- **Keep as it was** (mặc định), chỉ tắt cho lần cài đặt, sau đó khôi phục về trạng thái trước đó
+- **Giữ nguyên như cũ** (mặc định), chỉ tắt cho lần cài đặt, sau đó khôi phục về trạng thái trước đó
   **chính xác** (lại bị xóa nếu trước đó không có giá trị rõ ràng, vì một `0`/`1` ở nơi vốn không có gì
   chính nó đã là một dấu hiệu lộ trên thiết bị ẩn danh).
-- **Always on**, buộc bật và giữ nguyên.
-- **Always off**, buộc tắt và giữ nguyên. WebUI cảnh báo: để nó tắt là một dấu hiệu lộ ẩn danh và vô
+- **Luôn bật**, buộc bật và giữ nguyên.
+- **Luôn tắt**, buộc tắt và giữ nguyên. WebUI cảnh báo: để nó tắt là một dấu hiệu lộ stealth và vô
   hiệu hóa việc quét phần mềm độc hại cho mọi lần cài đặt.
 
 Nếu một lần chạy trước đó hoặc một công cụ khác để lại một thiết lập trình xác minh còn sót, chế độ xem
 này đánh dấu nó và cung cấp nút một chạm **Khôi phục về mặc định gốc**. Đó là lựa chọn của bạn và không
 bao giờ tự động.
 
-### 6.3 Developer Verification
+### 6.3 Xác minh nhà phát triển (Developer Verification)
 
 Developer Verification năm 2026 của Android chặn việc cài đặt ứng dụng từ các nhà phát triển chưa đăng
 ký trên các thiết bị được chứng nhận, nhưng nó được thực thi bởi một **dịch vụ riêng**, không phải Play
 Protect, và một lần cài đặt bằng root **đã được miễn** khỏi nó (cùng sự miễn trừ mà các lần cài đặt ADB
 nhận được). VDInstaller cài các APK của bạn bất kể thế nào, nên công tắc này mang tính **cố gắng tối đa
-và trung thực**: nó chỉ áp dụng một nút điều khiển thật sự nếu nút đó tồn tại và không bao giờ giả vờ
-bật một công tắc chẳng làm gì.
+và trung thực**: nó chỉ áp dụng một thiết lập thật sự nếu thiết lập đó tồn tại và không bao giờ giả vờ
+bật một công tắc chẳng làm gì. Nó đưa ra cùng một lựa chọn ba trạng thái như trình xác minh ở trên (Giữ nguyên như cũ / Luôn bật / Luôn tắt). Ở nơi không có thiết lập thật sự, lựa chọn này không làm gì, và WebUI nói rõ điều đó.
 
 ### 6.4 Cờ cài đặt
 
 | Cờ | Tác dụng |
 |---|---|
-| **Grant all runtime permissions** | cấp mọi quyền thời gian chạy khi cài đặt (`-g`). |
-| **Allow test packages** | cài các gói được đánh dấu chỉ dành cho thử nghiệm (`-t`). |
-| **Bypass low target SDK block** | cài các ứng dụng có `targetSdk` rất cũ. |
-| **Target user** | id người dùng Android để cài đặt cho (mặc định `0`). |
+| **Cấp mọi quyền runtime** | cấp mọi quyền thời gian chạy khi cài đặt (`-g`). |
+| **Cho phép gói test** | cài các gói được đánh dấu chỉ dành cho thử nghiệm (`-t`). |
+| **Bỏ qua chặn target SDK thấp** | cài các ứng dụng có `targetSdk` rất cũ. |
+| **Người dùng đích** | id người dùng Android để cài đặt cho (mặc định `0`). |
 
 ### 6.5 Giữ ẩn
 
@@ -179,7 +179,7 @@ phép `privapp-permissions` được tạo ra. Nguồn cài đặt của nó đ�
 tiếp. Việc mount là không cần hệ thống (systemless) và có thể đảo ngược, nó hoạt động trên một trình quản
 lý hỗ trợ hoặc sau lần khởi động lại kế tiếp, và có thể được unmount.
 
-Hành động **Verify** kiểm tra mọi mount, xác nhận ngữ cảnh SELinux, rằng nguồn cài đặt vắng mặt đối với
+Hành động **Xác minh các lần gắn** kiểm tra mọi mount, xác nhận ngữ cảnh SELinux, rằng nguồn cài đặt vắng mặt đối với
 mọi người dùng, và rằng một ứng dụng có đặc quyền mang theo danh sách cho phép của nó, nên bạn có thể thấy
 mỗi ứng dụng được mount vẫn nằm trong mẫu ứng dụng hệ thống.
 
@@ -197,7 +197,7 @@ mọi hành động mà WebUI có thể làm. Xem [AI-AGENTS](AI-AGENTS.md). Hã
 ## 8. Khắc phục sự cố và câu hỏi thường gặp
 
 **Tôi gặp `INSTALL_FAILED_VERIFICATION_FAILURE`.** Đó là trình xác minh gói của Play Protect. Với công
-tắc trình xác minh để ở **Keep as it was** (mặc định), VDInstaller tắt nó cho lần cài đặt rồi khôi
+tắc trình xác minh để ở **Giữ nguyên như cũ** (mặc định), VDInstaller tắt nó cho lần cài đặt rồi khôi
 phục, nên điều đó không xảy ra.
 
 **Tôi đã bật nguồn Play Store nhưng ứng dụng vẫn trông giống được sideload.** Phần trình cài đặt áp dụng

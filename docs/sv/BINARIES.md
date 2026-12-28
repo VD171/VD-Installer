@@ -64,7 +64,7 @@ beskärningen på enheten, så granskningsspåret levereras med själva modulen.
 2. Hämta om varje pinnad källa från den URL den registrerar.
 3. Extrahera och jämför sha256 för varje fil mot manifestet.
 
-Den flashbara zip-filen bär dessutom en `.sha256`-följeslagare bredvid varje levererad fil;
+Den flashbara zip-filen bär dessutom en `.sha256`-följeslagare bredvid varje levererad fil,
 `customize.sh` verifierar dem vid flashtid och **avbryter** vid varje avvikelse (en skadad eller
 trunkerad zip).
 

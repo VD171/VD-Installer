@@ -28,6 +28,15 @@
 
 MODDIR=${0%/*}; MODDIR=${MODDIR%/scripts}
 . "$MODDIR/scripts/common.sh"
+# Folders, APKs and archives of a folder. One stat for all of it: one per file took over a minute with 1700 of them.
+# A name holding a newline cannot be listed, it is skipped.
+dir_json() {
+  find -L "$1" -maxdepth 1 -mindepth 1 ! -name '.*' ! -name '*
+*' -exec stat -L -c '%F/%s/%n' {} + 2>/dev/null | "$JQ" -Rnc '[inputs | split("/") | . as $p | .[-1] as $n
+    | (if $p[0] == "directory" then "dir" elif ($n | test("\\.apk$"; "i")) then "apk"
+       elif ($n | test("\\.(xapk|apkm|apks|zip)$"; "i")) then "archive" else empty end) as $t
+    | {name: $n, type: $t, size: (if $t == "dir" then 0 else ($p[1] | tonumber) end)}]'
+}
 
 VERB="$1"; ARGS_B64="$2"
 ARGS="$(printf '%s' "$ARGS_B64" | base64 -d 2>/dev/null)"; [ -n "$ARGS" ] || ARGS='{}'
@@ -36,34 +45,43 @@ ARGS="$(printf '%s' "$ARGS_B64" | base64 -d 2>/dev/null)"; [ -n "$ARGS" ] || ARG
 detach() {               # <opid> <worker-verb> <b64args>
   _o="$1"; _w="$2"; _a="$3"
   case "$_o" in ''|*[!A-Za-z0-9._-]*) return 1 ;; esac
-  printf '{"opid":"%s","percent":0,"phase":"starting","done":false}\n' "$_o" > "$LOGS/progress-$_o.json"
-  setsid nohup "$MODDIR/scripts/worker.sh" "$_w" "$_o" "$_a" >"$LOGS/$_o.out" 2>&1 </dev/null &
-  echo "$!" > "$LOGS/$_o.pid"
-  : > "$STATE/apply.busy" 2>/dev/null
+  printf '{"opid":"%s","verb":"%s","percent":0,"phase":"starting","done":false}\n' "$_o" "$_w" > "$LOGS/progress-$_o.json"
+  : > "$STATE/apply.busy" 2>/dev/null   # before the worker: its own end is what removes it
+  # named interpreter: a worker that lost its x bit (a copy, a restore) would fail every operation without a reason
+  setsid nohup /system/bin/sh "$MODDIR/scripts/worker.sh" "$_w" "$_o" "$_a" >"$LOGS/$_o.out" 2>&1 </dev/null &
+  return 0   # the worker writes its own pid: $! is setsid's, and Android 11's one forks, so that pid is already dead
 }
-log_prune() { find "$LOGS" -maxdepth 1 -type f \( -name 'progress-*.json' -o -name '*.out' -o -name '*.pid' \) -mtime +2 -delete 2>/dev/null; }
+# The worker of <opid> still runs. A pid alone does not say so: after a kill the number goes to another process,
+# and that one would look like the op (and take its cancel). The start time of the process, noted when the op
+# began, tells them apart.
+op_alive() {   # <opid>
+  _oap="$(cat "$LOGS/$1.pid" 2>/dev/null)"; case "$_oap" in ''|*[!0-9]*) return 1 ;; esac
+  kill -0 "$_oap" 2>/dev/null || return 1
+  # No start file: an op begun by an older version, the pid is all there is. An empty one: the worker was gone
+  # before its start could be read, so whoever has that pid now is somebody else.
+  [ -e "$LOGS/$1.start" ] || return 0
+  _oaw="$(cat "$LOGS/$1.start" 2>/dev/null)"; _oas="$(_pid_start "$_oap")"
+  case "$_oaw" in ''|*[!0-9]*) return 1 ;; esac
+  [ "$_oas" = "$_oaw" ]
+}
+log_prune() { find "$LOGS" -maxdepth 1 -type f \( -name 'progress-*.json' -o -name '*.out' -o -name '*.pid' -o -name '*.start' \) -mtime +2 -delete 2>/dev/null; }
 
 case "$VERB" in
   version)
     ok "\"version\":\"$(jstr "$(sed -n 's/^version=//p' "$MODDIR/module.prop")")\",\"versionCode\":\"$(jstr "$(sed -n 's/^versionCode=//p' "$MODDIR/module.prop")")\"" ;;
   verifier-restore-boot)
-    _vs="$STATE/verifier.snap"
+    _vs="$STATE/verifier.snap"   # snapshot of an older version, kept per module: move it to the shared state
     if [ -f "$_vs" ]; then
-      _vm="$(sed -n 's/^mode=//p' "$_vs")"
-      if [ "$_vm" = restore ]; then
-        _va="$(sed -n 's/^adb=//p' "$_vs")"; _vc="$(sed -n 's/^consent=//p' "$_vs")"
-        case "$_va" in ''|null) fw settings delete global verifier_verify_adb_installs 2>/dev/null ;; *) fw settings put global verifier_verify_adb_installs "$_va" 2>/dev/null ;; esac
-        case "$_vc" in ''|null) fw settings delete global package_verifier_user_consent 2>/dev/null ;; *) fw settings put global package_verifier_user_consent "$_vc" 2>/dev/null ;; esac
-      fi
-      rm -f "$_vs"; ok '"restored":true'
-    else ok '"restored":false'; fi ;;
+      [ "$(sed -n 's/^mode=//p' "$_vs")" = restore ] && [ ! -s "$VFDIR/snap" ] && mkdir -p "$VFDIR/holders" \
+        && _vf_snap "$(sed -n 's/^adb=//p' "$_vs")" "$(sed -n 's/^consent=//p' "$_vs")"
+      rm -f "$_vs"
+    fi
+    if verifier_release; then audit "verifier restored after an interrupted op"; ok '"restored":true'; else ok '"restored":false'; fi ;;
   list-ops)
     _lo=""; _lf=0
     for _p in "$LOGS"/*.pid; do
       [ -e "$_p" ] || continue
-      _lpp="$(cat "$_p" 2>/dev/null)"; case "$_lpp" in ''|*[!0-9]*) continue ;; esac
-      kill -0 "$_lpp" 2>/dev/null || continue
-      _loid="$(basename "$_p" .pid)"
+      _loid="$(basename "$_p" .pid)"; op_alive "$_loid" || continue
       _lpr="$(cat "$LOGS/progress-$_loid.json" 2>/dev/null)"; [ -n "$_lpr" ] || _lpr=null
       [ "$_lf" = 1 ] && _lo="$_lo,"; _lf=1
       _lo="$_lo{\"opid\":\"$(jstr "$_loid")\",\"progress\":$_lpr}"
@@ -73,57 +91,38 @@ case "$VERB" in
     _vhe="$(fw settings get global package_verifier_enable 2>/dev/null)"
     _vhc="$(fw settings get global package_verifier_user_consent 2>/dev/null)"
     _vha="$(fw settings get global verifier_verify_adb_installs 2>/dev/null)"
-    _vht=false; case "$_vhe" in ''|null|1) ;; *) _vht=true ;; esac
+    [ -n "$_vhe" ] || { err ERR_SETTINGS "cannot read the settings"; exit 0; }   # unset reads as null: empty means the read failed
+    _vht=false; case "$_vhe" in null|1) ;; *) _vht=true ;; esac
     ok "\"enable\":\"$(jstr "$_vhe")\",\"consent\":\"$(jstr "$_vhc")\",\"adb\":\"$(jstr "$_vha")\",\"is_tell\":$_vht" ;;
   verifier-clean)
-    fw settings delete global package_verifier_enable 2>/dev/null
+    fw settings delete global package_verifier_enable >/dev/null 2>&1
     audit "verifier-clean deleted residual package_verifier_enable"
     ok "\"cleaned\":true" ;;
 
   config-get)
-    [ -s "$CONFIG" ] && cat "$CONFIG" || ok '"config":null' ;;
+    if [ ! -s "$CONFIG" ]; then ok '"config":null'
+    elif "$JQ" -e 'type == "object"' "$CONFIG" >/dev/null 2>&1; then cat "$CONFIG"
+    elif "$JQ" -n 1 >/dev/null 2>&1; then   # jq works, so the file is damaged: set it aside, or no option could ever be saved again
+      mv -f "$CONFIG" "$CONFIG.bad"; audit "damaged config set aside as config.json.bad"; ok '"config":null'
+    else err ERR_CONFIG "cannot read the configuration"; fi ;;
   config-set)
     _tmp="$STAGING/cfg.$$.json"
-    if "$JQ" --argjson a "$ARGS" '. + $a' "$CONFIG" > "$_tmp" 2>/dev/null && [ -s "$_tmp" ]; then
+    [ -s "$CONFIG" ] || { echo '{}' > "$CONFIG"; chmod 600 "$CONFIG"; }
+    if "$JQ" --argjson a "$ARGS" '. + $a' "$CONFIG" > "$_tmp" 2>/dev/null && "$JQ" -e 'type == "object"' "$_tmp" >/dev/null 2>&1; then   # read back: a full disk leaves half a file
       mv -f "$_tmp" "$CONFIG"; chmod 600 "$CONFIG" 2>/dev/null; ok '"saved":true'
     else rm -f "$_tmp"; err ERR_CONFIG "invalid configuration"; fi ;;
 
   scan)
     _dir="$(jget "$ARGS" '.dir')"; [ -d "$_dir" ] || { err ERR_DIR "folder not found"; exit 0; }
-    _items=""
-    for _f in "$_dir"/*; do
-      [ -f "$_f" ] || continue
-      case "$_f" in
-        *.apk|*.APK) _t=apk ;;
-        *.xapk|*.XAPK|*.apkm|*.APKM|*.apks|*.APKS|*.zip|*.ZIP) _t=archive ;;
-        *) continue ;;
-      esac
-      _sz="$(stat -c %s "$_f" 2>/dev/null)"
-      _items="${_items:+$_items,}$(printf '{"name":"%s","type":"%s","size":%s}' "$(jstr "$(basename "$_f")")" "$_t" "${_sz:-0}")"
-    done
-    ok "\"dir\":\"$(jstr "$_dir")\",\"items\":[$_items]" ;;
+    ok "\"dir\":\"$(jstr "$_dir")\",\"items\":$(dir_json "$_dir" | "$JQ" -c 'map(select(.type != "dir"))')" ;;
 
   browse)
     _dir="$(jget "$ARGS" '.dir')"; case "$_dir" in ''|null) _dir=/sdcard ;; esac
     [ -d "$_dir" ] || _dir=/sdcard; [ -d "$_dir" ] || _dir=/
     _dir="$(cd "$_dir" 2>/dev/null && pwd)"; [ -n "$_dir" ] || _dir=/
     case "$_dir" in /) _parent=/ ;; *) _parent="$(dirname "$_dir")" ;; esac
-    _ents=""
-    for _e in "$_dir"/*; do
-      [ -e "$_e" ] || continue
-      _bn="$(basename "$_e")"
-      if [ -d "$_e" ]; then _et=dir; _es=0
-      else
-        case "$_e" in
-          *.apk|*.APK) _et=apk ;;
-          *.xapk|*.XAPK|*.apkm|*.APKM|*.apks|*.APKS|*.zip|*.ZIP) _et=archive ;;
-          *) continue ;;
-        esac
-        _es="$(stat -c %s "$_e" 2>/dev/null)"
-      fi
-      _ents="${_ents:+$_ents,}$(printf '{"name":"%s","type":"%s","size":%s}' "$(jstr "$_bn")" "$_et" "${_es:-0}")"
-    done
-    ok "\"dir\":\"$(jstr "$_dir")\",\"parent\":\"$(jstr "$_parent")\",\"entries\":[$_ents]" ;;
+    _ents="$(dir_json "$_dir")"
+    ok "\"dir\":\"$(jstr "$_dir")\",\"parent\":\"$(jstr "$_parent")\",\"entries\":${_ents:-[]}" ;;
 
   install)
     case "$(jget "$ARGS" '.mode')" in
@@ -247,9 +246,10 @@ case "$VERB" in
         ls -Zd "$_vapk" 2>/dev/null | grep -q 'system_file' || _vi="${_vi}bad-context "
       else _vi="${_vi}no-apk "; fi
       [ "$_vs" = priv-app ] && [ ! -f "$_mm/system/etc/permissions/privapp-permissions-$_vn.xml" ] && _vi="${_vi}no-allowlist "
-      _vsrc="$(dumpsys package "$_vn" 2>/dev/null)"
+      _vsrc="$(dumpsys package "$_vn" 2>/dev/null | grep -E 'Package \[|nstallerPackageName=|nitiatingPackageName=')"   # the whole text passes 2 MB for some apps
       if printf '%s' "$_vsrc" | grep -q "Package \[$_vn\]"; then
-        printf '%s' "$_vsrc" | grep -q 'installerPackageName=com' && _vi="${_vi}has-installer "
+        # Android 11 does not print the installer in dumpsys
+        { printf '%s' "$_vsrc" | grep -q 'installerPackageName=com' || fw pm list packages -i "$_vn" 2>/dev/null | grep -qE "^package:$(printf '%s' "$_vn" | sed 's/\./\\./g') +installer=com"; } && _vi="${_vi}has-installer "
         printf '%s' "$_vsrc" | grep -qE '[iI]nitiatingPackageName=com' && _vi="${_vi}has-initiator "
       fi
       _vok=true; [ -n "$_vi" ] && _vok=false
@@ -258,8 +258,9 @@ case "$VERB" in
     ok "\"mounts\":[$_arr]" ;;
   history)
     _hn="$(jget "$ARGS" '.n')"; case "$_hn" in ''|*[!0-9]*) _hn=50 ;; esac
-    _he="$(tail -n "$_hn" "$LOGS/audit.jsonl" 2>/dev/null | tr '\n' ',' | sed 's/,*$//')"
-    ok "\"entries\":[$_he]" ;;
+    # a line cut short by a power loss is skipped, or it would spoil the whole reply
+    _he="$(tail -n "$_hn" "$LOGS/audit.jsonl" 2>/dev/null | "$JQ" -Rnc '[inputs | (try fromjson catch null) | select(type == "object")]' 2>/dev/null)"
+    ok "\"entries\":${_he:-[]}" ;;
 
   list-backups)
     _bd="$STATE/pkgxml_backups"; _al="$LOGS/audit.jsonl"; _arr=""
@@ -276,11 +277,25 @@ case "$VERB" in
   progress)
     _o="$(printf '%s' "$ARGS_B64" | base64 -d 2>/dev/null)"
     case "$_o" in ''|*[!A-Za-z0-9._-]*) err ERR_BAD_OPID "invalid opid"; exit 0 ;; esac
-    _f="$LOGS/progress-$_o.json"; [ -s "$_f" ] && cat "$_f" || ok "\"opid\":\"$(jstr "$_o")\",\"percent\":0,\"phase\":\"starting\"" ;;
+    # Unfinished progress of a worker that is gone (killed, or pruned) must end, or the UI would wait forever.
+    # The state is read BEFORE and again AFTER the pid check: a worker may finish in between.
+    _f="$LOGS/progress-$_o.json"; _pj="$(cat "$_f" 2>/dev/null)"; _pp="$(cat "$LOGS/$_o.pid" 2>/dev/null)"
+    case "$_pp" in *[!0-9]*) _pp="" ;; esac
+    case "$_pj" in *'"done":true'*) : ;; *)
+      if ! op_alive "$_o"; then
+        _pa=$(( $(date +%s) - $(stat -c %Y "$_f" 2>/dev/null || echo 0) )); _pj="$(cat "$_f" 2>/dev/null)"
+        case "$_pj" in *'"done":true'*) : ;; *)
+          [ -n "$_pj" ] && [ -z "$_pp" ] && [ "$_pa" -lt 60 ] || { verifier_release; _pj="{\"ok\":false,\"opid\":\"$(jstr "$_o")\",\"percent\":100,\"phase\":\"done\",\"done\":true,\"error\":\"ERR_VANISHED\",\"message\":\"\"}"; } ;;
+        esac
+      fi ;;
+    esac
+    printf '%s\n' "$_pj" ;;
   cancel)
     _o="$(printf '%s' "$ARGS_B64" | base64 -d 2>/dev/null)"
     case "$_o" in ''|*[!A-Za-z0-9._-]*) err ERR_BAD_OPID "invalid opid"; exit 0 ;; esac
-    _p="$(cat "$LOGS/$_o.pid" 2>/dev/null)"; case "$_p" in ''|*[!0-9]*) ;; *) kill -TERM -"$_p" 2>/dev/null; kill -TERM "$_p" 2>/dev/null ;; esac
+    # just started: the worker has not said who it is yet
+    _cw=0; while [ ! -e "$LOGS/$_o.pid" ] && [ "$_cw" -lt 10 ] && grep -q '"phase":"starting","done":false' "$LOGS/progress-$_o.json" 2>/dev/null; do sleep 0.3; _cw=$((_cw+1)); done
+    if [ -s "$LOGS/$_o.start" ] && op_alive "$_o"; then _p="$(cat "$LOGS/$_o.pid" 2>/dev/null)"; kill -TERM -"$_p" 2>/dev/null; kill -TERM "$_p" 2>/dev/null; fi
     ok "\"cancelled\":\"$(jstr "$_o")\"" ;;
 
   verifier-status)
@@ -293,6 +308,7 @@ case "$VERB" in
       _uid="$(printf '%s' "$_ln" | sed -n 's/.*UserInfo{\([0-9][0-9]*\):.*/\1/p')"
       _unm="$(printf '%s' "$_ln" | sed -n 's/.*UserInfo{[0-9][0-9]*:\([^:]*\):.*/\1/p')"
       [ -n "$_uid" ] || continue
+      [ "$_unm" = null ] && _unm=""   # a profile with no name prints a literal null
       _u="${_u:+$_u,}{\"id\":$_uid,\"name\":\"$(jstr "$_unm")\"}"
     done <<EOF
 $(pm list users 2>/dev/null)
@@ -301,8 +317,10 @@ EOF
 
   list-apps)
     _u="$(cfg '.target_user')"; case "$_u" in ''|*[!0-9]*) _u=0 ;; esac
-    _a=""; for _p in $(pm list packages -3 --user "$_u" 2>/dev/null | sed 's/^package://' | sort); do _a="${_a:+$_a,}\"$(jstr "$_p")\""; done
-    ok "\"apps\":[$_a]" ;;
+    # one jq for the whole list: some managers block the page until the command ends
+    _l="$(pm list packages -3 --user "$_u" 2>/dev/null)" || { err ERR_PM "cannot list the apps"; exit 0; }   # a failed read is not an empty list
+    _a="$(printf '%s\n' "$_l" | sed -n 's/^package://p' | sort | "$JQ" -Rnc '[inputs | select(. != "")]')"
+    ok "\"apps\":${_a:-[]}" ;;
 
   hma-hint)
     ok '"recommend":true' ;;

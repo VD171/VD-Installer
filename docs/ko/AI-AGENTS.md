@@ -47,7 +47,7 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `config-get` | - | 설정 객체 |
 | `config-set` | 병합할 임의의 설정 키 | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}` (분리됨) |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}` (분리됨) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (분리됨) |
 | `progress` | opid 문자열의 base64(JSON 아님) | 라이브 진행 상황 객체. 완료 시 `done:true` |
 | `cancel` | opid 문자열의 base64 | `{cancelled}` |

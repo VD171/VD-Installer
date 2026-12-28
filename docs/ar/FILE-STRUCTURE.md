@@ -30,32 +30,32 @@
 # بنية الملفات
 
 ```
-module/                         flashable module root (module.prop at the top of the zip)
-├── module.prop                 id/name/version/author/updateJson
-├── customize.sh                flash hook: per-ABI prune, .sha256 gate, config seed, reboot-free activation
-├── service.sh                  boot: VDLU flashless-update check (detached, no-op without a feed)
-├── uninstall.sh                cleanup of transient state (keeps config)
-├── update.json                 version + zipUrl for the in-app updater
-├── META-INF/.../update-binary  Magisk/KernelSU installer stub
-├── .vd/sha256-gate.sh          vendored flash-time integrity gate (aborts on mismatch)
+module/                         # جذر الوحدة القابلة للتفليش (module.prop في أعلى الـ zip)
+├── module.prop                 # id/name/version/author/updateJson
+├── customize.sh                # خطاف التفليش: تقليم لكل ABI، بوابة .sha256، تهيئة الإعدادات الأولية، تفعيل بلا إعادة تشغيل
+├── service.sh                  # الإقلاع: فحص تحديث VDLU بلا تفليش (منفصل، بلا تأثير بدون feed)
+├── uninstall.sh                # تنظيف الحالة المؤقتة (يحتفظ بالإعدادات)
+├── update.json                 # الإصدار + zipUrl للمُحدِّث داخل التطبيق
+├── META-INF/.../update-binary  # مثبِّت مصغّر (stub) لـ KernelSU/APatch/Magisk
+├── .vd/sha256-gate.sh          # بوابة سلامة وقت التفليش المُضمَّنة (تُجهِض عند عدم التطابق)
 ├── scripts/
-│   ├── common.sh               shared library: ABI/PATH, pm/dumpsys/fw wrappers, JSON+jq, ABX xml_edit
-│   ├── helper.sh               WebUI JSON contract (verbs; long ops detach + opid)
-│   └── worker.sh               detached install engine (4 modes, verifier toggle, install-source spoof, session API)
-├── webroot/                    the WebUI
+│   ├── common.sh               # مكتبة مشتركة: ABI/PATH، أغلفة pm/dumpsys/fw، JSON+jq، ABX xml_edit
+│   ├── helper.sh               # عقد JSON الخاص بـ WebUI (الأفعال، العمليات الطويلة تنفصل + opid)
+│   └── worker.sh               # محرّك تثبيت منفصل (4 أوضاع، مفتاح المدقّق، انتحال مصدر التثبيت، session API)
+├── webroot/                    # الـ WebUI
 │   ├── index.html scripts.js styles.css config.json i18n.js
-│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   shared WebUI shell (theme, scale, fonts)
-│   ├── cs-dropdown.js cs-dropdown.css                       themed custom-select
-│   ├── vdlu.js vdlu.css vdlu-i18n/                          VDLU self-update widget
-│   ├── lang/en.js + <code>.json    22-language strings
+│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   # shell مشترك لـ WebUI (السِمة، المقياس، الخطوط)
+│   ├── cs-dropdown.js cs-dropdown.css                       # custom-select منسَّق بالسِمة
+│   ├── vdlu.js vdlu.css vdlu-i18n/                          # أداة التحديث الذاتي لـ VDLU
+│   ├── lang/en.js + <code>.json    # سلاسل بـ 22 لغة
 │   └── assets/logo-icon.svg
-├── bin/<abi>/                  jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [built by CI, 4 ABIs]
-└── vdlu/                       vendored VDLiveUpdate engine (update.sh, vdlu-verify, verify/<abi>, keyring)
-docs/                           these guides (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
+├── bin/<abi>/                  # jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [مبني بواسطة CI، 4 ABI]
+└── vdlu/                       # محرك VDLiveUpdate المُضمَّن (update.sh, vdlu-verify, verify/<abi>, keyring)
+docs/                           # هذه الأدلة (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
 .github/
-├── workflows/                  VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
-└── scripts/                    build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, vdlu-pack
-README.md + README.<code>.md    22 languages
+├── workflows/                  # VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
+└── scripts/                    # build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack
+README.md + README.<code>.md    # 22 لغة
 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 ```
 
@@ -71,10 +71,10 @@ CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 
 ## التوثيق
 
-- [USER-GUIDE](USER-GUIDE.md), التثبيت، الأوضاع، الخيارات، استكشاف الأخطاء.
-- [ARCHITECTURE](ARCHITECTURE.md), كيف تتكامل الـ WebUI والـ helper والـ worker.
-- [BINARIES](BINARIES.md), الملفات التنفيذية المرفقة، والمصدر، والتدقيق.
-- [AI-AGENTS](AI-AGENTS.md), عقد JSON بلا واجهة (headless).
+- [USER-GUIDE](USER-GUIDE.md)، التثبيت، الأوضاع، الخيارات، استكشاف الأخطاء.
+- [ARCHITECTURE](ARCHITECTURE.md)، كيف تتكامل الـ WebUI والـ helper والـ worker.
+- [BINARIES](BINARIES.md)، الملفات التنفيذية المرفقة، والمصدر، والتدقيق.
+- [AI-AGENTS](AI-AGENTS.md)، عقد JSON بلا واجهة (headless).
 
 <!-- doc-footer -->
 

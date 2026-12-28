@@ -70,37 +70,37 @@ configurações ficam em `/data/adb/vdinstaller` e sobrevivem às atualizações
 
 Quatro abas:
 
-- **Install**, escolha um modo, selecione o APK ou a pasta, instale e acompanhe o progresso ao vivo.
-- **Options**, origem de instalação, o botão do verificador do Play Protect, as flags de instalação e os
+- **Instalar**, escolha um modo, selecione o APK ou a pasta, instale e acompanhe o progresso ao vivo.
+- **Opções**, origem de instalação, o botão do verificador do Play Protect, as flags de instalação e os
   controles de aparência (tema e escala da interface). Tudo é salvo automaticamente.
-- **Updates**, verifica e aplica as atualizações do próprio módulo, com um banner quando há uma reinicialização pendente.
-- **About**, versão, o que faz, requisitos, links e licença.
+- **Atualizações**, verifica e aplica as atualizações do próprio módulo, com um banner quando há uma reinicialização pendente.
+- **Sobre**, versão, o que faz, requisitos, links e licença.
 
 ## 5. Instalando APKs
 
-Você escolhe o modo na aba **Install**, o VDInstaller nunca adivinha.
+Você escolhe o modo na aba **Instalar**, o VDInstaller nunca adivinha.
 
 | Modo | O que você fornece | O que acontece |
 |---|---|---|
-| **Single APK** | um arquivo `.apk` | uma sessão de instalação, um app. |
-| **Folder of APKs** (lote) | uma pasta de arquivos `.apk` independentes | cada APK é instalado por conta própria, um após o outro, um lote parcial informa quais falharam e por quê. |
-| **Split archive** | um `.xapk` / `.apkm` / `.apks` / `.zip` | extraído, depois `base.apk` + splits instalados como um app em uma única sessão (o OBB do XAPK também é colocado, quando presente). |
-| **Split folder** | uma pasta com os arquivos `.apk` split soltos de um app | os splits instalados como um app em uma única sessão. |
+| **APK único** | um arquivo `.apk` | uma sessão de instalação, um app. |
+| **Pasta de APKs** (lote) | uma pasta de arquivos `.apk` independentes | cada APK é instalado por conta própria, um após o outro, um lote parcial informa quais falharam e por quê. |
+| **Arquivo split** | um `.xapk` / `.apkm` / `.apks` / `.zip` | extraído, depois `base.apk` + splits instalados como um app em uma única sessão (o OBB do XAPK também é colocado, quando presente). |
+| **Pasta de splits** | uma pasta com os arquivos `.apk` split soltos de um app | os splits instalados como um app em uma única sessão. |
 
 Um app "split" é um APK dividido em uma base mais APKs de configuração por densidade / por ABI / por
 idioma, eles precisam ser instalados **juntos** em uma sessão, o que os modos Split fazem por você.
 
-### 5.1 O diálogo Browse
+### 5.1 O diálogo Procurar
 
-**Browse** abre um seletor de arquivos que lista pastas e arquivos instaláveis em um caminho:
+**Procurar** abre um seletor de arquivos que lista pastas e arquivos instaláveis em um caminho:
 
-- Toque em uma **pasta** para entrar nela, **Up** vai para a pasta pai.
-- Em um modo de arquivo (Single APK / Split archive), toque em um **arquivo** para selecioná-lo.
-- Em um modo de pasta (Folder of APKs / Split folder), navegue até a pasta e toque em **Use this folder**.
+- Toque em uma **pasta** para entrar nela, **Acima** vai para a pasta pai.
+- Em um modo de arquivo (APK único / Arquivo split), toque em um **arquivo** para selecioná-lo.
+- Em um modo de pasta (Pasta de APKs / Pasta de splits), navegue até a pasta e toque em **Usar esta pasta**.
 
 ### 5.2 Progresso, cancelar, retomar
 
-As instalações rodam como um **processo root destacado**. Um cartão de progresso mostra a fase, **Cancel**
+As instalações rodam como um **processo root destacado**. Um cartão de progresso mostra a fase, **Cancelar**
 a interrompe. Se você fechar a WebUI no meio da instalação, a instalação continua e a interface se
 reconecta pelo id da operação quando você a reabre.
 
@@ -113,17 +113,17 @@ Tudo aqui é salvo automaticamente e se aplica à próxima instalação.
 Um app recém-instalado por sideload anuncia a todo app que o lê (e à atestação) que veio de sideload. O
 VDInstaller pode apresentar a origem como a Play Store em vez disso.
 
-- **Show the Play Store as installer** (ligado por padrão), define `installerPackageName` via
+- **Mostrar a Play Store como instalador** (ligado por padrão), define `installerPackageName` via
   `pm install-create -i com.android.vending`. Aplica-se imediatamente.
-- **Also spoof the initiator** (ligado por padrão), define `installInitiator` e `packageSource` editando
+- **Também forjar o iniciador** (ligado por padrão), define `installInitiator` e `packageSource` editando
   `/data/system/packages.xml`. Isso é **ciente de ABX** (decodifica -> edita -> recodifica, com um backup
   byte a byte e uma troca atômica) e aplica-se **após a próxima reinicialização**, porque o gerenciador de
   pacotes mantém `packages.xml` em cache.
-- **Spoof an installed app's source**, faz um app que já está instalado parecer instalado pela Play, não
+- **Forjar a fonte de um app instalado**, faz um app que já está instalado parecer instalado pela Play, não
   apenas no momento da instalação. Escolha o app, confirme, e ele reescreve o instalador e o iniciador em
   `packages.xml` da mesma forma ciente de ABX, aplicando-se **após a próxima reinicialização**. Um
-  instalador de loja é recusado em um app de sistema, pois seria uma pista.
-- **Restore the original install-source**, revise um histórico de backups e restaure um ponto escolhido. O
+  instalador de loja é recusado em um app de sistema, pois seria um tell.
+- **Restaurar a fonte de instalação original**, revise um histórico de backups e restaure um ponto escolhido. O
   `packages.xml` atual é capturado em snapshot primeiro, então toda mudança é reversível. Aplica-se após a
   próxima reinicialização.
 
@@ -132,11 +132,11 @@ VDInstaller pode apresentar a origem como a Play Store em vez disso.
 Uma instalação por sideload pode ser rejeitada com `INSTALL_FAILED_VERIFICATION_FAILURE` pelo verificador
 de pacotes do Play Protect. Um botão de 3 estados:
 
-- **Keep as it was** (padrão), desligado apenas durante a instalação, depois restaurado ao seu estado
+- **Manter como estava** (padrão), desligado apenas durante a instalação, depois restaurado ao seu estado
   anterior **exato** (apagado de novo se não havia valor explícito, já que um `0`/`1` onde não havia nada
-  é em si uma pista num dispositivo furtivo).
-- **Always on**, força ligado e mantém.
-- **Always off**, força desligado e mantém. A WebUI avisa: deixá-lo desligado é uma pista de furtividade
+  é em si um tell num dispositivo furtivo).
+- **Sempre ligado**, força ligado e mantém.
+- **Sempre desligado**, força desligado e mantém. A WebUI avisa: deixá-lo desligado é um tell de stealth
   e desabilita uma varredura de malware em toda instalação.
 
 Se uma execução anterior ou outra ferramenta deixou uma configuração residual do verificador, a visão a
@@ -149,16 +149,16 @@ registrados em dispositivos certificados, mas é imposta por um **serviço separ
 Protect, e uma **instalação por root já está isenta** dela (a mesma isenção que as instalações por ADB
 recebem). O VDInstaller instala seus APKs de qualquer forma, então este botão é de **melhor esforço e
 honesto**: ele aplica um controle real apenas se um existir e nunca finge acionar um interruptor que não
-faz nada.
+faz nada. Ele oferece a mesma escolha de três estados do verificador acima (Manter como estava / Sempre ligado / Sempre desligado). Onde não existe um controle real, a escolha não faz nada e a WebUI indica isso.
 
 ### 6.4 Flags de instalação
 
 | Flag | Efeito |
 |---|---|
-| **Grant all runtime permissions** | concede toda permissão de runtime na instalação (`-g`). |
-| **Allow test packages** | instala pacotes marcados como somente teste (`-t`). |
-| **Bypass low target SDK block** | instala apps com um `targetSdk` muito antigo. |
-| **Target user** | o id do usuário Android para o qual instalar (padrão `0`). |
+| **Conceder todas as permissões de runtime** | concede toda permissão de runtime na instalação (`-g`). |
+| **Permitir pacotes de teste** | instala pacotes marcados como somente teste (`-t`). |
+| **Ignorar o bloqueio de target SDK baixo** | instala apps com um `targetSdk` muito antigo. |
+| **Usuário alvo** | o id do usuário Android para o qual instalar (padrão `0`). |
 
 ### 6.5 Permanecendo oculto
 
@@ -175,7 +175,7 @@ Sua origem de instalação é limpa para o padrão de app de sistema (instalador
 parece instalado por loja, aplicado após a próxima reinicialização. A montagem é systemless e reversível:
 entra em vigor em um gerenciador compatível ou após a próxima reinicialização, e pode ser desmontada.
 
-Uma ação **Verify** audita cada montagem, confirmando o contexto SELinux, que a origem de instalação está
+Uma ação **Verificar montagens** audita cada montagem, confirmando o contexto SELinux, que a origem de instalação está
 ausente para todos os usuários e que um app privilegiado carrega sua allowlist, para que você possa ver que
 cada app montado permanece dentro do padrão de app de sistema.
 
@@ -193,7 +193,7 @@ a WebUI pode. Veja [AI-AGENTS](AI-AGENTS.md). Comande o contrato, não raspe a W
 ## 8. Resolução de problemas e FAQ
 
 **Recebo `INSTALL_FAILED_VERIFICATION_FAILURE`.** É o verificador de pacotes do Play Protect. Com o botão
-do verificador deixado em **Keep as it was** (o padrão), o VDInstaller o desliga durante a instalação e o
+do verificador deixado em **Manter como estava** (o padrão), o VDInstaller o desliga durante a instalação e o
 restaura, então isso não acontece.
 
 **Liguei a origem Play Store, mas o app ainda parece ter vindo de sideload.** A parte do instalador

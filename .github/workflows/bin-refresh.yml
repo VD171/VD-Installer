@@ -46,7 +46,7 @@ name: Binary refresh
 # release-lint: allow-auto-publish
 # Sanctioned automated publisher: this weekly schedule auto-publishes a patch release ONLY when a
 # bundled upstream binary actually changed (state == changed), a deliberate auditable exception to
-# STANDARDS 7.1. The publish still runs as github-actions[bot], and the version-bump commit still
+# "a release is a human decision". The publish still runs as github-actions[bot], and the version-bump commit still
 # lands only after a successful publish.
 on:
   schedule:
@@ -64,7 +64,7 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Install build deps
         run: sudo apt-get update && sudo apt-get install -y zip binutils xz-utils zstd

@@ -34,7 +34,7 @@
 - Không có gì mờ ám được đưa vào. Mỗi tệp nhị phân đi kèm được lấy **lúc build từ upstream chính thức
   của nó**, không bao giờ rút ra từ một thiết bị, và mỗi tập tin mang theo một sha256 để có thể tái tạo
   phần tải trọng.
-- Các tệp nhị phân được đóng gói cho **cả bốn ABI** (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`);
+- Các tệp nhị phân được đóng gói cho **cả bốn ABI** (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`),
   trình cài đặt flash tỉa xuống còn ABI duy nhất của thiết bị.
 - Chúng chạy độc lập: bao đóng thư viện dùng chung của mỗi tệp nhị phân được đưa kèm, và engine đặt
   `LD_LIBRARY_PATH` trỏ tới `lib/` đi kèm, nên không phụ thuộc vào việc Termux có được cài đặt hay
@@ -64,7 +64,7 @@ tại qua việc tỉa ABX trên thiết bị, nên dấu vết kiểm toán đ�
 2. Lấy lại từng nguồn đã ghim từ URL mà nó ghi lại.
 3. Giải nén và so sánh sha256 của từng tập tin với bản kê khai.
 
-Tập tin zip có thể flash còn mang kèm một tập đi kèm `.sha256` bên cạnh mỗi tập tin được đưa vào;
+Tập tin zip có thể flash còn mang kèm một tập đi kèm `.sha256` bên cạnh mỗi tập tin được đưa vào,
 `customize.sh` xác minh chúng lúc flash và **hủy bỏ** khi có bất kỳ sự không khớp nào (một tập tin zip
 bị hỏng hoặc bị cắt cụt).
 

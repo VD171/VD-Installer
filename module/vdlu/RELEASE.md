@@ -137,7 +137,7 @@ Push `vdlu-feed/{manifest.json,blobs/}` to the Pages tree of `VD-Modules` under 
 spaced batch (never file-by-file live - the GitHub write rules, `MODULO_VDLU.md` §2/§13). Keep the
 previous release's feed around to pass as `--prev` next time so `delete[]` prunes removed paths.
 
-**MANDATORY after the push (HARD, STANDARDS 7.2):** prove the LIVE feed head actually advanced, else a
+**MANDATORY after the push (HARD):** prove the LIVE feed head actually advanced, else a
 stale feed downgrades devices on boot. Run:
 
 ```

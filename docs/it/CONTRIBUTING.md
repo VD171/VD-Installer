@@ -42,10 +42,10 @@ parla JSON tramite un headless contract (`scripts/helper.sh <verb> <base64(JSON)
 
 - **Banner per-file completo** (SPDX + contacts) in cima a ogni file sorgente. Mai uno ridotto.
 - Codice, identificatori, log e commenti in **inglese**. Commenti solo quando aggiungono qualcosa.
-- La shell e **POSIX sh** per il dispositivo (`sh -n` deve passare, nessun bashism oltre `local`, nessuna dipendenza da `jq` nei percorsi di codice che devono essere eseguiti prima che il `jq` incluso sia nel PATH).
-- La WebUI e **vanilla JS**, senza framework, chiaro e scuro in tutta la UI.
+- La shell è **POSIX sh** per il dispositivo (`sh -n` deve passare, nessun bashism oltre `local`, nessuna dipendenza da `jq` nei percorsi di codice che devono essere eseguiti prima che il `jq` incluso sia nel PATH).
+- La WebUI è **vanilla JS**, senza framework, chiaro e scuro in tutta la UI.
 - **Mai** un em-dash o un en-dash, sempre un hyphen `-`.
-- La build e sempre **release**, mai debug.
+- La build è sempre **release**, mai debug.
 - **Non indebolire mai un comportamento reale** per far passare qualcosa, e non rimuovere mai contenuti.
 
 ## Traduzioni

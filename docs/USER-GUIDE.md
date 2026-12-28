@@ -87,7 +87,7 @@ You pick the mode on the **Install** tab, VDInstaller never guesses.
 | **Split archive** | a `.xapk` / `.apkm` / `.apks` / `.zip` | extracted, then `base.apk` + splits installed as one app in a single session (XAPK OBB is placed too, when present). |
 | **Split folder** | a folder with the loose split `.apk` files of one app | the splits installed as one app in a single session. |
 
-A "split" app is one APK divided into a base plus per-density / per-ABI / per-language config APKs;
+A "split" app is one APK divided into a base plus per-density / per-ABI / per-language config APKs,
 they must be installed **together** in one session, which the Split modes do for you.
 
 ### 5.1 The Browse dialog
@@ -123,7 +123,7 @@ sideloaded. VDInstaller can present the source as the Play Store instead.
   only at install time. Pick the app, confirm, and it rewrites the installer and initiator in
   `packages.xml` the same ABX-aware way, applying **after the next reboot**. A store installer is
   refused on a system app, since it would be a tell.
-- **Restore the original install-source**, review a backup history and restore a chosen point. The
+- **Restore original install-source**, review a backup history and restore a chosen point. The
   current `packages.xml` is snapshotted first, so every change is reversible. Applies after the next
   reboot.
 
@@ -148,7 +148,9 @@ Android's 2026 Developer Verification blocks installing apps from unregistered d
 certified devices, but it is enforced by a **separate service**, not Play Protect, and a **root
 install is already exempt** from it (the same exemption ADB installs get). VDInstaller installs your
 APKs regardless, so this toggle is **best-effort and honest**: it applies a real knob only if one
-exists and never pretends to flip a switch that does nothing.
+exists and never pretends to flip a switch that does nothing. It carries the same three-way choice as
+the verifier above (keep as it was / always on / always off). Where no real knob exists, the choice is
+a no-op and the WebUI says so.
 
 ### 6.4 Install flags
 
@@ -173,7 +175,7 @@ allowlist. Its install-source is cleared to the system-app pattern (empty instal
 it does not look store-installed, applied after the next reboot. The mount is systemless and
 reversible: it goes live on a supporting manager or after the next reboot, and can be unmounted.
 
-A **Verify** action audits every mount, confirming the SELinux context, that the install-source is
+The **Verify mounts** action audits every mount, confirming the SELinux context, that the install-source is
 absent for all users, and that a privileged app carries its allowlist, so you can see each mounted app
 stays within the system-app pattern.
 

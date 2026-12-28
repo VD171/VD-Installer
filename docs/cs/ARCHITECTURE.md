@@ -61,7 +61,7 @@ WebUI (webroot/)                scripts/                         Android
   `install-commit`, takže rozdělené aplikace se instalují správně a zdroj instalace (`-i`) se nastaví v
   čase session.
 - **ABX-aware.** Podvrh iniciátora v `packages.xml` kontroluje binární XML magic `ABX\0`, dekóduje,
-  upravuje, znovu zakóduje, provede round-trip pro ověření, zálohuje přesně po bajtech a vymění atomicky;
+  upravuje, znovu zakóduje, provede round-trip pro ověření, zálohuje přesně po bajtech a vymění atomicky,
   živý soubor se nikdy nedotkne, pokud neprojde každý krok.
 - **Zdroj instalace bezpečný pro uid 0.** `pm set-installer` odmítá root UID, takže instalátor a
   iniciátor se zapisují přímo do `packages.xml` (ABX-aware), jeden globální prvek, který platí pro
@@ -79,10 +79,10 @@ WebUI (webroot/)                scripts/                         Android
 
 ## Záruka kompatibility
 
-- POSIX `sh` na zařízení (`sh -n` projde, žádné bashismy nad rámec `local`, žádná závislost na `awk`).
+- POSIX `sh` na zařízení (`sh -n` projde, žádné bashismy nad rámec `local`). Čtečka binárního manifestu (název balíčku a oprávnění aplikace, čtené z jejího AndroidManifest) používá `awk`, který poskytuje BusyBox root manageru.
 - `pm` / `dumpsys` / `settings` / `cmd` jsou jediné použité framework nástroje, všechny přes `/system/bin`.
 - Přibalené binárky (`jq`, `abx2xml`/`xml2abx`) jsou pro běžnou cestu volitelné a nesou provenienci, ABX
-  konvertor používá vlastní `/system/bin/abx2xml` zařízení tam, kde je přítomen, a vrací se k přibalené kopii.
+  konvertor používá vlastní `/system/bin/abx2xml` zařízení tam, kde je přítomen,, jinak použije přibalenou kopii.
 
 <!-- doc-footer -->
 

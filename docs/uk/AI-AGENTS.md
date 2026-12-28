@@ -35,7 +35,7 @@ VDInstaller керується одним контрактом оболонки.
 sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 ```
 
-і читає рівно один об'єкт JSON у stdout. Успіх, це `{"ok":true,...}`, невдача -
+і читає рівно один об'єкт JSON у stdout. Успіх, це `{"ok":true,...}`, невдача,
 `{"ok":false,"code":"ERR_...","message":"..."}`. Довгі операції повертають `opid`, який ви опитуєте.
 Не скрапте WebUI, користуйтеся цим контрактом.
 
@@ -47,7 +47,7 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `config-get` | - | об'єкт конфігурації |
 | `config-set` | будь-які ключі конфігурації для злиття | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}` (від'єднано) |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}` (від'єднано) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (від'єднано) |
 | `progress` | base64 рядка opid (не JSON) | живий об'єкт прогресу, `done:true` після завершення |
 | `cancel` | base64 рядка opid | `{cancelled}` |

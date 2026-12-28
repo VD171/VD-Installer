@@ -81,7 +81,7 @@ pour vous, déjà en root, sans aucune invite "accorder su" ni terminal.
   consciente d'ABX).
 - **Installer comme application système:** monte en option une application dans un overlay systemless
   system ou priv-app (avec une allowlist de permissions privilégiées générée), au lieu d'une installation utilisateur normale.
-- **Réparer aussi une application déjà installée:** usurpe la source d'installation d'une application
+- **Réparer aussi une application déjà installée:** falsifie la source d'installation d'une application
   que vous avez déjà, ou la restaure depuis un instantané enregistré.
 - **Détaché et reprenable:** les installations tournent comme un processus root détaché, fermer la
   WebUI ne les interrompt jamais, et l'interface se rattache par identifiant d'opération.
@@ -125,12 +125,12 @@ zips flashables, écrit les compagnons `.sha256`, remplit `update.json` et publi
 
 VD Installer embarque l'engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (intégré dans `module/vdlu/`): le module se met à jour en ne récupérant que les
 fichiers qui ont changé (blobs adressés par contenu + un `manifest.json` signé), au lieu de retélécharger tout
-le `.zip`. Profil **durci**: la signature ed25519 est obligatoire et les rétrogradations sont bloquées, le
+le `.zip`. Profil **Hardened**: la signature ed25519 est obligatoire et les rétrogradations sont bloquées, le
 `.zip` complet reste valide comme solution de repli.
 
 - **LIVE uniquement** (sans redémarrage): les mises à jour s'appliquent au prochain démarrage via `service.sh`, en arrière-plan, sans effet quand aucun feed n'est accessible.
 - **État** dans `/data/adb/vdinstaller/vdlu/`, hors du module, pour survivre à un reflash.
-- **WebUI:** un panneau **Mises à jour** avec un toast de progression et une annulation, la mise à jour automatique est en option.
+- **WebUI:** un panneau **Mises à jour** avec un toast de progression et une annulation, la mise à jour automatique est activée par défaut et peut y être désactivée.
 
 ## Documentation
 
@@ -139,7 +139,7 @@ Les guides se trouvent dans [docs/](docs/) et sont répliqués vers le wiki GitH
 
 ## Voir aussi
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: usurpation globale de l'empreinte de l'appareil et de Play Integrity, pour tout l'appareil avec une portée par application et une WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: usurpation globale de l'empreinte de l'appareil, pour tout l'appareil avec une portée par application et une WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: sauvegarde et restauration complètes des applications et des données en root, entièrement pilotées depuis une WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: un démon SSH autonome en root (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: vos services Google (RCS, Wallet, attestations Play Integrity), lus sur votre appareil via root.
@@ -172,7 +172,7 @@ exécutez une version modifiée, même en tant que service, vous devez en offrir
 Android, KernelSU, APatch, Magisk, Google Play et Play Protect appartiennent à leurs propriétaires
 respectifs. Ce projet est indépendant et n'est ni affilié à eux ni approuvé par eux.
 
-## Tags
+## Étiquettes
 
 `android` `root` `kernelsu` `magisk` `apatch` `webui` `apk-installer` `sideload` `split-apk` `xapk` `vdinstaller`
 

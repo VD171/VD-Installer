@@ -76,8 +76,8 @@ su"-dialog och utan terminal.
   Verification från 2026, växeln gör sitt bästa och säger det, aldrig en falsk omkopplare.
 - **Inte "sideloaded":** presenterar valfritt installationskällan som Play Store, både installeraren
   (vid installationstillfället) och initieraren (via en ABX-medveten `packages.xml`-redigering).
-- **Installera som systemapp:** monterar valfritt en app i ett systemless system- eller priv-app-överlägg
-  (med en genererad allowlist för privilegierade behörigheter), i stället för en vanlig
+- **Installera som systemapp:** monterar valfritt en app i en systemlös system- eller priv-app-överlagring
+  (med en genererad tillåtelselista för privilegierade behörigheter), i stället för en vanlig
   användarinstallation.
 - **Fixa en redan installerad app också:** förfalskar installationskällan för en app du redan har, eller
   återställer den från en sparad ögonblicksbild.
@@ -119,12 +119,12 @@ zip-filerna, skriver `.sha256`-följeslagare, fyller i `update.json` och publice
 
 VD Installer levereras med **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)**-motorn (inbäddad i `module/vdlu/`): modulen uppdaterar sig själv genom att bara
 hämta de filer som har ändrats (innehållsadresserade blobbar + en signerad `manifest.json`), i stället för att
-ladda ner hela `.zip`-filen igen. **Härdad** profil: ed25519-signaturen är obligatorisk och nedgraderingar
+ladda ner hela `.zip`-filen igen. **Hardened**-profil: ed25519-signaturen är obligatorisk och nedgraderingar
 blockeras, den fullständiga `.zip`-filen förblir giltig som reservalternativ.
 
 - **Endast LIVE** (ingen omstart): uppdateringar tillämpas vid nästa start via `service.sh`, i bakgrunden, en no-op när ingen feed går att nå.
 - **Tillstånd** i `/data/adb/vdinstaller/vdlu/`, utanför modulen, så att det överlever en omflashning.
-- **WebUI:** en **Uppdateringar**-panel med en förloppstoast och avbryt, automatisk uppdatering är opt-in.
+- **WebUI:** en **Uppdateringar**-panel med en förloppstoast och en avbrytknapp, automatisk uppdatering är på som standard och kan stängas av där.
 
 ## Dokumentation
 
@@ -133,7 +133,7 @@ Guider finns i [docs/](docs/) och speglas till GitHub-wikin. Se
 
 ## Se även
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: global spoofing av enhetens fingeravtryck och Play Integrity, för hela enheten med omfattning per app och ett WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: global spoofing av enhetens fingeravtryck, för hela enheten med omfattning per app och ett WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: fullständig säkerhetskopiering och återställning av appar och data som root, helt styrd från ett WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: en fristående SSH-daemon med root (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: dina Google-tjänster (RCS, Wallet, Play Integrity-intyg), lästa på din enhet via root.

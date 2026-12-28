@@ -70,37 +70,37 @@ Při flashnutí si instalátor ponechá pouze ABI vašeho zařízení a provede 
 
 Čtyři záložky:
 
-- **Install**, vyberte režim, zvolte APK nebo složku, nainstalujte, sledujte živý průběh.
-- **Options**, zdroj instalace, přepínač verifikátoru Play Protect, instalační příznaky a ovládací prvky vzhledu (motiv a měřítko rozhraní). Vše se ukládá
+- **Instalovat**, vyberte režim, zvolte APK nebo složku, nainstalujte, sledujte živý průběh.
+- **Možnosti**, zdroj instalace, přepínač verifikátoru Play Protect, instalační příznaky a ovládací prvky vzhledu (motiv a měřítko rozhraní). Vše se ukládá
   automaticky.
-- **Updates**, zkontrolujte a použijte vlastní aktualizace modulu, s bannerem, když čeká restart.
-- **About**, verze, co to dělá, požadavky, odkazy a licence.
+- **Aktualizace**, vyhledejte a nainstalujte aktualizace samotného modulu, s bannerem, když čeká restart.
+- **O aplikaci**, verze, co to dělá, požadavky, odkazy a licence.
 
 ## 5. Instalace APK
 
-Režim vybíráte na záložce **Install**, VDInstaller nikdy nehádá.
+Režim vybíráte na záložce **Instalovat**, VDInstaller nikdy nehádá.
 
 | Režim | Zadáte | Co se stane |
 |---|---|---|
-| **Single APK** | soubor `.apk` | jedna instalační relace, jedna aplikace. |
-| **Folder of APKs** (dávka) | složka nezávislých souborů `.apk` | každé APK se instaluje samostatně, jedno po druhém, částečná dávka nahlásí, které selhaly a proč. |
-| **Split archive** | `.xapk` / `.apkm` / `.apks` / `.zip` | rozbalí se, poté se `base.apk` + splity nainstalují jako jedna aplikace v jedné relaci (XAPK OBB se umístí také, je-li přítomno). |
-| **Split folder** | složka s volnými soubory splitů `.apk` jedné aplikace | splity se nainstalují jako jedna aplikace v jedné relaci. |
+| **Jedno APK** | soubor `.apk` | jedna instalační relace, jedna aplikace. |
+| **Složka s APK** (dávka) | složka nezávislých souborů `.apk` | každé APK se instaluje samostatně, jedno po druhém, částečná dávka nahlásí, které selhaly a proč. |
+| **Rozdělený archiv** | `.xapk` / `.apkm` / `.apks` / `.zip` | rozbalí se, poté se `base.apk` + splity nainstalují jako jedna aplikace v jedné relaci (XAPK OBB se umístí také, je-li přítomno). |
+| **Složka se splity** | složka s volnými soubory splitů `.apk` jedné aplikace | splity se nainstalují jako jedna aplikace v jedné relaci. |
 
 "Split" aplikace je jedno APK rozdělené na základ plus konfigurační APK pro jednotlivé hustoty / ABI /
 jazyky, musí se nainstalovat **společně** v jedné relaci, což za vás režimy Split dělají.
 
-### 5.1 Dialog Browse
+### 5.1 Dialog Procházet
 
-**Browse** otevře výběr souborů, který na dané cestě zobrazuje složky a instalovatelné soubory:
+**Procházet** otevře výběr souborů, který na dané cestě zobrazuje složky a instalovatelné soubory:
 
-- Klepnutím na **složku** do ní vejdete, **Up** jde do nadřazené složky.
-- V souborovém režimu (Single APK / Split archive) klepnutím na **soubor** jej vyberete.
-- Ve složkovém režimu (Folder of APKs / Split folder) přejděte do složky a klepněte na **Use this folder**.
+- Klepnutím na **složku** do ní vejdete, **Nahoru** jde do nadřazené složky.
+- V souborovém režimu (Jedno APK / Rozdělený archiv) klepnutím na **soubor** jej vyberete.
+- Ve složkovém režimu (Složka s APK / Složka se splity) přejděte do složky a klepněte na **Použít tuto složku**.
 
 ### 5.2 Průběh, zrušení, pokračování
 
-Instalace běží jako **oddělený root proces**. Karta průběhu zobrazuje fázi, **Cancel** ji zastaví. Pokud
+Instalace běží jako **oddělený root proces**. Karta průběhu zobrazuje fázi, **Zrušit** ji zastaví. Pokud
 WebUI uprostřed instalace zavřete, instalace běží dál a rozhraní se po opětovném otevření znovu připojí
 podle ID operace.
 
@@ -115,11 +115,11 @@ VDInstaller může místo toho prezentovat zdroj jako Play Store.
 
 - **Zobrazit Play Store jako instalátor** (ve výchozím stavu zapnuto), nastaví `installerPackageName`
   přes `pm install-create -i com.android.vending`. Platí okamžitě.
-- **Také podvrhnout iniciátora** (ve výchozím stavu zapnuto), nastaví `installInitiator` a
+- **Zfalšovat i iniciátora** (ve výchozím stavu zapnuto), nastaví `installInitiator` a
   `packageSource` úpravou `/data/system/packages.xml`. Toto je **ABX-aware** (dekódovat -> upravit ->
   znovu zakódovat, se zálohou přesně po bajtech a atomickou výměnou) a platí **po příštím restartu**,
   protože správce balíčků `packages.xml` kešuje.
-- **Podvrhnout zdroj instalace nainstalované aplikace**, aby aplikace, která už je nainstalovaná,
+- **Zfalšovat zdroj nainstalované aplikace**, aby aplikace, která už je nainstalovaná,
   vypadala jako nainstalovaná z Play, nejen v okamžiku instalace. Vyberte aplikaci, potvrďte a přepíše
   instalátora a iniciátora v `packages.xml` stejným ABX-aware způsobem, což platí **po příštím
   restartu**. Instalátor z obchodu je u systémové aplikace odmítnut, protože by to bylo prozrazení.
@@ -131,23 +131,24 @@ VDInstaller může místo toho prezentovat zdroj jako Play Store.
 Sideloadovaná instalace může být odmítnuta s `INSTALL_FAILED_VERIFICATION_FAILURE` verifikátorem balíčků
 Play Protect. Třístavový přepínač:
 
-- **Ponechat tak, jak bylo** (výchozí), vypnuto jen pro instalaci, poté obnoveno do **přesného**
+- **Ponechat tak, jak byl** (výchozí), vypnuto jen pro instalaci, poté obnoveno do **přesného**
   předchozího stavu (znovu smazáno, pokud nebyla žádná explicitní hodnota, protože `0`/`1` tam, kde žádná
   nebyla, je sama o sobě prozrazením na stealth zařízení).
-- **Vždy zapnuto**, vynutit zapnuto a ponechat.
-- **Vždy vypnuto**, vynutit vypnuto a ponechat. WebUI varuje: ponechat to vypnuté je stealth prozrazení a
+- **Vždy zapnutý**, vynutit zapnuto a ponechat.
+- **Vždy vypnutý**, vynutit vypnuto a ponechat. WebUI varuje: ponechat to vypnuté je stealth prozrazení a
   vypíná kontrolu malwaru pro každou instalaci.
 
 Pokud předchozí spuštění nebo jiný nástroj zanechal pozůstalé nastavení verifikátoru, zobrazení ho
 označí a nabídne jedním klepnutím **Obnovit výchozí**. Je to vaše volba a nikdy není automatická.
 
-### 6.3 Developer Verification
+### 6.3 Ověření vývojáře (Developer Verification)
 
 Developer Verification Androidu z roku 2026 blokuje instalaci aplikací od neregistrovaných vývojářů na
 certifikovaných zařízeních, ale je vynucována **samostatnou službou**, nikoli Play Protect, a **root
 instalace je z ní již vyňata** (stejné vynětí, které dostávají instalace přes ADB). VDInstaller instaluje
-vaše APK bez ohledu na to, takže tento přepínač je **best-effort a čestný**: skutečný ovladač použije jen
-tehdy, pokud nějaký existuje, a nikdy nepředstírá přepnutí přepínače, který nic nedělá.
+vaše APK bez ohledu na to, takže tento přepínač je **best-effort a čestný**: skutečné nastavení použije jen tehdy, pokud nějaké existuje, a nikdy nepředstírá přepnutí přepínače, který nic nedělá. Nabízí stejnou
+třístavovou volbu jako verifikátor výše (Ponechat tak, jak byl / Vždy zapnutý / Vždy vypnutý). Tam,
+kde žádné skutečné nastavení neexistuje, je volba bez účinku a WebUI to říká.
 
 ### 6.4 Instalační příznaky
 
@@ -155,7 +156,7 @@ tehdy, pokud nějaký existuje, a nikdy nepředstírá přepnutí přepínače, 
 |---|---|
 | **Udělit všechna runtime oprávnění** | udělit každé runtime oprávnění při instalaci (`-g`). |
 | **Povolit testovací balíčky** | nainstalovat balíčky označené jako pouze testovací (`-t`). |
-| **Obejít blokaci nízkého target SDK** | nainstalovat aplikace s velmi starým `targetSdk`. |
+| **Obejít blokaci nízkého cílového SDK** | nainstalovat aplikace s velmi starým `targetSdk`. |
 | **Cílový uživatel** | ID uživatele Androidu, pro kterého se instaluje (výchozí `0`). |
 
 ### 6.5 Zůstat skrytý
@@ -173,7 +174,7 @@ seznamem povolených `privapp-permissions`. Její zdroj instalace se vyčistí n
 restartu. Mount je systemless a vratný: aktivuje se na manageru, který to podporuje, nebo po příštím
 restartu, a lze jej odpojit.
 
-Akce **Verify** audituje každý mount, potvrzuje SELinux kontext, že zdroj instalace chybí pro všechny
+Akce **Ověřit připojení** audituje každý mount, potvrzuje SELinux kontext, že zdroj instalace chybí pro všechny
 uživatele a že privilegovaná aplikace nese svůj seznam povolených, takže vidíte, že každá namountovaná
 aplikace zůstává v rámci vzoru systémové aplikace.
 
@@ -191,7 +192,7 @@ umí WebUI. Viz [AI-AGENTS](AI-AGENTS.md). Řiďte smlouvu, nescrapujte WebUI.
 ## 8. Řešení problémů a FAQ
 
 **Dostávám `INSTALL_FAILED_VERIFICATION_FAILURE`.** To je verifikátor balíčků Play Protect. S přepínačem
-verifikátoru ponechaným na **Ponechat tak, jak bylo** (výchozí) jej VDInstaller pro instalaci vypne a
+verifikátoru ponechaným na **Ponechat tak, jak byl** (výchozí) jej VDInstaller pro instalaci vypne a
 obnoví, takže se to nestane.
 
 **Zapnul jsem zdroj Play Store, ale aplikace stále vypadá sideloadovaně.** Část instalátoru platí
@@ -205,8 +206,7 @@ okamžitě, část iniciátora (`packages.xml`) platí **po příštím restartu
 **Odstraní odinstalace VDInstaller aplikace, které jsem nainstaloval?** Ne, to jsou skutečné instalace
 vlastněné systémem, odstranění modulu pouze uklidí vlastní stav VDInstaller.
 
-**Je to bezpečné?** Instaluje APK, která zvolíte, a s vypnutým verifikátorem přeskakuje kontrolu malwaru -
-instalujte jen APK, kterým důvěřujete. Nikdy nic tiše neoslabuje.
+**Je to bezpečné?** Instaluje APK, která zvolíte, a s vypnutým verifikátorem přeskakuje kontrolu malwaru, instalujte jen APK, kterým důvěřujete. Nikdy nic tiše neoslabuje.
 
 <!-- doc-footer -->
 

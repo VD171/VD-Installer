@@ -48,7 +48,7 @@ Scrape de WebUI niet, gebruik dit contract.
 | `config-get` | - | het config-object |
 | `config-set` | eventuele config-sleutels om samen te voegen | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}` (losgekoppeld) |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}` (losgekoppeld) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (losgekoppeld) |
 | `progress` | base64 van de opid-string (geen JSON) | het live voortgangsobject, `done:true` wanneer klaar |
 | `cancel` | base64 van de opid-string | `{cancelled}` |

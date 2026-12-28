@@ -41,15 +41,15 @@ WebUI (webroot/)                scripts/                         Android
   progress polling  <-- progress-<opid>.json <----- set_prog                 install-commit
 ```
 
-- **`webroot/`**, バニラ JS の WebUI（フレームワークなし）、ライト/ダーク、22 言語。KernelSU WebUI
+- **`webroot/`**: バニラ JS の WebUI（フレームワークなし）、ライト/ダーク、22 言語。KernelSU WebUI
   ブリッジ（`ksu.exec`）を介してエンジンを呼び出し、JSON の応答を解析します。
-- **`scripts/common.sh`**, 両方のスクリプトが読み込む共有ライブラリ: ABI/PATH の解決、
+- **`scripts/common.sh`**: 両方のスクリプトが読み込む共有ライブラリ: ABI/PATH の解決、
   `pm`/`dumpsys`/`fw` のラッパー（同梱の Termux ライブラリが ART のものを決して覆い隠さないように
   クリーンな環境で）、JSON と `jq` のヘルパー、そして ABX 対応の `xml_edit`。
-- **`scripts/helper.sh`**, WebUI コントラクト: 1 回の呼び出しにつき 1 行の JSON。短い verb（version、
+- **`scripts/helper.sh`**: WebUI コントラクト: 1 回の呼び出しにつき 1 行の JSON。短い verb（version、
   config、browse、scan）はインラインで実行され、長いもの（install、uninstall）はワーカーをデタッチ
   して `opid` を返します。
-- **`scripts/worker.sh`**, デタッチされたインストールエンジン: 4 つのインストールモード、verifier の
+- **`scripts/worker.sh`**: デタッチされたインストールエンジン: 4 つのインストールモード、verifier の
   トグル、インストール元の偽装（インストール時またはすでにインストール済みのアプリに対して）、アプリを
   システムアプリとしてマウント、インストール元の復元、そしてパッケージマネージャーのセッション API。WebUI がポーリングする
   ファイルに進行状況を書き込み、WebUI が閉じられても生き続けます（`setsid`、そしてアプリフリーザーから
@@ -80,11 +80,11 @@ WebUI (webroot/)                scripts/                         Android
 
 ## 互換性の保証
 
-- デバイス上の POSIX `sh`（`sh -n` が通る。`local` を超える bashism なし。`awk` への依存なし）。
+- デバイス上の POSIX `sh`（`sh -n` が通る。`local` を超える bashism なし）。バイナリマニフェストのリーダー（アプリの AndroidManifest からパッケージ名と権限を読み取る）は、ルートマネージャーの BusyBox が提供する `awk` を使用します。
 - `pm` / `dumpsys` / `settings` / `cmd` が唯一使われるフレームワークツールで、すべて `/system/bin`
   経由です。
 - 同梱バイナリ（`jq`、`abx2xml`/`xml2abx`）は一般的な経路では任意であり、来歴を携えています。ABX
-  コンバーターは、存在する場合はデバイス自身の `/system/bin/abx2xml` を使用し、同梱のコピーにフォールバックします。
+  コンバーターは、存在する場合はデバイス自身の `/system/bin/abx2xml` を使用し、存在しない場合は同梱のコピーにフォールバックします。
 
 <!-- doc-footer -->
 

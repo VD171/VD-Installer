@@ -70,37 +70,37 @@ integritetskontroll som **avbryter** om zip-filen är skadad eller trunkerad. In
 
 Fyra flikar:
 
-- **Install**, välj ett läge, välj APK-fil eller mapp, installera, följ förloppet live.
-- **Options**, installationskälla, växeln för Play Protect-verifieraren, installationsflaggor och utseendekontrollerna (tema och gränssnittsskala).
+- **Installera**, välj ett läge, välj APK-fil eller mapp, installera, följ förloppet live.
+- **Alternativ**, installationskälla, växeln för Play Protect-verifieraren, installationsflaggor och utseendekontrollerna (tema och gränssnittsskala).
   Allt sparas automatiskt.
-- **Updates**, sök efter och tillämpa modulens egna uppdateringar, med en banner när en omstart väntar.
-- **About**, version, vad den gör, krav, länkar och licens.
+- **Uppdateringar**, sök efter och tillämpa modulens egna uppdateringar, med en banner när en omstart väntar.
+- **Om**, version, vad den gör, krav, länkar och licens.
 
 ## 5. Installera APK-filer
 
-Du väljer läget på fliken **Install**, VDInstaller gissar aldrig.
+Du väljer läget på fliken **Installera**, VDInstaller gissar aldrig.
 
 | Läge | Du anger | Vad som händer |
 |---|---|---|
 | **Enskild APK** | en `.apk`-fil | en installationssession, en app. |
-| **Mapp med APK-filer** (batch) | en mapp med fristående `.apk`-filer | varje APK installeras för sig, en efter en, en delvis batch rapporterar vilka som misslyckades och varför. |
-| **Delat arkiv** | en `.xapk` / `.apkm` / `.apks` / `.zip` | packas upp, sedan installeras `base.apk` + delar som en app i en enda session (XAPK OBB placeras också, om den finns). |
-| **Delmapp** | en mapp med de lösa delade `.apk`-filerna för en app | delarna installeras som en app i en enda session. |
+| **Mapp med APK:er** (batch) | en mapp med fristående `.apk`-filer | varje APK installeras för sig, en efter en, en delvis batch rapporterar vilka som misslyckades och varför. |
+| **Split-arkiv** | en `.xapk` / `.apkm` / `.apks` / `.zip` | packas upp, sedan installeras `base.apk` + delar som en app i en enda session (XAPK OBB placeras också, om den finns). |
+| **Split-mapp** | en mapp med de lösa delade `.apk`-filerna för en app | delarna installeras som en app i en enda session. |
 
 En "delad" app är en APK uppdelad i en bas plus konfigurations-APK:er per densitet / per ABI / per
 språk, de måste installeras **tillsammans** i en session, vilket de delade lägena gör åt dig.
 
 ### 5.1 Bläddra-dialogen
 
-**Browse** öppnar en filväljare som listar mappar och installerbara filer i en sökväg:
+**Bläddra** öppnar en filväljare som listar mappar och installerbara filer i en sökväg:
 
-- Tryck på en **mapp** för att gå in i den, **Up** går till den överordnade.
-- I ett fil-läge (Enskild APK / Delat arkiv), tryck på en **fil** för att välja den.
-- I ett mapp-läge (Mapp med APK-filer / Delmapp), navigera in i mappen och tryck på **Use this folder**.
+- Tryck på en **mapp** för att gå in i den, **Upp** går till den överordnade.
+- I ett fil-läge (Enskild APK / Split-arkiv), tryck på en **fil** för att välja den.
+- I ett mapp-läge (Mapp med APK:er / Split-mapp), navigera in i mappen och tryck på **Använd den här mappen**.
 
 ### 5.2 Förlopp, avbryt, återuppta
 
-Installationer körs som en **frikopplad root-process**. Ett förloppskort visar fasen, **Cancel**
+Installationer körs som en **frikopplad root-process**. Ett förloppskort visar fasen, **Avbryt**
 stoppar den. Om du stänger WebUI mitt i en installation fortsätter installationen, och gränssnittet
 återansluter via operations-id när du öppnar det igen.
 
@@ -115,7 +115,7 @@ VDInstaller kan i stället presentera källan som Play Store.
 
 - **Visa Play Store som installerare** (på som standard), sätter `installerPackageName` via
   `pm install-create -i com.android.vending`. Gäller omedelbart.
-- **Förfalska även initiatorn** (på som standard), sätter `installInitiator` och `packageSource`
+- **Förfalska även initieraren** (på som standard), sätter `installInitiator` och `packageSource`
   genom att redigera `/data/system/packages.xml`. Detta är **ABX-medvetet** (avkoda -> redigera ->
   omkoda, med en byte-exakt säkerhetskopia och en atomär växling) och gäller **efter nästa omstart**,
   eftersom pakethanteraren cachar `packages.xml`.
@@ -123,7 +123,7 @@ VDInstaller kan i stället presentera källan som Play Store.
   ut, inte bara vid installationstillfället. Välj appen, bekräfta, så skriver den om installeraren och
   initiatorn i `packages.xml` på samma ABX-medvetna sätt, och gäller **efter nästa omstart**. En
   butiksinstallerare nekas på en systemapp, eftersom det skulle vara ett avslöjande tecken.
-- **Återställ den ursprungliga installationskällan**, granska en säkerhetskopiehistorik och återställ en
+- **Återställ ursprunglig installationskälla**, granska en säkerhetskopiehistorik och återställ en
   vald punkt. Den aktuella `packages.xml` ögonblickskopieras först, så varje ändring är reversibel.
   Gäller efter nästa omstart.
 
@@ -148,16 +148,16 @@ Androids Utvecklarverifiering från 2026 blockerar installation av appar från o
 på certifierade enheter, men den upprätthålls av en **separat tjänst**, inte Play Protect, och en
 **root-installation är redan undantagen** från den (samma undantag som ADB-installationer får).
 VDInstaller installerar dina APK-filer oavsett, så den här växeln är **bästa möjliga och ärlig**: den
-tillämpar en verklig knapp bara om en sådan finns och låtsas aldrig vrida om en brytare som inte gör
-något.
+tillämpar en verklig inställning bara om en sådan finns och låtsas aldrig vrida om en brytare som inte gör
+något. Den har samma trevägsval som verifieraren ovan (Behåll som det var / Alltid på / Alltid av). Där det inte finns någon verklig inställning gör valet ingenting, och WebUI talar om det.
 
 ### 6.4 Installationsflaggor
 
 | Flagga | Effekt |
 |---|---|
-| **Bevilja alla körtidsbehörigheter** | bevilja varje körtidsbehörighet vid installation (`-g`). |
+| **Bevilja alla körningsbehörigheter** | bevilja varje körtidsbehörighet vid installation (`-g`). |
 | **Tillåt testpaket** | installera paket märkta som endast test (`-t`). |
-| **Kringgå blockering av låg mål-SDK** | installera appar med en mycket gammal `targetSdk`. |
+| **Kringgå blockering för låg mål-SDK** | installera appar med en mycket gammal `targetSdk`. |
 | **Målanvändare** | det Android-användar-id som ska installeras för (standard `0`). |
 
 ### 6.5 Att förbli dold
@@ -175,7 +175,7 @@ installerare och initiator), så den ser inte butiksinstallerad ut, tillämpat e
 Monteringen är systemlös och reversibel: den aktiveras på en hanterare som stöder det eller efter nästa
 omstart, och kan avmonteras.
 
-En **Verify**-åtgärd granskar varje montering, bekräftar SELinux-kontexten, att installationskällan
+En **Verifiera monteringar**-åtgärd granskar varje montering, bekräftar SELinux-kontexten, att installationskällan
 saknas för alla användare och att en privilegierad app bär sin tillåtelselista, så att du kan se att
 varje monterad app håller sig inom systemapp-mönstret.
 

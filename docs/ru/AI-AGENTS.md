@@ -36,7 +36,7 @@ VDInstaller управляется одним контрактом оболоч�
 sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 ```
 
-и читает ровно один объект JSON в stdout. Успех, это `{"ok":true,...}`, неудача -
+и читает ровно один объект JSON в stdout. Успех, это `{"ok":true,...}`, неудача,
 `{"ok":false,"code":"ERR_...","message":"..."}`. Длинные операции возвращают `opid`, который вы
 опрашиваете. Не парсите WebUI, используйте этот контракт.
 
@@ -48,7 +48,7 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `config-get` | - | объект конфигурации |
 | `config-set` | любые ключи конфигурации для слияния | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}` (отсоединённый) |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}` (отсоединённый) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (отсоединённый) |
 | `progress` | base64 строки opid (не JSON) | живой объект прогресса, `done:true` по завершении |
 | `cancel` | base64 строки opid | `{cancelled}` |

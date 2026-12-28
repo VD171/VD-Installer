@@ -80,10 +80,10 @@ como root, sin ningún aviso de "conceder su" y sin terminal.
 - **No "sideloaded":** opcionalmente presenta el origen de instalación como la Play Store, tanto el
   instalador (en el momento de instalar) como el iniciador (mediante una edición de `packages.xml`
   consciente de ABX).
-- **Instalar como app de sistema:** monta opcionalmente una app en un overlay systemless de system o
+- **Instalar como app del sistema:** monta opcionalmente una app en un overlay systemless de system o
   priv-app (con una allowlist de permisos privilegiados generada), en lugar de una instalación de usuario normal.
-- **Arreglar también una app ya instalada:** falsifica el origen de instalación de una app que ya
-  tienes, o la restaura desde una instantánea guardada.
+- **Arreglar también una app ya instalada:** falsea el origen de instalación de una app que ya
+  tienes, o lo restaura desde una instantánea guardada.
 - **Independiente y reanudable:** las instalaciones corren como un proceso root independiente,
   cerrar la WebUI nunca las interrumpe, y la UI se reconecta por id de operación.
 - **Tú decides:** paquetes de prueba, conceder todos los permisos de runtime,
@@ -122,12 +122,12 @@ escribe los compañeros `.sha256`, rellena `update.json` y publica como `github-
 
 VD Installer incluye el engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (incorporado en `module/vdlu/`): el módulo se actualiza descargando solo los
 archivos que cambiaron (blobs direccionados por contenido + un `manifest.json` firmado), en lugar de volver a
-descargar el `.zip` completo. Perfil **reforzado**: la firma ed25519 es obligatoria y las degradaciones están
+descargar el `.zip` completo. Perfil **Hardened**: la firma ed25519 es obligatoria y las degradaciones están
 bloqueadas, el `.zip` completo sigue siendo válido como alternativa.
 
 - **Solo LIVE** (sin reinicio): las actualizaciones se aplican en el siguiente arranque mediante `service.sh`, en segundo plano, sin efecto cuando no hay ningún feed accesible.
 - **Estado** en `/data/adb/vdinstaller/vdlu/`, fuera del módulo, para que sobreviva a un reflasheo.
-- **WebUI:** un panel **Actualizaciones** con un toast de progreso y cancelación, la actualización automática es opcional.
+- **WebUI:** un panel **Actualizaciones** con un toast de progreso y cancelación, la actualización automática viene activada y se puede desactivar ahí.
 
 ## Documentación
 
@@ -136,7 +136,7 @@ Las guías viven en [docs/](docs/) y se replican a la wiki de GitHub. Consulta
 
 ## Véase también
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: falsificación global de la huella del dispositivo y de Play Integrity, en todo el dispositivo con alcance por app y una WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: falsificación global de la huella del dispositivo, en todo el dispositivo con alcance por app y una WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: copia de seguridad y restauración completa de apps y datos con root, controlada por completo desde una WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: un demonio SSH con root independiente (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: tus servicios de Google (RCS, Wallet, atestaciones de Play Integrity), leídos en tu dispositivo mediante root.
@@ -169,7 +169,7 @@ COPYLEFT: ejecuta una versión modificada, incluso como servicio, y debes ofrece
 Android, KernelSU, APatch, Magisk, Google Play y Play Protect pertenecen a sus respectivos dueños.
 Este proyecto es independiente y no está afiliado ni respaldado por ellos.
 
-## Tags
+## Etiquetas
 
 `android` `root` `kernelsu` `magisk` `apatch` `webui` `apk-installer` `sideload` `split-apk` `xapk` `vdinstaller`
 

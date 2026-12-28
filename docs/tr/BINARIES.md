@@ -34,7 +34,7 @@
 - Hiçbir belirsiz şey gönderilmez. Paketlenmiş her ikili dosya **derleme zamanında kendi resmi
   kaynağından** getirilir, asla bir cihazdan çekilmez ve her dosya, yükün yeniden üretilebilmesi için
   bir sha256 taşır.
-- İkili dosyalar **dört ABI'nin tümü** için paketlenir (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`);
+- İkili dosyalar **dört ABI'nin tümü** için paketlenir (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`),
   flash kurucusu cihazın tek ABI'sine budar.
 - Bağımsız çalışırlar: her ikili dosyanın paylaşılan kitaplık kapanışı yanında gönderilir ve motor
   `LD_LIBRARY_PATH` değerini paketlenmiş `lib/` dizinine ayarlar, böylece Termux'un kurulu olmasına
@@ -64,7 +64,7 @@ sağ çıkar, böylece denetim izi modülün kendisiyle birlikte gönderilir.
 2. Her sabitlenmiş kaynağı kaydettiği URL'den yeniden getirin.
 3. Her dosyanın sha256'sını çıkarın ve bildirimle karşılaştırın.
 
-Flashlanabilir zip, ayrıca gönderilen her dosyanın yanında bir `.sha256` eşlikçisi taşır;
+Flashlanabilir zip, ayrıca gönderilen her dosyanın yanında bir `.sha256` eşlikçisi taşır,
 `customize.sh` bunları flash zamanında doğrular ve herhangi bir uyuşmazlıkta **iptal eder** (bozuk veya
 kesik bir zip).
 

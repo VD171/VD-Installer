@@ -30,32 +30,32 @@
 # Структура файлів
 
 ```
-module/                         flashable module root (module.prop at the top of the zip)
-├── module.prop                 id/name/version/author/updateJson
-├── customize.sh                flash hook: per-ABI prune, .sha256 gate, config seed, reboot-free activation
-├── service.sh                  boot: VDLU flashless-update check (detached, no-op without a feed)
-├── uninstall.sh                cleanup of transient state (keeps config)
-├── update.json                 version + zipUrl for the in-app updater
-├── META-INF/.../update-binary  Magisk/KernelSU installer stub
-├── .vd/sha256-gate.sh          vendored flash-time integrity gate (aborts on mismatch)
+module/                         # корінь прошиваного модуля (module.prop у корені zip)
+├── module.prop                 # id/name/version/author/updateJson
+├── customize.sh                # хук прошивки: відсікання за ABI, перевірка .sha256, ініціалізація config, активація без перезавантаження
+├── service.sh                  # завантаження: перевірка оновлення VDLU без прошивки (відокремлена, нічого не робить без фіда)
+├── uninstall.sh                # очищення тимчасового стану (зберігає config)
+├── update.json                 # версія + zipUrl для вбудованого засобу оновлення
+├── META-INF/.../update-binary  # заглушка інсталятора KernelSU/APatch/Magisk
+├── .vd/sha256-gate.sh          # вбудована перевірка цілісності під час прошивки (перериває при розбіжності)
 ├── scripts/
-│   ├── common.sh               shared library: ABI/PATH, pm/dumpsys/fw wrappers, JSON+jq, ABX xml_edit
-│   ├── helper.sh               WebUI JSON contract (verbs; long ops detach + opid)
-│   └── worker.sh               detached install engine (4 modes, verifier toggle, install-source spoof, session API)
-├── webroot/                    the WebUI
+│   ├── common.sh               # спільна бібліотека: ABI/PATH, обгортки pm/dumpsys/fw, JSON+jq, ABX xml_edit
+│   ├── helper.sh               # JSON-контракт WebUI (дієслова, довгі операції відокремлюються + opid)
+│   └── worker.sh               # відокремлений рушій встановлення (4 режими, перемикач верифікатора, підміна джерела встановлення, session API)
+├── webroot/                    # WebUI
 │   ├── index.html scripts.js styles.css config.json i18n.js
-│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   shared WebUI shell (theme, scale, fonts)
-│   ├── cs-dropdown.js cs-dropdown.css                       themed custom-select
-│   ├── vdlu.js vdlu.css vdlu-i18n/                          VDLU self-update widget
-│   ├── lang/en.js + <code>.json    22-language strings
+│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   # спільна оболонка WebUI (тема, масштаб, шрифти)
+│   ├── cs-dropdown.js cs-dropdown.css                       # custom-select з темою
+│   ├── vdlu.js vdlu.css vdlu-i18n/                          # віджет самооновлення VDLU
+│   ├── lang/en.js + <code>.json    # рядки 22 мовами
 │   └── assets/logo-icon.svg
-├── bin/<abi>/                  jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [built by CI, 4 ABIs]
-└── vdlu/                       vendored VDLiveUpdate engine (update.sh, vdlu-verify, verify/<abi>, keyring)
-docs/                           these guides (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
+├── bin/<abi>/                  # jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [зібрано CI, 4 ABI]
+└── vdlu/                       # вбудований рушій VDLiveUpdate (update.sh, vdlu-verify, verify/<abi>, keyring)
+docs/                           # ці посібники (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
 .github/
-├── workflows/                  VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
-└── scripts/                    build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, vdlu-pack
-README.md + README.<code>.md    22 languages
+├── workflows/                  # VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
+└── scripts/                    # build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack
+README.md + README.<code>.md    # 22 мови
 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 ```
 

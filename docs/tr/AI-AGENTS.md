@@ -48,7 +48,7 @@ döndürür. WebUI'yi kazımayın, bu sözleşmeyi kullanın.
 | `config-get` | - | config nesnesi |
 | `config-set` | birleştirilecek herhangi bir config anahtarı | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}` (ayrılmış) |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}` (ayrılmış) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (ayrılmış) |
 | `progress` | opid dizesinin base64'ü (JSON değil) | canlı ilerleme nesnesi, bitince `done:true` |
 | `cancel` | opid dizesinin base64'ü | `{cancelled}` |

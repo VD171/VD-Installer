@@ -26,8 +26,10 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://vd171.github.io; form-action 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>VD Installer</title>
+  <link rel="icon" href="assets/logo-icon.svg">
   <script src="ns.js"></script>
   <script src="boot.js"></script>
   <link rel="stylesheet" href="fonts.css">
@@ -45,32 +47,32 @@
     </div>
   </header>
 
-  <nav>
-    <button data-tab="install" class="active" data-i18n="nav_install">Install</button>
-    <button data-tab="options" data-i18n="nav_options">Options</button>
-    <button data-tab="updates" data-i18n="nav_updates">Updates</button>
-    <button data-tab="about" data-i18n="nav_about">About</button>
+  <nav role="tablist" data-i18n-aria="ui_sections" aria-label="Sections">
+    <button data-tab="install" id="tabbtn-install" role="tab" aria-selected="true" aria-controls="tab-install" class="active" data-i18n="nav_install">Install</button>
+    <button data-tab="options" id="tabbtn-options" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-options" data-i18n="nav_options">Options</button>
+    <button data-tab="updates" id="tabbtn-updates" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-updates" data-i18n="nav_updates">Updates</button>
+    <button data-tab="about" id="tabbtn-about" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-about" data-i18n="nav_about">About</button>
   </nav>
 
   <main>
     <!-- INSTALL -->
-    <section id="tab-install" class="tab active">
+    <section id="tab-install" class="tab active" role="tabpanel" aria-labelledby="tabbtn-install" tabindex="0">
       <div class="card">
         <h2 data-i18n="mode_label">What are you installing?</h2>
         <div class="modes" id="modes">
-          <div class="mode sel" data-mode="single">
+          <div class="mode sel" data-mode="single" role="button" tabindex="0" aria-pressed="true">
             <div class="mt" data-i18n="mode_single">Single APK</div>
             <div class="mh" data-i18n="mode_single_hint"></div>
           </div>
-          <div class="mode" data-mode="batch">
+          <div class="mode" data-mode="batch" role="button" tabindex="0" aria-pressed="false">
             <div class="mt" data-i18n="mode_batch">Folder of APKs</div>
             <div class="mh" data-i18n="mode_batch_hint"></div>
           </div>
-          <div class="mode" data-mode="archive">
+          <div class="mode" data-mode="archive" role="button" tabindex="0" aria-pressed="false">
             <div class="mt" data-i18n="mode_archive">Split archive</div>
             <div class="mh" data-i18n="mode_archive_hint"></div>
           </div>
-          <div class="mode" data-mode="splitdir">
+          <div class="mode" data-mode="splitdir" role="button" tabindex="0" aria-pressed="false">
             <div class="mt" data-i18n="mode_splitdir">Split folder</div>
             <div class="mh" data-i18n="mode_splitdir_hint"></div>
           </div>
@@ -78,15 +80,15 @@
 
         <label class="field" id="path-label" data-i18n="lbl_path_file">APK path</label>
         <div class="row">
-          <input type="text" id="path" data-i18n-ph="ph_path_file" autocomplete="off" autocapitalize="none" spellcheck="false" readonly>
+          <input type="text" id="path" aria-labelledby="path-label" data-i18n-ph="ph_path_file" autocomplete="off" autocapitalize="none" spellcheck="false" readonly>
           <button class="btn sec" id="browse-btn" data-i18n="btn_browse">Browse</button>
         </div>
         <div id="scan-out" class="muted" style="font-size:12px;margin-top:6px;"></div>
 
-        <div class="switch" id="install-system-row"><span class="lbl"><span data-i18n="opt_install_system">Install as a system app</span>
+        <div class="switch" id="install-system-row"><span class="lbl"><span id="o-install-system-label" data-i18n="opt_install_system">Install as a system app</span>
           <div class="hint" data-i18n="opt_install_system_hint"></div></span>
-          <label class="toggle"><input type="checkbox" id="o-install-system"><span></span></label></div>
-        <div class="switch hidden" id="install-system-priv-row"><span class="lbl" data-i18n="opt_system_priv">Mount as privileged (priv-app)</span><label class="toggle"><input type="checkbox" id="o-install-system-priv"><span></span></label></div>
+          <label class="toggle"><input type="checkbox" id="o-install-system" aria-labelledby="o-install-system-label"><span></span></label></div>
+        <div class="switch hidden" id="install-system-priv-row"><span class="lbl" id="o-install-system-priv-label" data-i18n="opt_system_priv">Mount as privileged (priv-app)</span><label class="toggle"><input type="checkbox" id="o-install-system-priv" aria-labelledby="o-install-system-priv-label"><span></span></label></div>
 
         <button class="btn block" id="install-btn" data-i18n="btn_install">Install</button>
       </div>
@@ -94,8 +96,8 @@
       <div class="card hidden" id="progress-card">
         <div class="switch"><span class="lbl" id="phase-text" data-i18n="phase_starting">Starting</span>
           <button class="btn sec" id="cancel-btn" data-i18n="btn_cancel">Cancel</button></div>
-        <div class="progress"><i id="bar"></i></div>
-        <div class="log" id="log"></div>
+        <div class="progress" role="progressbar" aria-labelledby="phase-text" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
+        <div class="log" id="log" role="log"></div>
       </div>
 
       <div class="card">
@@ -107,7 +109,8 @@
     </section>
 
     <!-- OPTIONS -->
-    <section id="tab-options" class="tab">
+    <div id="notice" class="flash hidden" role="alert"></div>
+    <section id="tab-options" class="tab" role="tabpanel" aria-labelledby="tabbtn-options" tabindex="0">
       <div class="card">
         <h2 id="appearance-head" data-i18n="settings_theme">Theme</h2>
         <select id="set-theme" data-cs aria-labelledby="appearance-head">
@@ -124,14 +127,14 @@
       </div>
       <div class="card">
         <h2 data-i18n="opt_source_head">Install source</h2>
-        <div class="switch"><span class="lbl"><span data-i18n="opt_spoof">Show the Play Store as installer</span>
+        <div class="switch"><span class="lbl"><span id="o-spoof-label" data-i18n="opt_spoof">Show the Play Store as installer</span>
           <div class="hint" data-i18n="opt_spoof_hint"></div></span>
-          <label class="toggle"><input type="checkbox" id="o-spoof"><span></span></label></div>
-        <label class="field" data-i18n="opt_spoof_pkg">Installer package</label>
+          <label class="toggle"><input type="checkbox" id="o-spoof" aria-labelledby="o-spoof-label"><span></span></label></div>
+        <label class="field" for="o-spoofpkg" data-i18n="opt_spoof_pkg">Installer package</label>
         <input type="text" id="o-spoofpkg" autocomplete="off" autocapitalize="none" spellcheck="false">
-        <div class="switch"><span class="lbl"><span data-i18n="opt_deepspoof">Also spoof the initiator (packages.xml)</span>
+        <div class="switch"><span class="lbl"><span id="o-deepspoof-label" data-i18n="opt_deepspoof">Also spoof the initiator (packages.xml)</span>
           <div class="hint" data-i18n="opt_deepspoof_hint"></div></span>
-          <label class="toggle"><input type="checkbox" id="o-deepspoof"><span></span></label></div>
+          <label class="toggle"><input type="checkbox" id="o-deepspoof" aria-labelledby="o-deepspoof-label"><span></span></label></div>
         <button class="btn sec block" id="restore-source-btn" data-i18n="opt_restore">Restore original install-source</button>
         <div class="hint" data-i18n="opt_restore_hint"></div>
         <div class="muted" id="restore-status" style="font-size:12px;margin-top:6px"></div>
@@ -141,26 +144,30 @@
       </div>
 
       <div class="card">
-        <h2 data-i18n="opt_verifier_head">Play Protect verifier</h2>
+        <h2 id="verifier-head" data-i18n="opt_verifier_head">Play Protect verifier</h2>
+        <div role="radiogroup" aria-labelledby="verifier-head">
         <label class="radio"><input type="radio" name="verifier" value="restore"><span data-i18n="verifier_restore"></span></label>
         <label class="radio"><input type="radio" name="verifier" value="always_on"><span data-i18n="verifier_on"></span></label>
         <label class="radio"><input type="radio" name="verifier" value="always_off"><span data-i18n="verifier_off"></span></label>
+        </div>
         <div class="notice danger hidden" id="verifier-warn" data-i18n="verifier_off_warn"></div>
         <div class="notice hidden" id="verifier-residue"><span data-i18n="verifier_residue_note"></span> <button class="btn sec" id="verifier-clean-btn" data-i18n="verifier_residue_fix"></button></div>
-        <h2 style="margin-top:14px" data-i18n="opt_devverif">Developer Verification</h2>
+        <h2 id="devverif-head" style="margin-top:14px" data-i18n="opt_devverif">Developer Verification</h2>
+        <div role="radiogroup" aria-labelledby="devverif-head">
         <label class="radio"><input type="radio" name="devverif" value="restore"><span data-i18n="verifier_restore"></span></label>
         <label class="radio"><input type="radio" name="devverif" value="always_on"><span data-i18n="verifier_on"></span></label>
         <label class="radio"><input type="radio" name="devverif" value="always_off"><span data-i18n="verifier_off"></span></label>
+        </div>
         <div class="notice" style="margin-top:8px" data-i18n="devverif_note"></div>
       </div>
 
       <div class="card">
         <h2 data-i18n="opt_flags_head">Install flags</h2>
-        <div class="switch"><span class="lbl" data-i18n="opt_grant">Grant all runtime permissions</span><label class="toggle"><input type="checkbox" id="o-grant"><span></span></label></div>
-        <div class="switch"><span class="lbl" data-i18n="opt_test">Allow test packages</span><label class="toggle"><input type="checkbox" id="o-test"><span></span></label></div>
-        <div class="switch"><span class="lbl" data-i18n="opt_lowsdk">Bypass low target SDK block</span><label class="toggle"><input type="checkbox" id="o-lowsdk"><span></span></label></div>
-        <label class="field" data-i18n="opt_user">Target user</label>
-        <select id="o-user" data-cs></select>
+        <div class="switch"><span class="lbl" id="o-grant-label" data-i18n="opt_grant">Grant all runtime permissions</span><label class="toggle"><input type="checkbox" id="o-grant" aria-labelledby="o-grant-label"><span></span></label></div>
+        <div class="switch"><span class="lbl" id="o-test-label" data-i18n="opt_test">Allow test packages</span><label class="toggle"><input type="checkbox" id="o-test" aria-labelledby="o-test-label"><span></span></label></div>
+        <div class="switch"><span class="lbl" id="o-lowsdk-label" data-i18n="opt_lowsdk">Bypass low target SDK block</span><label class="toggle"><input type="checkbox" id="o-lowsdk" aria-labelledby="o-lowsdk-label"><span></span></label></div>
+        <span class="field" id="o-user-label" data-i18n="opt_user">Target user</span>
+        <select id="o-user" data-cs aria-labelledby="o-user-label"></select>
       </div>
 
       <div class="card">
@@ -177,7 +184,7 @@
     </section>
 
     <!-- UPDATES -->
-    <section id="tab-updates" class="tab">
+    <section id="tab-updates" class="tab" role="tabpanel" aria-labelledby="tabbtn-updates" tabindex="0">
       <div class="card">
         <h2 data-i18n="nav_updates">Updates</h2>
         <div id="vdlu-updates"></div>
@@ -185,7 +192,7 @@
     </section>
 
     <!-- ABOUT -->
-    <section id="tab-about" class="tab">
+    <section id="tab-about" class="tab" role="tabpanel" aria-labelledby="tabbtn-about" tabindex="0">
       <div class="card" style="text-align:center">
         <img src="assets/logo-icon.svg" alt="" style="width:56px;height:56px">
         <div class="ttl" style="font-size:20px;margin-top:6px" data-i18n="app_title">VD Installer</div>
@@ -243,10 +250,10 @@
 
     <!-- BROWSE MODAL -->
     <div class="modal hidden" id="browse-modal">
-      <div class="modal-box">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="browse-title">
         <div class="modal-head">
           <span id="browse-title" data-i18n="browse_title_file">Select a file</span>
-          <button class="btn sec" id="browse-close" aria-label="close">&#10005;</button>
+          <button class="btn sec" id="browse-close" data-i18n-aria="ui_close" aria-label="Close">&#10005;</button>
         </div>
         <div class="browse-path" id="browse-path"></div>
         <div class="browse-list" id="browse-list"></div>
@@ -259,10 +266,10 @@
 
     <!-- RESTORE MODAL -->
     <div class="modal hidden" id="restore-modal">
-      <div class="modal-box">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="restore-title">
         <div class="modal-head">
-          <span data-i18n="restore_title">Restore install-source</span>
-          <button class="btn sec" id="restore-close" aria-label="close">&#10005;</button>
+          <span id="restore-title" data-i18n="restore_title">Restore install-source</span>
+          <button class="btn sec" id="restore-close" data-i18n-aria="ui_close" aria-label="Close">&#10005;</button>
         </div>
         <div class="hint" data-i18n="restore_modal_hint"></div>
         <div class="browse-list" id="restore-list"></div>
@@ -275,25 +282,25 @@
 
     <!-- APP PICKER MODAL -->
     <div class="modal hidden" id="app-modal">
-      <div class="modal-box">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="app-title">
         <div class="modal-head">
           <span id="app-title" data-i18n="app_pick_title">Pick an app</span>
-          <button class="btn sec" id="app-close" aria-label="close">&#10005;</button>
+          <button class="btn sec" id="app-close" data-i18n-aria="ui_close" aria-label="Close">&#10005;</button>
         </div>
-        <input type="text" id="app-filter" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <input type="text" id="app-filter" aria-labelledby="app-title" autocomplete="off" autocapitalize="none" spellcheck="false">
         <div class="browse-list" id="app-list"></div>
       </div>
     </div>
 
     <!-- CONFIRM MODAL -->
     <div class="modal hidden" id="confirm-modal">
-      <div class="modal-box">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
         <div class="modal-head">
           <span id="confirm-title"></span>
-          <button class="btn sec" id="confirm-close" aria-label="close">&#10005;</button>
+          <button class="btn sec" id="confirm-close" data-i18n-aria="ui_close" aria-label="Close">&#10005;</button>
         </div>
         <div class="hint" id="confirm-msg" style="white-space:normal"></div>
-        <label class="switch hidden" id="confirm-check-wrap" style="margin-top:12px"><span class="lbl" id="confirm-check-label"></span><span class="toggle"><input type="checkbox" id="confirm-check"><span></span></span></label>
+        <label class="switch hidden" id="confirm-check-wrap" style="margin-top:12px"><span class="lbl" id="confirm-check-label"></span><span class="toggle"><input type="checkbox" id="confirm-check" aria-labelledby="confirm-check-label"><span></span></span></label>
         <div class="modal-foot">
           <button class="btn sec" id="confirm-cancel" data-i18n="btn_cancel">Cancel</button>
           <button class="btn" id="confirm-ok" data-i18n="confirm_ok">Confirm</button>

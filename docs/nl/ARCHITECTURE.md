@@ -50,7 +50,7 @@ WebUI (webroot/)                scripts/                         Android
   browse, scan) draaien inline, lange (install, uninstall) koppelen een worker los en geven een `opid`
   terug.
 - **`scripts/worker.sh`**, de losgekoppelde installatie-engine: de vier installatiemodi, de
-  verifier-schakelaar, de installatiebron-spoof (tijdens de installatie of op een al geinstalleerde app),
+  verifier-schakelaar, de installatiebron-spoof (tijdens de installatie of op een al geïnstalleerde app),
   het mounten van een app als systeem-app, het herstellen van de installatiebron, en de sessie-API van de
   package manager. Het schrijft
   voortgang naar een bestand dat de WebUI pollt, en overleeft het sluiten van de WebUI (`setsid`, en het
@@ -69,20 +69,20 @@ WebUI (webroot/)                scripts/                         Android
   initiator worden rechtstreeks in `packages.xml` geschreven (ABX-bewust), een enkel globaal element dat
   voor elke gebruiker geldt. Ze leegmaken is het systeem-app-patroon, ze instellen is de
   Play-installatie-spoof.
-- **Systeem-apps, systemless.** Het mounten van een geinstalleerde app als systeem-app kopieert het naar
+- **Systeem-apps, systemless.** Het mounten van een geïnstalleerde app als systeem-app kopieert het naar
   een overlay-module onder `/data/adb/modules` met de juiste SELinux-context (optioneel `priv-app` met
   een gegenereerde permissie-allowlist) en raakt `/system` nooit aan. Een Verify-actie controleert elke
   mount.
 - **Herstartvrij.** Een zelfstandige WebUI-module met niets om te mounten: `customize.sh` kopieert het in
   de actieve modulesmap zodat het werkt op het moment dat het geflasht wordt.
 - **Flashless updates.** De meegeleverde **VDLU**-engine werkt de module bij door alleen de gewijzigde,
-  content-adressed, ed25519-ondertekende bestanden te downloaden, geen volledige herflash.
+  inhoud-geadresseerde, ed25519-ondertekende bestanden te downloaden, geen volledige herflash.
 - **Losgekoppeld.** Lange bewerkingen draaien buiten de webview, het sluiten van de WebUI onderbreekt ze
   nooit.
 
 ## Compatibiliteitsgarantie
 
-- POSIX `sh` op het apparaat (`sh -n` slaagt, geen bashisms voorbij `local`, geen `awk`-afhankelijkheid).
+- POSIX `sh` op het apparaat (`sh -n` slaagt, geen bashisms voorbij `local`). De lezer van het binaire manifest (pakketnaam en machtigingen van een app, gelezen uit het AndroidManifest) gebruikt `awk`, geleverd door de BusyBox van de root-manager.
 - `pm` / `dumpsys` / `settings` / `cmd` zijn de enige gebruikte framework-tools, alle via `/system/bin`.
 - Gebundelde binaries (`jq`, `abx2xml`/`xml2abx`) zijn optioneel voor het gangbare pad en dragen
   herkomst, de ABX-converter gebruikt de eigen `/system/bin/abx2xml` van het apparaat waar aanwezig en valt terug op de gebundelde kopie.

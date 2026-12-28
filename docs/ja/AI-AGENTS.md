@@ -48,7 +48,7 @@ WebUI をスクレイピングせず、このコントラクトを使ってく�
 | `config-get` | - | 設定オブジェクト |
 | `config-set` | マージする任意の設定キー | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}`（type = apk \| archive） |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}`（デタッチ） |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}`（デタッチ） |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}`（デタッチ） |
 | `progress` | opid 文字列の base64（JSON ではない） | ライブの進行状況オブジェクト。完了時に `done:true` |
 | `cancel` | opid 文字列の base64 | `{cancelled}` |

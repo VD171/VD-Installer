@@ -70,12 +70,12 @@ risiedono in `/data/adb/vdinstaller` e sopravvivono agli aggiornamenti.
 
 Quattro schede:
 
-- **Install**, scegli una modalità, seleziona l'APK o la cartella, installa, osserva l'avanzamento dal
+- **Installa**, scegli una modalità, seleziona l'APK o la cartella, installa, osserva l'avanzamento dal
   vivo.
-- **Options**, origine dell'installazione, l'interruttore del verificatore di Play Protect, i flag di
+- **Opzioni**, origine dell'installazione, l'interruttore del verificatore di Play Protect, i flag di
   installazione e i controlli dell'aspetto (tema e scala dell'interfaccia). Tutto viene salvato automaticamente.
-- **Updates**, controlla e applica gli aggiornamenti del modulo stesso, con un banner quando un riavvio è in sospeso.
-- **About**, versione, cosa fa, requisiti, link e licenza.
+- **Aggiornamenti**, controlla e applica gli aggiornamenti del modulo stesso, con un banner quando un riavvio è in sospeso.
+- **Informazioni**, versione, cosa fa, requisiti, link e licenza.
 
 ## 5. Installare gli APK
 
@@ -85,10 +85,10 @@ Scegli la modalità nella scheda **Installa**, VDInstaller non indovina mai.
 |---|---|---|
 | **APK singolo** | un file `.apk` | una sessione di installazione, una app. |
 | **Cartella di APK** (batch) | una cartella di file `.apk` indipendenti | ogni APK viene installato per conto suo, uno dopo l'altro, un batch parziale riferisce quali hanno fallito e perché. |
-| **Archivio diviso** | un `.xapk` / `.apkm` / `.apks` / `.zip` | estratto, poi `base.apk` + split installati come un'unica app in una singola sessione (viene collocato anche l'OBB dell'XAPK, quando presente). |
-| **Cartella di split** | una cartella con i file `.apk` di split sciolti di una stessa app | gli split vengono installati come un'unica app in una singola sessione. |
+| **Archivio split** | un `.xapk` / `.apkm` / `.apks` / `.zip` | estratto, poi `base.apk` + split installati come un'unica app in una singola sessione (viene collocato anche l'OBB dell'XAPK, quando presente). |
+| **Cartella split** | una cartella con i file `.apk` di split sciolti di una stessa app | gli split vengono installati come un'unica app in una singola sessione. |
 
-Un'app "divisa" è un APK suddiviso in una base più APK di configurazione per densità / per ABI / per lingua;
+Un'app "divisa" è un APK suddiviso in una base più APK di configurazione per densità / per ABI / per lingua,
 devono essere installati **insieme** in un'unica sessione, cosa che le modalità di split fanno per te.
 
 ### 5.1 La finestra Sfoglia
@@ -96,8 +96,8 @@ devono essere installati **insieme** in un'unica sessione, cosa che le modalità
 **Sfoglia** apre un selettore di file che elenca cartelle e file installabili di un percorso:
 
 - Tocca una **cartella** per entrarci, **Su** risale alla cartella superiore.
-- In una modalità file (APK singolo / Archivio diviso), tocca un **file** per selezionarlo.
-- In una modalità cartella (Cartella di APK / Cartella di split), entra nella cartella e tocca **Usa questa cartella**.
+- In una modalità file (APK singolo / Archivio split), tocca un **file** per selezionarlo.
+- In una modalità cartella (Cartella di APK / Cartella split), entra nella cartella e tocca **Usa questa cartella**.
 
 ### 5.2 Avanzamento, annulla, riprendi
 
@@ -124,7 +124,7 @@ caricata manualmente. VDInstaller può invece presentare l'origine come il Play 
   Play, non solo al momento dell'installazione. Scegli l'app, conferma, e riscrive l'installatore e
   l'iniziatore in `packages.xml` nello stesso modo ABX-aware, applicandosi **dopo il prossimo riavvio**. Un
   installatore di store viene rifiutato su un'app di sistema, poiché sarebbe una spia.
-- **Ripristina l'origine dell'installazione originale**, esamina una cronologia di backup e ripristina un
+- **Ripristina l'origine di installazione iniziale**, esamina una cronologia di backup e ripristina un
   punto scelto. Il `packages.xml` attuale viene prima salvato come snapshot, così ogni modifica è
   reversibile. Si applica dopo il prossimo riavvio.
 
@@ -136,29 +136,29 @@ verificatore di pacchetti di Play Protect. Un interruttore a 3 stati:
 - **Lascia com'era** (default), disattivato solo per l'installazione, poi ripristinato al suo stato
   precedente **esatto** (nuovamente eliminato se non c'era alcun valore esplicito, poiché uno `0`/`1` dove
   non ce n'era è di per sé una spia su un dispositivo stealth).
-- **Sempre attivo**, forzalo attivo e mantienilo.
-- **Sempre disattivo**, forzalo disattivo e mantienilo. La WebUI avvisa: lasciarlo disattivato è una spia
+- **Sempre acceso**, forzalo acceso e mantienilo.
+- **Sempre spento**, forzalo spento e mantienilo. La WebUI avvisa: lasciarlo disattivato è una spia
   di stealth e disabilita una scansione malware per ogni installazione.
 
 Se un'esecuzione precedente o un altro strumento ha lasciato un'impostazione residua del verificatore, la
 vista la segnala e offre un **Ripristina il valore di fabbrica** con un solo tocco. La scelta è tua e non è mai automatica.
 
-### 6.3 Developer Verification
+### 6.3 Verifica sviluppatore (Developer Verification)
 
 La Developer Verification di Android del 2026 impedisce l'installazione di app da sviluppatori non
 registrati sui dispositivi certificati, ma è applicata da un **servizio separato**, non da Play Protect, e
 un'**installazione come root ne è già esente** (la stessa esenzione che ottengono le installazioni ADB).
 VDInstaller installa comunque i tuoi APK, quindi questo interruttore è **al meglio delle possibilità e
-onesto**: applica una vera manopola solo se ne esiste una e non finge mai di azionare un interruttore che
-non fa nulla.
+onesto**: applica un'impostazione reale solo se ne esiste una e non finge mai di azionare un interruttore che
+non fa nulla. Offre la stessa scelta a tre stati del verificatore qui sopra (Lascia com'era / Sempre acceso / Sempre spento). Dove non esiste un'impostazione reale, la scelta non ha effetto e la WebUI lo segnala.
 
 ### 6.4 Flag di installazione
 
 | Flag | Effetto |
 |---|---|
-| **Concedi tutte le autorizzazioni di runtime** | concede ogni autorizzazione di runtime all'installazione (`-g`). |
-| **Consenti pacchetti di test** | installa pacchetti contrassegnati come solo test (`-t`). |
-| **Ignora il blocco per target SDK basso** | installa app con un `targetSdk` molto vecchio. |
+| **Concedi tutti i permessi di runtime** | concede ogni autorizzazione di runtime all'installazione (`-g`). |
+| **Consenti i pacchetti di test** | installa pacchetti contrassegnati come solo test (`-t`). |
+| **Aggira il blocco per target SDK basso** | installa app con un `targetSdk` molto vecchio. |
 | **Utente di destinazione** | l'id utente di Android per cui installare (default `0`). |
 
 ### 6.5 Restare nascosti
@@ -177,7 +177,7 @@ e, facoltativamente, la contrassegna come **privilegiata** (`priv-app`) con una 
 riavvio. Il montaggio è systemless e reversibile: entra in vigore su un gestore compatibile o dopo il
 prossimo riavvio, e può essere smontato.
 
-Un'azione **Verifica** controlla ogni montaggio, confermando il contesto SELinux, che l'origine di
+Un'azione **Verifica i montaggi** controlla ogni montaggio, confermando il contesto SELinux, che l'origine di
 installazione sia assente per tutti gli utenti e che un'app privilegiata porti la sua allowlist, così puoi
 vedere che ogni app montata resta all'interno del pattern dell'app di sistema.
 

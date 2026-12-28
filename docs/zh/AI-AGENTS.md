@@ -47,7 +47,7 @@ sh /data/adb/modules/vdinstaller/scripts/helper.sh <verb> <base64(JSON-args)>
 | `config-get` | - | 配置对象 |
 | `config-set` | 任意要合并的配置键 | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}`（type = apk \| archive） |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}`（分离） |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}`（分离） |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}`（分离） |
 | `progress` | opid 字符串的 base64（非 JSON） | 实时进度对象，完成时为 `done:true` |
 | `cancel` | opid 字符串的 base64 | `{cancelled}` |

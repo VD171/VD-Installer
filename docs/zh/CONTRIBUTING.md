@@ -29,7 +29,7 @@
 
 # 贡献指南
 
-欢迎贡献, issues、pull requests、翻译和文档。本项目力求让贡献变得简单而友好。
+欢迎贡献，issues、pull requests、翻译和文档。本项目力求让贡献变得简单而友好。
 
 ## 欢迎 AI 贡献者
 

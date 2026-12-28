@@ -70,38 +70,38 @@ integridad obligatoria `.sha256` que **aborta** si el zip está corrupto o trunc
 
 Cuatro pestañas:
 
-- **Install**, elige un modo, selecciona el APK o la carpeta, instala y observa el progreso en vivo.
-- **Options**, origen de instalación, el interruptor del verificador de Play Protect, los flags de
+- **Instalar**, elige un modo, selecciona el APK o la carpeta, instala y observa el progreso en vivo.
+- **Opciones**, origen de instalación, el interruptor del verificador de Play Protect, los flags de
   instalación y los controles de apariencia (tema y escala de la interfaz). Todo se guarda automáticamente.
-- **Updates**, busca y aplica las actualizaciones propias del módulo, con un banner cuando hay un reinicio pendiente.
-- **About**, versión, qué hace, requisitos, enlaces y licencia.
+- **Actualizaciones**, busca y aplica las actualizaciones propias del módulo, con un banner cuando hay un reinicio pendiente.
+- **Acerca de**, versión, qué hace, requisitos, enlaces y licencia.
 
 ## 5. Instalar APKs
 
-Eliges el modo en la pestaña **Install**, VDInstaller nunca adivina.
+Eliges el modo en la pestaña **Instalar**, VDInstaller nunca adivina.
 
 | Modo | Lo que proporcionas | Qué ocurre |
 |---|---|---|
-| **APK individual** | un archivo `.apk` | una sesión de instalación, una app. |
+| **APK único** | un archivo `.apk` | una sesión de instalación, una app. |
 | **Carpeta de APKs** (batch) | una carpeta de archivos `.apk` independientes | cada APK se instala por su cuenta, uno tras otro, un batch parcial informa cuáles fallaron y por qué. |
-| **Archivo split** | un `.xapk` / `.apkm` / `.apks` / `.zip` | se extrae, luego `base.apk` + los splits se instalan como una app en una sola sesión (el OBB del XAPK también se coloca, cuando existe). |
-| **Carpeta split** | una carpeta con los archivos `.apk` split sueltos de una app | los splits se instalan como una app en una sola sesión. |
+| **Archivo dividido** | un `.xapk` / `.apkm` / `.apks` / `.zip` | se extrae, luego `base.apk` + los splits se instalan como una app en una sola sesión (el OBB del XAPK también se coloca, cuando existe). |
+| **Carpeta de splits** | una carpeta con los archivos `.apk` split sueltos de una app | los splits se instalan como una app en una sola sesión. |
 
 Una app "split" es un APK dividido en una base más APKs de configuración por densidad / por ABI / por
 idioma, deben instalarse **juntos** en una sola sesión, que es lo que hacen por ti los modos Split.
 
-### 5.1 El diálogo Browse
+### 5.1 El diálogo Explorar
 
-**Browse** abre un selector de archivos que lista carpetas y archivos instalables en una ruta:
+**Explorar** abre un selector de archivos que lista carpetas y archivos instalables en una ruta:
 
-- Toca una **carpeta** para entrar en ella, **Up** va al directorio superior.
-- En un modo de archivo (APK individual / Archivo split), toca un **archivo** para seleccionarlo.
-- En un modo de carpeta (Carpeta de APKs / Carpeta split), navega hasta la carpeta y toca **Use this folder**.
+- Toca una **carpeta** para entrar en ella, **Subir** va al directorio superior.
+- En un modo de archivo (APK único / Archivo dividido), toca un **archivo** para seleccionarlo.
+- En un modo de carpeta (Carpeta de APKs / Carpeta de splits), navega hasta la carpeta y toca **Usar esta carpeta**.
 
 ### 5.2 Progreso, cancelar, reanudar
 
 Las instalaciones se ejecutan como un **proceso root desacoplado**. Una tarjeta de progreso muestra la
-fase, **Cancel** la detiene. Si cierras la WebUI a mitad de la instalación, esta continúa y la interfaz
+fase, **Cancelar** la detiene. Si cierras la WebUI a mitad de la instalación, esta continúa y la interfaz
 se reconecta por id de operación cuando la vuelves a abrir.
 
 ## 6. Opciones
@@ -133,32 +133,34 @@ Una instalación cargada de forma lateral puede ser rechazada con
 `INSTALL_FAILED_VERIFICATION_FAILURE` por el verificador de paquetes de Play Protect. Un interruptor de
 3 posiciones:
 
-- **Mantener como estaba** (por defecto), desactivado solo durante la instalación, luego restaurado a
+- **Dejar como estaba** (por defecto), desactivado solo durante la instalación, luego restaurado a
   su estado **exacto** anterior (borrado de nuevo si no había un valor explícito, ya que un `0`/`1` donde
   no había ninguno es en sí mismo una pista en un dispositivo sigiloso).
-- **Siempre activado**, fuérzalo activado y mantenlo.
-- **Siempre desactivado**, fuérzalo desactivado y mantenlo. La WebUI advierte: dejarlo desactivado es
+- **Siempre encendido**, fuérzalo activado y mantenlo.
+- **Siempre apagado**, fuérzalo desactivado y mantenlo. La WebUI advierte: dejarlo desactivado es
   una pista de sigilo y desactiva un escaneo de malware en cada instalación.
 
 Si una ejecución anterior u otra herramienta dejó un ajuste residual del verificador, la vista lo señala y
 ofrece un **Restaurar a valores de fábrica** con un solo toque. Es tu elección y nunca es automático.
 
-### 6.3 Developer Verification
+### 6.3 Verificación de Desarrollador (Developer Verification)
 
 La Developer Verification de 2026 de Android bloquea la instalación de apps de desarrolladores no
 registrados en dispositivos certificados, pero la aplica un **servicio aparte**, no Play Protect, y una
 **instalación root ya está exenta** de ella (la misma exención que obtienen las instalaciones por ADB).
 VDInstaller instala tus APKs de todos modos, así que este interruptor es **el mejor esfuerzo y honesto**:
-aplica una perilla real solo si existe y nunca finge accionar un interruptor que no hace nada.
+aplica un ajuste real solo si existe y nunca finge accionar un interruptor que no hace nada. Ofrece
+la misma elección de tres posiciones que el verificador de arriba (Dejar como estaba / Siempre encendido / Siempre apagado). Donde no existe un ajuste real, la elección no tiene efecto y la
+WebUI lo indica.
 
 ### 6.4 Flags de instalación
 
 | Flag | Efecto |
 |---|---|
-| **Conceder todos los permisos en tiempo de ejecución** | concede cada permiso en tiempo de ejecución al instalar (`-g`). |
+| **Conceder todos los permisos de runtime** | concede cada permiso en tiempo de ejecución al instalar (`-g`). |
 | **Permitir paquetes de prueba** | instala paquetes marcados como solo de prueba (`-t`). |
-| **Omitir el bloqueo por targetSdk bajo** | instala apps con un `targetSdk` muy antiguo. |
-| **Usuario destino** | el id de usuario de Android para el que instalar (por defecto `0`). |
+| **Saltarse el bloqueo de target SDK bajo** | instala apps con un `targetSdk` muy antiguo. |
+| **Usuario de destino** | el id de usuario de Android para el que instalar (por defecto `0`). |
 
 ### 6.5 Mantenerse oculto
 
@@ -175,7 +177,7 @@ generada. Su origen de instalación se limpia al patrón de app del sistema (ins
 así que no parece instalada desde una tienda, aplicado tras el siguiente reinicio. El montaje es systemless
 y reversible: entra en vigor en un gestor compatible o tras el siguiente reinicio, y se puede desmontar.
 
-Una acción **Verify** audita cada montaje, confirmando el contexto SELinux, que el origen de instalación
+Una acción **Verificar montajes** audita cada montaje, confirmando el contexto SELinux, que el origen de instalación
 está ausente para todos los usuarios y que una app privilegiada lleva su allowlist, para que puedas ver que
 cada app montada permanece dentro del patrón de app del sistema.
 
@@ -194,7 +196,7 @@ raspes la WebUI.
 ## 8. Resolución de problemas y preguntas frecuentes
 
 **Obtengo `INSTALL_FAILED_VERIFICATION_FAILURE`.** Ese es el verificador de paquetes de Play Protect.
-Con el interruptor del verificador en **Mantener como estaba** (el valor por defecto), VDInstaller lo
+Con el interruptor del verificador en **Dejar como estaba** (el valor por defecto), VDInstaller lo
 desactiva durante la instalación y lo restaura, así que no ocurre.
 
 **Activé el origen Play Store pero la app sigue pareciendo cargada de forma lateral.** La parte del

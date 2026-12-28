@@ -77,8 +77,8 @@ Play Protect ممکن است `INSTALL_FAILED_VERIFICATION_FAILURE` بدهد، ا
 - **نه "sideloaded":** به صورت اختیاری منبع نصب را Play Store نشان می‌دهد، هم به عنوان نصب‌کننده (در
   زمان نصب) و هم به عنوان آغازگر (از طریق یک ویرایش `packages.xml` با آگاهی از ABX).
 - **نصب به عنوان برنامه سیستمی:** به صورت اختیاری یک برنامه را در یک overlay از نوع systemless برای
-  system یا priv-app سوار می‌کند (با یک allowlist مجوزهای ممتاز تولیدشده)، به جای نصب کاربری معمولی.
-- **تعمیر برنامه‌ی از پیش نصب‌شده هم:** منبع نصب برنامه‌ای را که همین حالا دارید جعل می‌کند، یا آن را از
+  system یا priv-app mount می‌کند (با یک allowlist مجوزهای ممتاز تولیدشده)، به جای نصب کاربری معمولی.
+- **اصلاح اپی که قبلاً نصب کرده‌اید:** منبع نصب برنامه‌ای را که همین حالا دارید جعل می‌کند، یا آن را از
   یک snapshot ذخیره‌شده بازمی‌گرداند.
 - **جدا و قابل ازسرگیری:** نصب‌ها به صورت یک فرآیند روت جدا اجرا می‌شوند؛ بستن WebUI هرگز آن‌ها را قطع
   نمی‌کند، و UI با شناسه عملیات دوباره متصل می‌شود.
@@ -92,7 +92,7 @@ Play Protect ممکن است `INSTALL_FAILED_VERIFICATION_FAILURE` بدهد، ا
 این پروژه از مشارکت‌کنندگان هوش مصنوعی و عامل‌ها استقبال می‌کند. موتور از طریق یک قرارداد headless کوچک
 (`scripts/helper.sh <verb> <base64(JSON)>`) به JSON صحبت می‌کند که در
 [docs/AI-AGENTS.md](docs/AI-AGENTS.md) مستند شده است، بنابراین یک عامل می‌تواند هر کاری را که WebUI
-می‌تواند انجام دهد, WebUI را scrape نکنید. وصله‌های هوش مصنوعی به همان معیار بازبینی هر وصله دیگری
+می‌تواند انجام دهد، WebUI را scrape نکنید. وصله‌های هوش مصنوعی به همان معیار بازبینی هر وصله دیگری
 پایبند هستند.
 
 ## نصب
@@ -117,11 +117,11 @@ VDInstaller به صورت روت اجرا می‌شود و APKهایی را که
 
 ## به‌روزرسانی‌های تدریجی (VDLU)
 
-VD Installer با موتور **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** عرضه می‌شود (تعبیه‌شده در `module/vdlu/`): ماژول با گرفتن فقط فایل‌هایی که تغییر کرده‌اند خود را به‌روز می‌کند (بلاب‌های آدرس‌دهی‌شده بر پایهٔ محتوا + یک `manifest.json` امضاشده)، به جای دانلود دوبارهٔ کل `.zip`. نمایه **سخت‌سازی‌شده**: امضای ed25519 اجباری است و بازگشت به نسخهٔ پایین‌تر مسدود می‌شود؛ `.zip` کامل همچنان به‌عنوان جایگزین معتبر می‌ماند.
+VD Installer با موتور **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** عرضه می‌شود (تعبیه‌شده در `module/vdlu/`): ماژول با گرفتن فقط فایل‌هایی که تغییر کرده‌اند خود را به‌روز می‌کند (بلاب‌های آدرس‌دهی‌شده بر پایهٔ محتوا + یک `manifest.json` امضاشده)، به جای دانلود دوبارهٔ کل `.zip`. نمایه **Hardened**: امضای ed25519 اجباری است و بازگشت به نسخهٔ پایین‌تر مسدود می‌شود؛ `.zip` کامل همچنان به‌عنوان جایگزین معتبر می‌ماند.
 
 - **فقط LIVE** (بدون راه‌اندازی مجدد): به‌روزرسانی‌ها در بوت بعدی از طریق `service.sh` در پس‌زمینه اعمال می‌شوند، و وقتی هیچ feed در دسترس نباشد کاری انجام نمی‌دهند.
 - **وضعیت** در `/data/adb/vdinstaller/vdlu/`، بیرون از ماژول، تا پس از فلش مجدد باقی بماند.
-- **WebUI:** یک پنل **به‌روزرسانی‌ها** با یک اعلان پیشرفت و دکمهٔ لغو؛ به‌روزرسانی خودکار اختیاری است.
+- **WebUI:** یک پنل **به‌روزرسانی‌ها** با یک اعلان پیشرفت و دکمهٔ لغو؛ به‌روزرسانی خودکار به‌طور پیش‌فرض روشن است و می‌توان آن را از همان‌جا خاموش کرد.
 
 ## مستندات
 
@@ -130,12 +130,12 @@ VD Installer با موتور **[VDLiveUpdate](https://github.com/VD171/VDLiveUpd
 
 ## همچنین ببینید
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: جعل سراسری اثرانگشت دستگاه و Play Integrity، برای کل دستگاه با دامنهٔ هر اپ و یک WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: جعل سراسری اثرانگشت دستگاه، برای کل دستگاه با دامنهٔ هر اپ و یک WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: پشتیبان‌گیری و بازیابی کامل اپ و داده با root، که به‌طور کامل از یک WebUI اداره می‌شود.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: یک دیمون SSH مستقل با root (Dropbear).
-- **[VDGoogle](https://github.com/VD171/VD-Google)**: سرویس‌های Google شما (RCS، Wallet، گواهی‌های Play Integrity)، روی دستگاه‌تان از طریق روت خوانده می‌شوند.
+- **[VDGoogle](https://github.com/VD171/VD-Google)**: سرویس‌های Google شما (RCS، Wallet، گواهی‌های Play Integrity)، روی دستگاه‌تان با root خوانده می‌شوند.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: دیباگر روش‌های دستگاه که هر مورد را از طریق هر روشی که می‌تواند آن را بخواند می‌خواند و آن‌ها را کنار هم مقایسه می‌کند.
-- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: موتور به‌روزرسانی خودکار تدریجی و بدون فلش، تعبیه‌شده در ماژول‌های KernelSU، APatch و Magisk.
+- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: موتور به‌روزرسانی خودکار افزایشی و بدون فلش، تعبیه‌شده در ماژول‌های KernelSU، APatch و Magisk.
 - **[VDModules](https://github.com/VD171/VD-Modules)**: خانه و فهرست اکوسیستم اندروید VD171.
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: مجموعه‌داده‌ای از اثرانگشت‌های `build.prop` دستگاه‌های Pixel (فورک از [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: از Telegram به‌عنوان یک انباره اشیا از طریق یک Go CLI کوچک استفاده کنید.
@@ -163,7 +163,7 @@ VDInstaller تحت GNU AGPL-3.0-or-later مجوز دارد. به [LICENSE](LICEN
 Android، KernelSU، APatch، Magisk، Google Play و Play Protect به صاحبان مربوطه‌شان تعلق دارند. این
 پروژه مستقل است و به آن‌ها وابسته نیست و مورد تایید آن‌ها نیز قرار ندارد.
 
-## Tags
+## برچسب‌ها
 
 `android` `root` `kernelsu` `magisk` `apatch` `webui` `apk-installer` `sideload` `split-apk` `xapk` `vdinstaller`
 

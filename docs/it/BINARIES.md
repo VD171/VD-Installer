@@ -34,7 +34,7 @@
 - Nulla di opaco viene distribuito. Ogni binario incluso viene recuperato al **momento della build dalla sua
   fonte ufficiale a monte**, mai estratto da un dispositivo, e ogni file porta uno sha256 così il payload può
   essere riprodotto.
-- I binari sono inclusi per **tutte e quattro le ABI** (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`);
+- I binari sono inclusi per **tutte e quattro le ABI** (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`),
   l'installatore di flash li riduce a quello del dispositivo.
 - Girano in modo autonomo: la chiusura delle librerie condivise di ogni binario viene distribuita insieme e
   il motore imposta `LD_LIBRARY_PATH` sulla cartella `lib/` inclusa, così non c'è alcuna dipendenza

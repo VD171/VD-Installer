@@ -27,27 +27,27 @@
 
 ---
 
-# Politica de seguridad
+# Política de seguridad
 
-## Modelo de amenazas en una linea
+## Modelo de amenazas en una línea
 
-VDInstaller se ejecuta como root e instala APKs que el usuario elige explicitamente, apagar el verificador
-de Play Protect para una instalacion desactiva un analisis de malware, por lo que es "instalacion sin
-friccion", no "instalacion segura", instala solo APKs en los que confies.
+VDInstaller se ejecuta como root e instala APKs que el usuario elige explícitamente, apagar el verificador
+de Play Protect para una instalación desactiva un análisis de malware, por lo que es "instalación sin
+fricción", no "instalación segura", instala solo APKs en los que confíes.
 
 ## Lo que hace y lo que no hace
 
-- Restaura el verificador de paquetes a su estado previo exacto por defecto (dejar un `0`/`1` donde no habia
-  ninguno es en si mismo una senal, por eso se borra de nuevo).
-- Nunca toca tu configuracion de HMA-OSS, ocultar apps es una recomendacion que tu mismo aplicas.
-- La edicion del origen de instalacion en `packages.xml` reconoce ABX, respalda el archivo en vivo byte a
+- Restaura el verificador de paquetes a su estado previo exacto por defecto (dejar un `0`/`1` donde no había
+  ninguno es en sí mismo una señal, por eso se borra de nuevo).
+- Nunca toca tu configuración de HMA-OSS, ocultar apps es una recomendación que tú mismo aplicas.
+- La edición del origen de instalación en `packages.xml` reconoce ABX, respalda el archivo en vivo byte a
   byte antes de cualquier cambio, hace un ida y vuelta para validar y deja el archivo en vivo intacto ante
   cualquier fallo.
-- Los binarios incluidos se descargan en la compilacion desde su upstream oficial y llevan un `PROVENANCE.json`.
+- Los binarios incluidos se descargan en la compilación desde su upstream oficial y llevan un `PROVENANCE.json`.
 
 ## Reportar una vulnerabilidad
 
-Por favor, reporta primero en privado. Incluye los pasos para reproducir, la version afectada y el impacto.
+Por favor, reporta primero en privado. Incluye los pasos para reproducir, la versión afectada y el impacto.
 
 - Telegram       : [@VD_Priv8](https://t.me/VD_Priv8)
 - Channel        : [@Priv8_VD](https://t.me/Priv8_VD)

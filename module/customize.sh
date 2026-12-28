@@ -68,10 +68,11 @@ if [ -d "$MODPATH/vdlu/verify" ]; then
   done
 fi
 
-# --- integrity: flash-time .sha256 gate (STANDARDS 8; ABORT on mismatch) ---
+# --- integrity: flash-time .sha256 gate (ABORT on mismatch) ---
 # Vendored byte-identical from the shared module tooling's sha256-gate.sh (guarded by vendor-parity.sh).
 # Runs after the per-ABI pruning, so it checks the files that stay, and aborts the flash if any
 # shipped file does not match its .sha256 companion. Skips safely without `sha256sum -c`.
+[ -f "$MODPATH/.vd/sha256-gate.sh" ] || abort "! The integrity gate is missing from this zip (cut short?). Flash aborted, re-download the zip."
 . "$MODPATH/.vd/sha256-gate.sh"
 
 # --- seed persistent state (only if absent) -----------------------------
@@ -106,7 +107,7 @@ for _d in $STATE_SUBDIRS; do chmod 700 "$STATE_DIR/$_d" 2>/dev/null; done
 # --- seed the VDLU flashless-updater config (only if absent) ------------
 if [ ! -f "$STATE_DIR/vdlu/config" ] && [ -f "$MODPATH/vdlu/config.default" ]; then
   ui_print "- Seeding update engine (VDLU) configuration"
-  mkdir -p "$STATE_DIR/vdlu"
+  mkdir -p "$STATE_DIR/vdlu"; chmod 700 "$STATE_DIR/vdlu"
   cp -f "$MODPATH/vdlu/config.default" "$STATE_DIR/vdlu/config"
   chmod 600 "$STATE_DIR/vdlu/config"
 fi

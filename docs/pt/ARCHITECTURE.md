@@ -81,7 +81,7 @@ WebUI (webroot/)                scripts/                         Android
 
 ## Garantia de compatibilidade
 
-- POSIX `sh` no dispositivo (`sh -n` passa, sem bashismos além de `local`, sem dependência de `awk`).
+- POSIX `sh` no dispositivo (`sh -n` passa, sem bashismos além de `local`). O leitor do manifesto binário (nome do pacote e permissões de um app, lidos do AndroidManifest) usa `awk`, fornecido pelo BusyBox do gerenciador de root.
 - `pm` / `dumpsys` / `settings` / `cmd` são as únicas ferramentas de framework usadas, todas via
   `/system/bin`.
 - Binários embutidos (`jq`, `abx2xml`/`xml2abx`) são opcionais para o caminho comum e carregam

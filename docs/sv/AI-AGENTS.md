@@ -47,7 +47,7 @@ pollar. Skrapa inte WebUI, använd det här kontraktet.
 | `config-get` | - | config-objektet |
 | `config-set` | valfria config-nycklar att slå samman | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}` (frikopplad) |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}` (frikopplad) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (frikopplad) |
 | `progress` | base64 av opid-strängen (inte JSON) | det live förloppsobjektet, `done:true` när klart |
 | `cancel` | base64 av opid-strängen | `{cancelled}` |

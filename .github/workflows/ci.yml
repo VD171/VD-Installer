@@ -35,7 +35,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Shell lint
         run: |
@@ -47,36 +47,60 @@ jobs:
         run: |
           for f in module/update.json module/update-*.json module/webroot/config.json module/webroot/lang/*.json; do
             [ -e "$f" ] || continue
-            python3 -c "import json,sys; json.load(open('$f'))" && echo "ok $f"
+            python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$f" || { echo "invalid JSON: $f"; exit 1; }
           done
 
-      # Kit guards (STANDARDS.md §1/§7.1/§8): run the kit's own checkers against this repo.
-      - name: Kit guards (release-workflow-lint + vendor-parity)
+      # i18n accent-fold guard: a translated
+      # file whose diacritics were ASCII-folded by a sync/processing pipeline is a silent regression.
+      # Runs the SELF-CONTAINED vendored guard over the whole repo (READMEs + docs/<lang> + webroot/lang).
+      # It needs no shared canonical, so unlike vendor/engine parity it ACTUALLY GATES in CI. Skips cleanly
+      # if not vendored (deferred to the local pre-push checks), never a silent pass.
+      - name: i18n accent-fold guard
+        run: |
+          acc=""
+          for c in .github/scripts/i18n-accents.sh tooling/i18n-accents.sh; do
+            [ -f "$c" ] && { acc="$c"; break; }
+          done
+          if [ -n "$acc" ]; then sh "$acc" .; else echo "i18n-accents: not vendored here; enforced in the local pre-push checks"; fi
+
+      # a11y guard: the WebUI's own custom controls must keep complete WAI-ARIA
+      # (role=dialog+aria-modal+label, role=tab+aria-selected, role=button+tabindex) and carry no bare
+      # inline onclick. GATING since the fleet converged (2026-12-24). Self-
+      # contained vendored guard over webroot; skips clean if not vendored (deferred to the local pre-push checks).
+      - name: a11y guard (WebUI WAI-ARIA)
+        run: |
+          a11y=""
+          for c in .github/scripts/a11y-lint.sh tooling/a11y-lint.sh; do
+            [ -f "$c" ] && { a11y="$c"; break; }
+          done
+          if [ -n "$a11y" ]; then sh "$a11y" .; else echo "a11y-lint: not vendored here; enforced in the local pre-push checks"; fi
+
+      # Shared-canonical guards. The AUTHORITATIVE gate is the LOCAL pre-push
+      # checks, where the shared canonical toolkit and the module sit side by side so every guard runs. In
+      # GitHub CI the canonical toolkit is NOT reachable (it is not published alongside this repo, by design),
+      # so a guard that compares against it (vendor-parity) cannot run here; it is enforced locally before the
+      # push. Each branch below says HONESTLY whether it ran or is deferred to the local pre-push checks, never a silent pass
+      # that looks like a gate. Self-contained guards vendor in and gate in CI; parity guards that need the
+      # canonical as a reference gate in the local pre-push checks (and could gate in CI via a public checkout).
+      - name: Shared-canonical guards (release-workflow-lint + vendor-parity)
         run: |
           # release-workflow-lint: no draft-publish anti-pattern in this repo's release workflows
-          # (release must publish directly from CI so author=github-actions[bot]). STANDARDS §7.1.
+          # (release must publish directly from CI so author=github-actions[bot]).
           lint=""
           for c in .github/scripts/release-workflow-lint.sh tooling/release-workflow-lint.sh; do
             [ -f "$c" ] && { lint="$c"; break; }
           done
-          if [ -n "$lint" ]; then sh "$lint" .; else echo "release-workflow-lint: not vendored here; enforced in the local pre-push ritual"; fi
-          # selinux-pm-stage: this module installs APKs by session, which must stage in /data/local/tmp
-          # (system_server cannot read /data/adb under SELinux strict). Self-contained - gates HERE.
-          ps=""
-          for c in .github/scripts/selinux-pm-stage-lint.sh tooling/selinux-pm-stage-lint.sh; do
-            [ -f "$c" ] && { ps="$c"; break; }
-          done
-          if [ -n "$ps" ]; then sh "$ps" .; else echo "selinux-pm-stage: not vendored here; enforced in the local pre-push ritual"; fi
-          # vendor-parity: every vendored kit-tool copy must have the SAME LOGIC as the canonical
-          # (banner preserved). STANDARDS §8. Needs the shared kit tooling as the reference, so
-          # check the kit out beside this repo (../kit) for this step to run.
+          if [ -n "$lint" ]; then sh "$lint" .; else echo "release-workflow-lint: not vendored here; enforced in the local pre-push checks"; fi
+          # vendor-parity: every vendored tool copy must have the SAME LOGIC as the shared canonical
+          # (banner preserved). Needs the canonical tooling/ as the reference, checked out
+          # beside this repo for this step to run.
           vp=""
-          for c in tooling/vendor-parity.sh ../kit/tooling/vendor-parity.sh; do
+          for c in tooling/vendor-parity.sh; do
             [ -f "$c" ] && { vp="$c"; break; }
           done
-          if [ -n "$vp" ]; then sh "$vp" .; else echo "vendor-parity: compares against the PRIVATE canonical kit, unreachable in CI; enforced in the local pre-push ritual (intentionally not a CI gate)"; fi
+          if [ -n "$vp" ]; then sh "$vp" .; else echo "vendor-parity: compares against the shared canonical, not reachable in CI, enforced in the local pre-push checks (intentionally not a CI gate)"; fi
 
-      # Engine parity (STANDARDS §8): the VDLU engine (module/vdlu/) is vendored from a SEPARATE
+      # Engine parity: the VDLU engine (module/vdlu/) is vendored from a SEPARATE
       # canonical repo (VDLiveUpdate), OUTSIDE vendor-parity's filename scope. This guards the
       # vendored engine logic + ENGINE_VERSION + keyring against the canonical, so a silent engine
       # drift (e.g. a weaker path validator at an unchanged ENGINE_VERSION) fails loud. It SKIPs
@@ -85,13 +109,53 @@ jobs:
       - name: Engine parity (vendored VDLU engine vs canonical)
         run: |
           ep=""
-          for c in tooling/engine-parity.sh ../kit/tooling/engine-parity.sh; do
+          for c in tooling/engine-parity.sh; do
             [ -f "$c" ] && { ep="$c"; break; }
           done
-          if [ -n "$ep" ]; then sh "$ep" .; else echo "engine-parity: canonical (VDLiveUpdate) not checked out; enforced in the local pre-push ritual (could gate in CI via a PUBLIC VDLiveUpdate checkout - no secret)"; fi
+          if [ -n "$ep" ]; then sh "$ep" .; else echo "engine-parity: canonical (VDLiveUpdate) not checked out, enforced in the local pre-push checks (could gate in CI via a public VDLiveUpdate checkout)"; fi
+
+      # SELinux pm-install staging: a module that installs an APK by session MUST stage
+      # it in /data/local/tmp before `pm install-write` - system_server (which runs the install) cannot
+      # read /data/adb under SELinux strict, so the install aborts SILENTLY. Fails if any script feeds
+      # `pm install` an APK read straight from /data/adb. Skips cleanly when not vendored.
+      - name: SELinux pm-install staging lint
+        run: |
+          ps=""
+          for c in .github/scripts/selinux-pm-stage-lint.sh tooling/selinux-pm-stage-lint.sh; do
+            [ -f "$c" ] && { ps="$c"; break; }
+          done
+          if [ -n "$ps" ]; then sh "$ps" .; else echo "selinux-pm-stage-lint: not vendored here; enforced in the local pre-push checks"; fi
+
+      # Staging-name opacity: a path created under /data/local/tmp must carry a random token,
+      # never a constant name another app could look for. Skips cleanly when not vendored.
+      - name: Staging opacity lint
+        run: |
+          so=""
+          for c in .github/scripts/staging-opacity-check.sh tooling/staging-opacity-check.sh; do
+            [ -f "$c" ] && { so="$c"; break; }
+          done
+          if [ -n "$so" ]; then sh "$so" .; else echo "staging-opacity-check: not vendored here; enforced in the local pre-push checks"; fi
+
+      # Vendored-guard self-tests ("a checker that cannot fail proves nothing"). The shared canonical is
+      # unreachable in CI, so a vendored guard's "OK" is only trustworthy if the guard can still FAIL.
+      # Every vendored guard that supports --self-test injects a known violation into a throwaway fixture
+      # and asserts it is caught; this step fails CI if any vendored guard's self-test fails. Covers the
+      # flash-time sha256-gate (module/.vd/) and the CI guards (.github/scripts/). Skips cleanly if none
+      # expose --self-test. Self-contained (no canonical needed), so this ACTUALLY GATES in CI.
+      - name: Vendored guard self-tests
+        run: |
+          rc=0; ran=0
+          for g in .github/scripts/*.sh module/.vd/*.sh; do
+            [ -f "$g" ] || continue
+            grep -q -- '--self-test' "$g" || continue
+            ran=$((ran+1))
+            if sh "$g" --self-test; then echo "self-test ok: $g"; else echo "SELF-TEST FAILED: $g"; rc=1; fi
+          done
+          [ "$ran" = 0 ] && echo "no vendored guard exposes --self-test here (nothing to prove)"
+          exit $rc
 
       # NOTE: the 4-ABI gate (tooling/abi-lint.sh) and the zip weight / lite-cap report
-      # (tooling/size-report.sh) are enforced in the local pre-push conformance ritual against the
-      # built per-variant trees and flashable zips, not in CI, so this job stays cheap and build-free.
+      # (tooling/size-report.sh) run in release.yml against the BUILT output (the pruned per-variant
+      # trees and the final flashable zips), not here - this job stays cheap and build-free.
 
       # Module-specific sanity build goes here (JDK/SDK/NDK, dex, native, zip smoke test).

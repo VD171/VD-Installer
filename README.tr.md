@@ -80,10 +80,9 @@ olmadan yapar.
   anahtar değildir.
 - **"Sideload edilmiş" değil:** isteğe bağlı olarak yükleme kaynağını Play Store olarak gösterir,
   hem yükleyici (yükleme anında) hem de başlatıcı (ABX uyumlu bir `packages.xml` düzenlemesiyle).
-- **Sistem uygulaması olarak kur:** bir uygulamayı normal bir kullanıcı kurulumu yerine isteğe bağlı
-  olarak systemless bir system veya priv-app kaplamasına bağlar (oluşturulmuş bir ayrıcalıklı izin
-  listesiyle).
-- **Zaten kurulu bir uygulamayı da düzelt:** zaten sahip olduğunuz bir uygulamanın yükleme kaynağını
+- **Sistem uygulaması olarak yükle:** bir uygulamayı normal bir kullanıcı yüklemesi yerine isteğe bağlı
+  olarak systemless bir system veya priv-app kaplamasına bağlar (ayrıcalıklı izinler için oluşturulmuş bir izin verilenler listesiyle).
+- **Zaten yüklü bir uygulamayı da düzelt:** zaten sahip olduğunuz bir uygulamanın yükleme kaynağını
   taklit eder veya kaydedilmiş bir anlık görüntüden geri yükler.
 - **Ayrık ve sürdürülebilir:** yüklemeler ayrık bir root süreci olarak çalışır, WebUI'yi kapatmak
   onları asla kesmez ve arayüz işlem kimliğiyle yeniden bağlanır.
@@ -125,12 +124,12 @@ flaşlanabilir zip'leri derler, `.sha256` eşlerini yazar, `update.json`'ı dold
 
 VD Installer, **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** motorunu içerir (`module/vdlu/` içine gömülü): modül, tüm `.zip` dosyasını yeniden indirmek
 yerine yalnızca değişen dosyaları (içerik adresli bloblar + imzalı bir `manifest.json`) alarak kendini
-günceller. **Sağlamlaştırılmış** profil: ed25519 imzası zorunludur ve sürüm düşürmeleri engellenir, tam
+günceller. **Hardened** profili: ed25519 imzası zorunludur ve sürüm düşürmeleri engellenir, tam
 `.zip` bir yedek olarak geçerli kalır.
 
 - **Yalnızca LIVE** (yeniden başlatma yok): güncellemeler bir sonraki açılışta `service.sh` ile arka planda uygulanır, erişilebilir bir feed yoksa hiçbir şey yapılmaz.
 - **Durum** `/data/adb/vdinstaller/vdlu/` içinde, modülün dışında, böylece yeniden flashlamayı atlatır.
-- **WebUI:** ilerleme bildirimi (toast) ve iptal içeren bir **Güncellemeler** paneli, otomatik güncelleme isteğe bağlıdır.
+- **WebUI:** ilerleme bildirimi (toast) ve iptal içeren bir **Güncellemeler** paneli, otomatik güncelleme varsayılan olarak açıktır ve oradan kapatılabilir.
 
 ## Belgeler
 
@@ -139,17 +138,17 @@ Kılavuzlar [docs/](docs/) içinde bulunur ve GitHub wiki'sine yansıtılır. He
 
 ## Ayrıca bakınız
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: tüm cihaz çapında, uygulama başına kapsam ve WebUI ile genel cihaz parmak izi ve Play Integrity sahteleme.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: tüm cihaz çapında, uygulama başına kapsam ve WebUI ile genel cihaz parmak izi sahteleme.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: root ile tam uygulama ve veri yedekleme ve geri yükleme, tamamen bir WebUI üzerinden yönetilir.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: bağımsız, root ile çalışan bir SSH arka plan hizmeti (Dropbear).
-- **[VDGoogle](https://github.com/VD171/VD-Google)**: Google hizmetlerin (RCS, Wallet, Play Integrity doğrulamaları), cihazında root ile okunur.
+- **[VDGoogle](https://github.com/VD171/VD-Google)**: Google hizmetleriniz (RCS, Wallet, Play Integrity doğrulamaları), cihazınızda root ile okunur.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: her öğeyi onu okuyabilen her yöntemle okuyup yan yana karşılaştıran bir cihaz yöntemi hata ayıklayıcısı.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: KernelSU, APatch ve Magisk modüllerine gömülü, flash'sız, artımlı bir kendi kendini güncelleme motoru.
 - **[VDModules](https://github.com/VD171/VD-Modules)**: VD171'in Android ekosisteminin evi ve kataloğu.
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: Pixel `build.prop` parmak izlerinden oluşan bir veri kümesi ([@T3SL4](https://github.com/0x11DFE) fork'u).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: Telegram'ı küçük bir Go CLI üzerinden nesne deposu olarak kullanın.
 
-## Contacts
+## İletişim
 
 - https://vd171.ru
 - https://vd.priv8.ru

@@ -29,33 +29,33 @@
 
 # Contribuir
 
-Las contribuciones son bienvenidas, incidencias, pull requests, traducciones y documentacion. El proyecto
-busca ser facil y acogedor para contribuir.
+Las contribuciones son bienvenidas, incidencias, pull requests, traducciones y documentación. El proyecto
+busca ser fácil y acogedor para contribuir.
 
 ## Contribuidores con IA bienvenidos
 
-Las contribuciones de IA y de agentes son bienvenidas con el mismo nivel de revision que las de cualquier
-otra persona. El motor habla JSON sobre un contrato headless (`scripts/helper.sh <verb> <base64(JSON)>`);
+Las contribuciones de IA y de agentes son bienvenidas con el mismo nivel de revisión que las de cualquier
+otra persona. El motor habla JSON sobre un contrato headless (`scripts/helper.sh <verb> <base64(JSON)>`),
 consulta [docs/AI-AGENTS.md](../AI-AGENTS.md). Usa el contrato, no hagas scraping de la WebUI.
 
-## Reglas de codigo
+## Reglas de código
 
 - **Banner completo por archivo** (SPDX + contactos) al inicio de cada archivo fuente. Nunca uno recortado.
-- Codigo, identificadores, logs y comentarios en **ingles**. Comentarios solo cuando aportan algo.
-- El shell es **POSIX sh** para el dispositivo (`sh -n` debe pasar, sin bashismos mas alla de `local`, sin dependencia de `jq` en rutas de codigo que deben ejecutarse antes de que el `jq` incluido este en el PATH).
+- Código, identificadores, logs y comentarios en **inglés**. Comentarios solo cuando aportan algo.
+- El shell es **POSIX sh** para el dispositivo (`sh -n` debe pasar, sin bashismos más allá de `local`, sin dependencia de `jq` en rutas de código que deben ejecutarse antes de que el `jq` incluido esté en el PATH).
 - La WebUI es **JS puro**, sin framework, modo claro y oscuro en toda la interfaz.
 - **Nunca** una raya larga ni corta, siempre un guion `-`.
-- La compilacion es siempre **release**, nunca debug.
+- La compilación es siempre **release**, nunca debug.
 - **Nunca debilites un comportamiento real** para que algo pase, y nunca elimines contenido.
 
 ## Traducciones
 
-Las cadenas de la WebUI viven en `module/webroot/lang/<code>.json` (claves planas, base en ingles en
+Las cadenas de la WebUI viven en `module/webroot/lang/<code>.json` (claves planas, base en inglés en
 `lang/en.js`), el README tiene un `README.<code>.md` por idioma. Agrega o corrige un idioma y abre un PR.
 
 ## Licencia
 
-Al contribuir aceptas que tu contribucion se licencia bajo la GNU AGPL-3.0-or-later.
+Al contribuir aceptas que tu contribución se licencia bajo la GNU AGPL-3.0-or-later.
 
 <!-- doc-footer -->
 

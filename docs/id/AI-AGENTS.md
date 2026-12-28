@@ -48,7 +48,7 @@ Jangan scrape WebUI, gunakan kontrak ini.
 | `config-get` | - | objek konfigurasi |
 | `config-set` | kunci konfigurasi mana pun untuk digabungkan | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}` (terpisah) |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}` (terpisah) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (terpisah) |
 | `progress` | base64 dari string opid (bukan JSON) | objek progres langsung, `done:true` saat selesai |
 | `cancel` | base64 dari string opid | `{cancelled}` |

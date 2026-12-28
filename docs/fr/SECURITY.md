@@ -27,28 +27,28 @@
 
 ---
 
-# Politique de securite
+# Politique de sécurité
 
-## Modele de menace en une ligne
+## Modèle de menace en une ligne
 
-VDInstaller s'execute en tant que root et installe des APKs que l'utilisateur choisit explicitement, couper
-le verificateur Play Protect pour une installation desactive une analyse antimalware, c'est donc une
-"installation sans friction", pas une "installation sure", n'installez que des APKs de confiance.
+VDInstaller s'exécute en tant que root et installe des APKs que l'utilisateur choisit explicitement, couper
+le vérificateur Play Protect pour une installation désactive une analyse antimalware, c'est donc une
+"installation sans friction", pas une "installation sûre", n'installez que des APKs de confiance.
 
 ## Ce qu'il fait et ne fait pas
 
-- Il restaure par defaut le verificateur de paquets a son etat anterieur exact (laisser un `0`/`1` la ou il
-  n'y en avait aucun est en soi un indice, il est donc supprime de nouveau).
-- Il ne touche jamais a votre configuration HMA-OSS, masquer des apps est une recommandation que vous
-  appliquez vous-meme.
-- La modification de la source d'installation dans `packages.xml` reconnait ABX, sauvegarde le fichier actif
-  a l'octet pres avant tout changement, effectue un aller-retour pour valider et laisse le fichier actif
-  intact en cas d'echec.
-- Les binaires embarques sont telecharges lors de la compilation depuis leur upstream officiel et portent un `PROVENANCE.json`.
+- Il restaure par défaut le vérificateur de paquets à son état antérieur exact (laisser un `0`/`1` là où il
+  n'y en avait aucun est en soi un indice, il est donc supprimé de nouveau).
+- Il ne touche jamais à votre configuration HMA-OSS, masquer des apps est une recommandation que vous
+  appliquez vous-même.
+- La modification de la source d'installation dans `packages.xml` reconnaît ABX, sauvegarde le fichier actif
+  à l'octet près avant tout changement, effectue un aller-retour pour valider et laisse le fichier actif
+  intact en cas d'échec.
+- Les binaires embarqués sont téléchargés lors de la compilation depuis leur upstream officiel et portent un `PROVENANCE.json`.
 
-## Signaler une vulnerabilite
+## Signaler une vulnérabilité
 
-Veuillez signaler d'abord en prive. Incluez les etapes pour reproduire, la version affectee et l'impact.
+Veuillez signaler d'abord en privé. Incluez les étapes pour reproduire, la version affectée et l'impact.
 
 - Telegram       : [@VD_Priv8](https://t.me/VD_Priv8)
 - Channel        : [@Priv8_VD](https://t.me/Priv8_VD)

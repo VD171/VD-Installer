@@ -63,7 +63,7 @@ pemangkasan ABI di perangkat, sehingga jejak audit dikirim bersama modulnya send
 2. Ambil ulang setiap sumber yang dipatok dari URL yang dicatatnya.
 3. Ekstrak dan bandingkan sha256 tiap berkas dengan manifes.
 
-Zip yang dapat di-flash tambahan membawa pendamping `.sha256` di samping setiap berkas yang dikirim;
+Zip yang dapat di-flash tambahan membawa pendamping `.sha256` di samping setiap berkas yang dikirim,
 `customize.sh` memverifikasinya pada waktu flash dan **membatalkan** pada ketidakcocokan apa pun (zip rusak
 atau terpotong).
 

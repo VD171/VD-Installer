@@ -38,7 +38,7 @@ sem atrito", não "instalação segura", instale apenas APKs em que você confia
 ## O que ele faz e o que não faz
 
 - Por padrão, ele restaura o verificador de pacotes ao seu exato estado anterior (deixar um `0`/`1`
-  onde não havia nenhum já é um indício, então ele é apagado novamente).
+  onde não havia nenhum já é um tell, então ele é apagado novamente).
 - Ele nunca mexe na sua configuração do HMA-OSS, ocultar apps é uma recomendação que você mesmo executa.
 - A edição da origem de instalação no `packages.xml` reconhece ABX, faz backup do arquivo ativo byte a
   byte antes de qualquer alteração, faz o round-trip para validar e deixa o arquivo ativo intacto em

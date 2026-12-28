@@ -48,7 +48,7 @@ abfragst. Scrape nicht die WebUI, nutze diesen Vertrag.
 | `config-get` | - | das Konfigurationsobjekt |
 | `config-set` | beliebige zu mergende Konfigurationsschlüssel | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}` (abgekoppelt) |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}` (abgekoppelt) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (abgekoppelt) |
 | `progress` | base64 des opid-Strings (nicht JSON) | das Live-Fortschrittsobjekt, `done:true` wenn abgeschlossen |
 | `cancel` | base64 des opid-Strings | `{cancelled}` |

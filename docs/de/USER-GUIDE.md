@@ -70,40 +70,40 @@ Einstellungen liegen in `/data/adb/vdinstaller` und überstehen Updates.
 
 Vier Tabs:
 
-- **Install**, einen Modus wählen, die APK oder den Ordner auswählen, installieren, den Live-Fortschritt
+- **Installieren**, einen Modus wählen, die APK oder den Ordner auswählen, installieren, den Live-Fortschritt
   beobachten.
-- **Options**, Installationsquelle, der Schalter für den Play Protect Verifizierer, die
+- **Optionen**, Installationsquelle, der Schalter für den Play Protect Verifizierer, die
   Installations-Flags und die Steuerelemente für das Erscheinungsbild (Design und Oberflächenskalierung). Alles wird automatisch gespeichert.
 - **Updates**, nach den eigenen Updates des Moduls suchen und sie anwenden, mit einem Banner, wenn ein Neustart aussteht.
-- **About**, Version, was es tut, Voraussetzungen, Links und Lizenz.
+- **Über**, Version, was es tut, Voraussetzungen, Links und Lizenz.
 
 ## 5. APKs installieren
 
-Den Modus wählst du im Tab **Install**, VDInstaller rät nie.
+Den Modus wählst du im Tab **Installieren**, VDInstaller rät nie.
 
 | Modus | Du gibst an | Was passiert |
 |---|---|---|
-| **Single APK** | eine `.apk`-Datei | eine Installationssitzung, eine App. |
-| **Folder of APKs** (Batch) | ein Ordner mit unabhängigen `.apk`-Dateien | jede APK wird für sich installiert, eine nach der anderen, ein unvollständiger Batch meldet, welche fehlgeschlagen sind und warum. |
-| **Split archive** | ein `.xapk` / `.apkm` / `.apks` / `.zip` | wird entpackt, dann werden `base.apk` + Splits als eine App in einer einzigen Sitzung installiert (XAPK-OBB wird ebenfalls platziert, wenn vorhanden). |
-| **Split folder** | ein Ordner mit den losen Split-`.apk`-Dateien einer App | die Splits werden als eine App in einer einzigen Sitzung installiert. |
+| **Einzelne APK** | eine `.apk`-Datei | eine Installationssitzung, eine App. |
+| **Ordner mit APKs** (Batch) | ein Ordner mit unabhängigen `.apk`-Dateien | jede APK wird für sich installiert, eine nach der anderen, ein unvollständiger Batch meldet, welche fehlgeschlagen sind und warum. |
+| **Split-Archiv** | ein `.xapk` / `.apkm` / `.apks` / `.zip` | wird entpackt, dann werden `base.apk` + Splits als eine App in einer einzigen Sitzung installiert (XAPK-OBB wird ebenfalls platziert, wenn vorhanden). |
+| **Split-Ordner** | ein Ordner mit den losen Split-`.apk`-Dateien einer App | die Splits werden als eine App in einer einzigen Sitzung installiert. |
 
 Eine "Split"-App ist eine APK, die in eine Basis plus Konfigurations-APKs pro Dichte / pro ABI / pro
 Sprache aufgeteilt ist, sie müssen **zusammen** in einer Sitzung installiert werden, was die Split-Modi
 für dich erledigen.
 
-### 5.1 Der Browse-Dialog
+### 5.1 Der Durchsuchen-Dialog
 
-**Browse** öffnet einen Dateiauswähler, der Ordner und installierbare Dateien an einem Pfad auflistet:
+**Durchsuchen** öffnet einen Dateiauswähler, der Ordner und installierbare Dateien an einem Pfad auflistet:
 
-- Tippe auf einen **Ordner**, um ihn zu öffnen, **Up** geht zum übergeordneten Ordner.
-- In einem Dateimodus (Single APK / Split archive) tippe auf eine **Datei**, um sie auszuwählen.
-- In einem Ordnermodus (Folder of APKs / Split folder) navigiere in den Ordner und tippe auf **Use this folder**.
+- Tippe auf einen **Ordner**, um ihn zu öffnen, **Nach oben** geht zum übergeordneten Ordner.
+- In einem Dateimodus (Einzelne APK / Split-Archiv) tippe auf eine **Datei**, um sie auszuwählen.
+- In einem Ordnermodus (Ordner mit APKs / Split-Ordner) navigiere in den Ordner und tippe auf **Diesen Ordner verwenden**.
 
 ### 5.2 Fortschritt, Abbrechen, Fortsetzen
 
-Installationen laufen als **abgekoppelter Root-Prozess**. Eine Fortschrittskarte zeigt die Phase;
-**Cancel** stoppt sie. Wenn du die WebUI mitten in der Installation schließt, läuft die Installation
+Installationen laufen als **abgekoppelter Root-Prozess**. Eine Fortschrittskarte zeigt die Phase,
+**Abbrechen** stoppt sie. Wenn du die WebUI mitten in der Installation schließt, läuft die Installation
 weiter, und die Oberfläche koppelt sich beim erneuten Öffnen über die Operations-ID wieder an.
 
 ## 6. Optionen
@@ -117,15 +117,15 @@ dass sie per Sideload installiert wurde. VDInstaller kann die Quelle stattdessen
 
 - **Play Store als Installer anzeigen** (standardmäßig an), setzt `installerPackageName` über
   `pm install-create -i com.android.vending`. Gilt sofort.
-- **Auch den Initiator fälschen** (standardmäßig an), setzt `installInitiator` und `packageSource` durch
+- **Auch den Initiator vortäuschen** (standardmäßig an), setzt `installInitiator` und `packageSource` durch
   Bearbeiten von `/data/system/packages.xml`. Dies ist **ABX-bewusst** (dekodieren -> bearbeiten ->
   erneut kodieren, mit einem byte-genauen Backup und einem atomaren Austausch) und gilt **nach dem
   nächsten Neustart**, weil der Package-Manager `packages.xml` zwischenspeichert.
-- **Die Quelle einer installierten App fälschen**, eine bereits installierte App Play-installiert
+- **Quelle einer installierten App vortäuschen**, eine bereits installierte App Play-installiert
   aussehen lassen, nicht nur zum Installationszeitpunkt. Wähle die App, bestätige, und es schreibt den
   Installer und Initiator in `packages.xml` auf dieselbe ABX-bewusste Weise um, wirksam **nach dem
-  nächsten Neustart**. Ein Store-Installer wird bei einer System-App abgelehnt, da er ein Verräter wäre.
-- **Die ursprüngliche Installationsquelle wiederherstellen**, einen Backup-Verlauf durchsehen und einen
+  nächsten Neustart**. Ein Store-Installer wird bei einer System-App abgelehnt, da er ein verräterisches Merkmal wäre.
+- **Ursprüngliche Installationsquelle wiederherstellen**, einen Backup-Verlauf durchsehen und einen
   gewählten Punkt wiederherstellen. Die aktuelle `packages.xml` wird zuerst als Snapshot gesichert,
   sodass jede Änderung umkehrbar ist. Gilt nach dem nächsten Neustart.
 
@@ -134,33 +134,34 @@ dass sie per Sideload installiert wurde. VDInstaller kann die Quelle stattdessen
 Eine per Sideload durchgeführte Installation kann mit `INSTALL_FAILED_VERIFICATION_FAILURE` vom
 Paket-Verifizierer von Play Protect abgelehnt werden. Ein 3-Wege-Schalter:
 
-- **So lassen, wie es war** (Standard), nur für die Installation aus, danach in den **exakten**
+- **So belassen, wie er war** (Standard), nur für die Installation aus, danach in den **exakten**
   vorherigen Zustand zurückgesetzt (wieder gelöscht, wenn es keinen expliziten Wert gab, denn eine
-  `0`/`1`, wo keine war, ist auf einem Stealth-Gerät selbst ein Verräter).
+  `0`/`1`, wo keine war, ist auf einem Stealth-Gerät selbst ein verräterisches Merkmal).
 - **Immer an**, erzwinge an und behalte es bei.
-- **Immer aus**, erzwinge aus und behalte es bei. Die WebUI warnt: es aus zu lassen ist ein
-  Stealth-Verräter und deaktiviert einen Malware-Scan für jede Installation.
+- **Immer aus**, erzwinge aus und behalte es bei. Die WebUI warnt: es aus zu lassen hinterlässt eine
+  verräterische Spur und deaktiviert einen Malware-Scan für jede Installation.
 
 Wenn ein früherer Durchlauf oder ein anderes Tool eine zurückgebliebene Verifizierer-Einstellung
-hinterlassen hat, kennzeichnet die Ansicht sie und bietet mit einem Tippen **Auf Werkseinstellung zurücksetzen** an. Es ist Ihre Wahl und niemals automatisch.
+hinterlassen hat, kennzeichnet die Ansicht sie und bietet mit einem Tippen **Auf Werkseinstellung zurücksetzen** an. Es ist deine Wahl und niemals automatisch.
 
-### 6.3 Developer Verification
+### 6.3 Entwicklerverifizierung (Developer Verification)
 
 Androids Developer Verification von 2026 blockiert die Installation von Apps nicht registrierter
 Entwickler auf zertifizierten Geräten, aber sie wird von einem **separaten Dienst** durchgesetzt, nicht
 von Play Protect, und eine **Root-Installation ist bereits davon ausgenommen** (dieselbe Ausnahme, die
 ADB-Installationen erhalten). VDInstaller installiert deine APKs ungeachtet dessen, daher ist dieser
-Schalter **bestmöglich und ehrlich**: Er betätigt einen echten Regler nur, wenn einer existiert, und
-täuscht nie vor, einen Schalter umzulegen, der nichts bewirkt.
+Schalter **bestmöglich und ehrlich**: Er ändert eine echte Einstellung nur, wenn eine existiert, und
+täuscht nie vor, einen Schalter umzulegen, der nichts bewirkt. Er bietet dieselbe Wahl aus drei
+Zuständen wie der Verifizierer oben (So belassen, wie er war / Immer an / Immer aus). Wo keine echte Einstellung existiert, ist die Wahl wirkungslos und die WebUI sagt das.
 
 ### 6.4 Installations-Flags
 
 | Flag | Wirkung |
 |---|---|
 | **Alle Laufzeitberechtigungen gewähren** | gewähre jede Laufzeitberechtigung bei der Installation (`-g`). |
-| **Testpakete erlauben** | installiere als nur-Test markierte Pakete (`-t`). |
-| **Blockade bei niedrigem Target-SDK umgehen** | installiere Apps mit einem sehr alten `targetSdk`. |
-| **Zielbenutzer** | die Android-Benutzer-ID, für die installiert wird (Standard `0`). |
+| **Test-Pakete erlauben** | installiere als nur-Test markierte Pakete (`-t`). |
+| **Sperre für niedriges Target-SDK umgehen** | installiere Apps mit einem sehr alten `targetSdk`. |
+| **Zielnutzer** | die Android-Benutzer-ID, für die installiert wird (Standard `0`). |
 
 ### 6.5 Verborgen bleiben
 
@@ -178,7 +179,7 @@ geleert (leerer Installer und Initiator), sodass sie nicht store-installiert aus
 nächsten Neustart. Der Mount ist systemless und umkehrbar, er wird auf einem unterstützenden Manager
 oder nach dem nächsten Neustart aktiv und kann ausgehängt werden.
 
-Eine **Verify**-Aktion prüft jeden Mount, bestätigt den SELinux-Kontext, dass die Installationsquelle
+Eine **Einhängungen prüfen**-Aktion prüft jeden Mount, bestätigt den SELinux-Kontext, dass die Installationsquelle
 für alle Benutzer fehlt, und dass eine privilegierte App ihre Allowlist trägt, sodass du sehen kannst,
 dass jede gemountete App innerhalb des System-App-Musters bleibt.
 
@@ -198,7 +199,7 @@ die WebUI.
 ## 8. Fehlerbehebung und FAQ
 
 **Ich erhalte `INSTALL_FAILED_VERIFICATION_FAILURE`.** Das ist der Paket-Verifizierer von Play Protect.
-Wenn der Verifizierer-Schalter auf **So lassen, wie es war** steht (der Standard), schaltet VDInstaller
+Wenn der Verifizierer-Schalter auf **So belassen, wie er war** steht (der Standard), schaltet VDInstaller
 ihn für die Installation aus und stellt ihn wieder her, sodass es nicht passiert.
 
 **Ich habe die Play-Store-Quelle aktiviert, aber die App sieht immer noch nach Sideload aus.** Der

@@ -34,7 +34,7 @@
 - Nic nieprzejrzystego nie jest dostarczane. Każde dołączone binarium jest pobierane w **czasie budowania
   z oficjalnego źródła upstream**, nigdy nie jest ściągane z urządzenia, a każdy plik niesie sumę sha256,
   dzięki czemu ładunek można odtworzyć.
-- Binaria są dołączane dla **wszystkich czterech ABI** (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`);
+- Binaria są dołączane dla **wszystkich czterech ABI** (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`),
   instalator flash przycina je do jednego ABI urządzenia.
 - Działają samodzielnie: domknięcie bibliotek współdzielonych każdego binarium jest dostarczane obok, a
   silnik ustawia `LD_LIBRARY_PATH` na dołączone `lib/`, więc nie ma zależności od zainstalowanego Termux.
@@ -63,7 +63,7 @@ ABI na urządzeniu, więc ślad audytu jest dostarczany wraz z samym modułem.
 2. Pobierz ponownie każde przypięte źródło z URL, który zapisuje.
 3. Wypakuj i porównaj sumę sha256 każdego pliku z manifestem.
 
-Instalowalny zip dodatkowo niesie towarzyszący plik `.sha256` obok każdego dostarczonego pliku;
+Instalowalny zip dodatkowo niesie towarzyszący plik `.sha256` obok każdego dostarczonego pliku,
 `customize.sh` weryfikuje je w czasie instalacji flashem i **przerywa** przy jakiejkolwiek niezgodności
 (uszkodzony lub niepełny zip).
 

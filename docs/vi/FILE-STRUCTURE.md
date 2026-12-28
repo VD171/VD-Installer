@@ -30,32 +30,32 @@
 # Cấu trúc tập tin
 
 ```
-module/                         flashable module root (module.prop at the top of the zip)
-├── module.prop                 id/name/version/author/updateJson
-├── customize.sh                flash hook: per-ABI prune, .sha256 gate, config seed, reboot-free activation
-├── service.sh                  boot: VDLU flashless-update check (detached, no-op without a feed)
-├── uninstall.sh                cleanup of transient state (keeps config)
-├── update.json                 version + zipUrl for the in-app updater
-├── META-INF/.../update-binary  Magisk/KernelSU installer stub
-├── .vd/sha256-gate.sh          vendored flash-time integrity gate (aborts on mismatch)
+module/                         # gốc mô-đun có thể flash (module.prop ở thư mục gốc của zip)
+├── module.prop                 # id/name/version/author/updateJson
+├── customize.sh                # hook flash: cắt tỉa theo ABI, kiểm tra .sha256, khởi tạo config, kích hoạt không cần khởi động lại
+├── service.sh                  # khởi động: kiểm tra cập nhật không flash của VDLU (tách rời, không làm gì khi không có feed)
+├── uninstall.sh                # dọn dẹp trạng thái tạm thời (giữ config)
+├── update.json                 # phiên bản + zipUrl cho trình cập nhật trong ứng dụng
+├── META-INF/.../update-binary  # stub trình cài đặt KernelSU/APatch/Magisk
+├── .vd/sha256-gate.sh          # cổng kiểm tra toàn vẹn đi kèm, chạy khi flash (hủy khi không khớp)
 ├── scripts/
-│   ├── common.sh               shared library: ABI/PATH, pm/dumpsys/fw wrappers, JSON+jq, ABX xml_edit
-│   ├── helper.sh               WebUI JSON contract (verbs; long ops detach + opid)
-│   └── worker.sh               detached install engine (4 modes, verifier toggle, install-source spoof, session API)
-├── webroot/                    the WebUI
+│   ├── common.sh               # thư viện dùng chung: ABI/PATH, wrapper pm/dumpsys/fw, JSON+jq, ABX xml_edit
+│   ├── helper.sh               # hợp đồng JSON của WebUI (các verb, tác vụ dài tách rời + opid)
+│   └── worker.sh               # engine cài đặt tách rời (4 chế độ, công tắc trình xác minh, giả mạo nguồn cài đặt, session API)
+├── webroot/                    # WebUI
 │   ├── index.html scripts.js styles.css config.json i18n.js
-│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   shared WebUI shell (theme, scale, fonts)
-│   ├── cs-dropdown.js cs-dropdown.css                       themed custom-select
-│   ├── vdlu.js vdlu.css vdlu-i18n/                          VDLU self-update widget
-│   ├── lang/en.js + <code>.json    22-language strings
+│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   # shell WebUI dùng chung (giao diện, tỷ lệ, phông chữ)
+│   ├── cs-dropdown.js cs-dropdown.css                       # custom-select theo giao diện
+│   ├── vdlu.js vdlu.css vdlu-i18n/                          # widget tự cập nhật VDLU
+│   ├── lang/en.js + <code>.json    # chuỗi 22 ngôn ngữ
 │   └── assets/logo-icon.svg
-├── bin/<abi>/                  jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [built by CI, 4 ABIs]
-└── vdlu/                       vendored VDLiveUpdate engine (update.sh, vdlu-verify, verify/<abi>, keyring)
-docs/                           these guides (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
+├── bin/<abi>/                  # jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [do CI build, 4 ABI]
+└── vdlu/                       # engine VDLiveUpdate đi kèm (update.sh, vdlu-verify, verify/<abi>, keyring)
+docs/                           # các hướng dẫn này (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
 .github/
-├── workflows/                  VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
-└── scripts/                    build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, vdlu-pack
-README.md + README.<code>.md    22 languages
+├── workflows/                  # VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
+└── scripts/                    # build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack
+README.md + README.<code>.md    # 22 ngôn ngữ
 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 ```
 

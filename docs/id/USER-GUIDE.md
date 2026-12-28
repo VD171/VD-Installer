@@ -70,20 +70,20 @@ dan bertahan melewati pembaruan.
 
 Empat tab:
 
-- **Install**, pilih sebuah mode, pilih APK atau folder, pasang, pantau progres langsung.
-- **Options**, sumber pemasangan, sakelar verifikator Play Protect, flag pemasangan, dan kontrol
+- **Pasang**, pilih sebuah mode, pilih APK atau folder, pasang, pantau progres langsung.
+- **Opsi**, sumber pemasangan, sakelar verifikator Play Protect, flag pemasangan, dan kontrol
   tampilan (tema dan skala antarmuka). Semuanya disimpan otomatis.
-- **Updates**, periksa dan terapkan pembaruan modul itu sendiri, dengan banner saat reboot masih tertunda.
-- **About**, versi, apa yang dilakukannya, persyaratan, tautan dan lisensi.
+- **Pembaruan**, periksa dan terapkan pembaruan modul itu sendiri, dengan banner saat reboot masih tertunda.
+- **Tentang**, versi, apa yang dilakukannya, persyaratan, tautan dan lisensi.
 
 ## 5. Memasang APK
 
-Anda memilih mode di tab **Install**, VDInstaller tidak pernah menebak.
+Anda memilih mode di tab **Pasang**, VDInstaller tidak pernah menebak.
 
 | Mode | Yang Anda berikan | Yang terjadi |
 |---|---|---|
 | **APK tunggal** | sebuah berkas `.apk` | satu sesi pemasangan, satu aplikasi. |
-| **Folder APK** (batch) | sebuah folder berisi berkas `.apk` yang mandiri | tiap APK dipasang sendiri-sendiri, satu demi satu, batch yang sebagian melaporkan mana yang gagal dan mengapa. |
+| **Folder berisi APK** (batch) | sebuah folder berisi berkas `.apk` yang mandiri | tiap APK dipasang sendiri-sendiri, satu demi satu, batch yang sebagian melaporkan mana yang gagal dan mengapa. |
 | **Arsip split** | sebuah `.xapk` / `.apkm` / `.apks` / `.zip` | diekstrak, lalu `base.apk` + split dipasang sebagai satu aplikasi dalam satu sesi (OBB dari XAPK juga ditempatkan, bila ada). |
 | **Folder split** | sebuah folder berisi berkas `.apk` split lepas dari satu aplikasi | split dipasang sebagai satu aplikasi dalam satu sesi. |
 
@@ -91,18 +91,18 @@ Aplikasi "split" adalah satu APK yang dibagi menjadi sebuah base ditambah APK ko
 per-ABI / per-bahasa, semuanya harus dipasang **bersama** dalam satu sesi, yang dilakukan oleh mode split
 untuk Anda.
 
-### 5.1 Dialog Browse
+### 5.1 Dialog Telusuri
 
-**Browse** membuka pemilih berkas yang menampilkan folder dan berkas yang dapat dipasang di suatu jalur:
+**Telusuri** membuka pemilih berkas yang menampilkan folder dan berkas yang dapat dipasang di suatu jalur:
 
-- Ketuk sebuah **folder** untuk masuk ke dalamnya, **Up** naik ke folder induk.
+- Ketuk sebuah **folder** untuk masuk ke dalamnya, **Naik** naik ke folder induk.
 - Pada mode berkas (APK tunggal / Arsip split), ketuk sebuah **berkas** untuk memilihnya.
-- Pada mode folder (Folder APK / Folder split), masuk ke dalam folder lalu ketuk **Use this folder**.
+- Pada mode folder (Folder berisi APK / Folder split), masuk ke dalam folder lalu ketuk **Gunakan folder ini**.
 
 ### 5.2 Progres, batal, lanjutkan
 
-Pemasangan berjalan sebagai **proses root yang terpisah (detached)**. Kartu progres menampilkan fasenya;
-**Cancel** menghentikannya. Jika Anda menutup WebUI di tengah pemasangan, pemasangan tetap berjalan dan
+Pemasangan berjalan sebagai **proses root yang terpisah (detached)**. Kartu progres menampilkan fasenya,
+**Batal** menghentikannya. Jika Anda menutup WebUI di tengah pemasangan, pemasangan tetap berjalan dan
 antarmuka tersambung kembali berdasarkan id operasi saat Anda membukanya lagi.
 
 ## 6. Opsi
@@ -114,16 +114,16 @@ Semua di sini disimpan otomatis dan berlaku untuk pemasangan berikutnya.
 Aplikasi yang baru di-sideload mengumumkan ke setiap aplikasi yang membacanya (dan ke atestasi) bahwa ia
 di-sideload. VDInstaller dapat menampilkan sumbernya sebagai Play Store sebagai gantinya.
 
-- **Tampilkan Play Store sebagai installer** (aktif secara default), menyetel `installerPackageName`
+- **Tampilkan Play Store sebagai pemasang** (aktif secara default), menyetel `installerPackageName`
   lewat `pm install-create -i com.android.vending`. Berlaku segera.
-- **Palsukan juga inisiator** (aktif secara default), menyetel `installInitiator` dan `packageSource`
+- **Palsukan juga penginisiasi** (aktif secara default), menyetel `installInitiator` dan `packageSource`
   dengan menyunting `/data/system/packages.xml`. Ini **ABX-aware** (dekode -> sunting -> enkode ulang,
   dengan cadangan byte-persis dan pertukaran atomik) dan berlaku **setelah reboot berikutnya**, karena
   pengelola paket menyimpan `packages.xml` dalam cache.
-- **Palsukan sumber aplikasi yang sudah terpasang**, buat aplikasi yang sudah terpasang tampak dipasang
+- **Palsukan sumber aplikasi yang terpasang**, buat aplikasi yang sudah terpasang tampak dipasang
   lewat Play, bukan hanya saat pemasangan. Pilih aplikasinya, konfirmasi, dan ia menulis ulang installer
   dan inisiator di `packages.xml` dengan cara ABX-aware yang sama, berlaku **setelah reboot berikutnya**.
-  Installer toko ditolak pada aplikasi sistem, karena itu akan menjadi petunjuk.
+  Installer toko ditolak pada aplikasi sistem, karena itu akan menjadi tanda yang mudah terdeteksi.
 - **Pulihkan sumber pemasangan asli**, tinjau riwayat cadangan dan pulihkan titik yang dipilih.
   `packages.xml` saat ini di-snapshot terlebih dahulu, sehingga setiap perubahan dapat dibatalkan. Berlaku
   setelah reboot berikutnya.
@@ -135,23 +135,23 @@ Play Protect. Sebuah sakelar 3-arah:
 
 - **Biarkan apa adanya** (default), mati hanya untuk pemasangan, lalu dipulihkan ke keadaan sebelumnya
   yang **persis** (dihapus lagi jika semula tak ada nilai eksplisit, karena `0`/`1` di tempat yang semula
-  kosong itu sendiri adalah petunjuk pada perangkat stealth).
+  kosong itu sendiri adalah tanda yang mudah terdeteksi pada perangkat stealth).
 - **Selalu aktif**, paksa aktif dan pertahankan.
-- **Selalu mati**, paksa mati dan pertahankan. WebUI memperingatkan: membiarkannya mati adalah petunjuk
-  stealth dan menonaktifkan pemindaian malware untuk setiap pemasangan.
+- **Selalu nonaktif**, paksa mati dan pertahankan. WebUI memperingatkan: membiarkannya mati adalah tanda yang
+  membongkar stealth dan menonaktifkan pemindaian malware untuk setiap pemasangan.
 
 Jika suatu proses sebelumnya atau alat lain meninggalkan pengaturan verifikator sisa, tampilan ini
 menandainya dan menawarkan **Pulihkan ke bawaan** satu ketuk. Itu adalah pilihan Anda dan tidak pernah
 otomatis.
 
-### 6.3 Developer Verification
+### 6.3 Verifikasi Pengembang (Developer Verification)
 
 Developer Verification Android 2026 memblokir pemasangan aplikasi dari pengembang yang tidak terdaftar pada
 perangkat bersertifikat, tetapi ia diberlakukan oleh **layanan terpisah**, bukan Play Protect, dan
 **pemasangan sebagai root sudah dikecualikan** darinya (pengecualian yang sama yang didapat pemasangan ADB).
 VDInstaller memasang APK Anda tanpa memandang hal ini, jadi sakelar ini bersifat **upaya terbaik dan jujur**:
-ia menerapkan tombol nyata hanya jika memang ada dan tidak pernah berpura-pura membalik sakelar yang tidak
-melakukan apa-apa.
+ia menerapkan setelan nyata hanya jika memang ada dan tidak pernah berpura-pura membalik sakelar yang tidak
+melakukan apa-apa. Sakelar ini menawarkan tiga pilihan yang sama seperti verifikator di atas (Biarkan apa adanya / Selalu aktif / Selalu nonaktif). Jika tidak ada setelan nyata, pilihan itu tidak berpengaruh dan WebUI memberitahukannya.
 
 ### 6.4 Flag pemasangan
 
@@ -159,7 +159,7 @@ melakukan apa-apa.
 |---|---|
 | **Berikan semua izin runtime** | memberikan setiap izin runtime saat pemasangan (`-g`). |
 | **Izinkan paket uji** | memasang paket yang ditandai khusus uji (`-t`). |
-| **Lewati pemblokiran target SDK rendah** | memasang aplikasi dengan `targetSdk` yang sangat lama. |
+| **Lewati blokir target SDK rendah** | memasang aplikasi dengan `targetSdk` yang sangat lama. |
 | **Pengguna target** | id pengguna Android tujuan pemasangan (default `0`). |
 
 ### 6.5 Tetap tersembunyi
@@ -178,7 +178,7 @@ dikosongkan ke pola aplikasi sistem (installer dan inisiator kosong), sehingga i
 dari toko, berlaku setelah reboot berikutnya. Mount ini tanpa sistem (systemless) dan dapat dibatalkan,
 ia aktif pada pengelola yang mendukung atau setelah reboot berikutnya, dan dapat dilepas (unmount).
 
-Tindakan **Verify** mengaudit setiap mount, memastikan konteks SELinux, bahwa sumber pemasangan tidak
+Tindakan **Verifikasi mount** mengaudit setiap mount, memastikan konteks SELinux, bahwa sumber pemasangan tidak
 ada untuk semua pengguna, dan bahwa aplikasi berhak istimewa membawa daftar izinnya, sehingga Anda dapat
 melihat tiap aplikasi yang di-mount tetap berada dalam pola aplikasi sistem.
 
@@ -211,8 +211,7 @@ berlaku segera, bagian inisiator (`packages.xml`) berlaku **setelah reboot berik
 **Apakah menghapus VDInstaller akan menghapus aplikasi yang saya pasang?** Tidak, itu adalah pemasangan
 nyata milik sistem, menghapus modul hanya membersihkan keadaan internal VDInstaller sendiri.
 
-**Apakah aman?** Ia memasang APK yang Anda pilih dan, dengan verifikator mati, melewati pemindaian malware -
-pasang hanya APK yang Anda percayai. Ia tidak pernah melemahkan apa pun secara diam-diam.
+**Apakah aman?** Ia memasang APK yang Anda pilih dan, dengan verifikator mati, melewati pemindaian malware, pasang hanya APK yang Anda percayai. Ia tidak pernah melemahkan apa pun secara diam-diam.
 
 <!-- doc-footer -->
 

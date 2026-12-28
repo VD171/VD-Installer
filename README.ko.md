@@ -77,7 +77,7 @@ root 화된 휴대폰에서 사이드로드한 APK를 설치하는 것은 필요
 - **"사이드로드됨"이 아님:** 선택적으로 설치 소스를 Play 스토어로 제시합니다. 설치 프로그램(설치
   시점)과 개시자(ABX를 인식하는 `packages.xml` 편집을 통해) 모두.
 - **시스템 앱으로 설치:** 일반 사용자 설치 대신, 선택적으로 앱을 systemless system 또는 priv-app
-  오버레이에 마운트합니다(생성된 권한 허용 목록 포함).
+  오버레이에 마운트합니다(생성된 특권 권한 허용 목록 포함).
 - **이미 설치된 앱도 수정:** 이미 가지고 있는 앱의 설치 소스를 스푸핑하거나, 저장된 스냅샷에서
   복원합니다.
 - **분리 가능하고 재개 가능:** 설치는 분리된 root 프로세스로 실행됩니다. WebUI를 닫아도 중단되지
@@ -117,11 +117,11 @@ VDInstaller는 root로 실행되며 당신이 선택한 APK를 설치합니다. 
 
 ## 증분 업데이트 (VDLU)
 
-VD Installer는 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** 엔진을 포함합니다 (`module/vdlu/`에 내장). 모듈은 전체 `.zip`을 다시 내려받는 대신 변경된 파일만 가져와 자신을 업데이트합니다 (콘텐츠 주소 지정 블롭 + 서명된 `manifest.json`). **강화된** 프로파일: ed25519 서명이 필수이며 다운그레이드는 차단됩니다. 전체 `.zip`은 폴백으로 계속 유효합니다.
+VD Installer는 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** 엔진을 포함합니다 (`module/vdlu/`에 내장). 모듈은 전체 `.zip`을 다시 내려받는 대신 변경된 파일만 가져와 자신을 업데이트합니다 (콘텐츠 주소 지정 블롭 + 서명된 `manifest.json`). **Hardened** 프로파일: ed25519 서명이 필수이며 다운그레이드는 차단됩니다. 전체 `.zip`은 폴백으로 계속 유효합니다.
 
 - **LIVE 전용** (재부팅 없음): 업데이트는 `service.sh`를 통해 다음 부팅 시 백그라운드로 적용되며, 도달 가능한 피드가 없으면 아무 작업도 하지 않습니다.
 - **상태**는 `/data/adb/vdinstaller/vdlu/`에 있으며, 모듈 외부에 있으므로 재플래시 후에도 유지됩니다.
-- **WebUI:** 진행 토스트와 취소가 있는 **업데이트** 패널이며, 자동 업데이트는 옵트인입니다.
+- **WebUI:** 진행 토스트와 취소가 있는 **업데이트** 패널이며, 자동 업데이트는 기본으로 켜져 있고 그곳에서 끌 수 있습니다.
 
 ## 문서
 
@@ -130,10 +130,10 @@ VD Installer는 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)**
 
 ## 참고
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: 앱별 범위와 WebUI를 갖춘, 기기 전체의 전역 기기 지문 및 Play Integrity 스푸핑.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: 앱별 범위와 WebUI를 갖춘, 기기 전체의 전역 기기 지문 스푸핑.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: WebUI에서 전부 제어하는, root 권한의 전체 앱 및 데이터 백업과 복원.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: 독립 실행형 root SSH 데몬(Dropbear).
-- **[VDGoogle](https://github.com/VD171/VD-Google)**: 당신의 Google 서비스(RCS, Wallet, Play Integrity 증명)를 루트를 통해 기기에서 읽습니다.
+- **[VDGoogle](https://github.com/VD171/VD-Google)**: 사용자의 Google 서비스(RCS, Wallet, Play Integrity 증명)를 root를 통해 기기에서 읽습니다.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: 각 항목을 그것을 읽을 수 있는 모든 방법으로 읽어 나란히 비교하는 기기 메서드 디버거.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: KernelSU, APatch, Magisk 모듈에 내장된 플래시가 필요 없는 증분 자체 업데이트 엔진.
 - **[VDModules](https://github.com/VD171/VD-Modules)**: VD171 안드로이드 생태계의 본거지이자 카탈로그.

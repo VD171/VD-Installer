@@ -27,16 +27,16 @@
 
 ---
 
-# Codigo de conducta
+# Código de conducta
 
-Este proyecto sigue el espiritu del [Contributor Covenant](https://www.contributor-covenant.org/).
+Este proyecto sigue el espíritu del [Contributor Covenant](https://www.contributor-covenant.org/).
 
-Se respetuoso y constructivo. El acoso, los ataques personales y la discriminacion no son bienvenidos.
-Centrate en el trabajo, asume buena fe y ayuda a los recien llegados, tanto humanos como agentes de IA.
+Sé respetuoso y constructivo. El acoso, los ataques personales y la discriminación no son bienvenidos.
+Céntrate en el trabajo, asume buena fe y ayuda a los recién llegados, tanto humanos como agentes de IA.
 
 Reporta comportamientos inaceptables en privado al mantenedor (consulta [SECURITY.md](SECURITY.md) para el contacto).
 
-Los mantenedores pueden eliminar, editar o rechazar contribuciones y comentarios que violen este codigo, y
+Los mantenedores pueden eliminar, editar o rechazar contribuciones y comentarios que violen este código, y
 pueden vetar temporal o permanentemente a cualquier contribuidor por comportamientos que consideren
 inapropiados.
 

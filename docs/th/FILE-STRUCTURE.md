@@ -30,32 +30,32 @@
 # โครงสร้างไฟล์
 
 ```
-module/                         flashable module root (module.prop at the top of the zip)
-├── module.prop                 id/name/version/author/updateJson
-├── customize.sh                flash hook: per-ABI prune, .sha256 gate, config seed, reboot-free activation
-├── service.sh                  boot: VDLU flashless-update check (detached, no-op without a feed)
-├── uninstall.sh                cleanup of transient state (keeps config)
-├── update.json                 version + zipUrl for the in-app updater
-├── META-INF/.../update-binary  Magisk/KernelSU installer stub
-├── .vd/sha256-gate.sh          vendored flash-time integrity gate (aborts on mismatch)
+module/                         # โฟลเดอร์รากของโมดูลที่แฟลชได้ (module.prop อยู่ที่ระดับบนสุดของ zip)
+├── module.prop                 # id/name/version/author/updateJson
+├── customize.sh                # ฮุกการแฟลช: ตัดตาม ABI, ตรวจ .sha256, สร้าง config เริ่มต้น, เปิดใช้งานโดยไม่ต้องรีบูต
+├── service.sh                  # บูต: ตรวจการอัปเดตแบบไม่แฟลชของ VDLU (แยกตัว, ไม่ทำอะไรหากไม่มีฟีด)
+├── uninstall.sh                # ล้างสถานะชั่วคราว (เก็บ config ไว้)
+├── update.json                 # เวอร์ชัน + zipUrl สำหรับตัวอัปเดตในแอป
+├── META-INF/.../update-binary  # สตับตัวติดตั้ง KernelSU/APatch/Magisk
+├── .vd/sha256-gate.sh          # ด่านตรวจความสมบูรณ์ตอนแฟลชที่รวมมา (ยกเลิกเมื่อไม่ตรงกัน)
 ├── scripts/
-│   ├── common.sh               shared library: ABI/PATH, pm/dumpsys/fw wrappers, JSON+jq, ABX xml_edit
-│   ├── helper.sh               WebUI JSON contract (verbs; long ops detach + opid)
-│   └── worker.sh               detached install engine (4 modes, verifier toggle, install-source spoof, session API)
-├── webroot/                    the WebUI
+│   ├── common.sh               # ไลบรารีที่ใช้ร่วมกัน: ABI/PATH, ตัวหุ้ม pm/dumpsys/fw, JSON+jq, ABX xml_edit
+│   ├── helper.sh               # สัญญา JSON ของ WebUI (เวิร์บ, การดำเนินการที่ใช้เวลานานจะแยกตัว + opid)
+│   └── worker.sh               # เอนจินการติดตั้งที่แยกตัว (4 โหมด, สวิตช์ตัวตรวจสอบ, ปลอมแหล่งติดตั้ง, session API)
+├── webroot/                    # WebUI
 │   ├── index.html scripts.js styles.css config.json i18n.js
-│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   shared WebUI shell (theme, scale, fonts)
-│   ├── cs-dropdown.js cs-dropdown.css                       themed custom-select
-│   ├── vdlu.js vdlu.css vdlu-i18n/                          VDLU self-update widget
-│   ├── lang/en.js + <code>.json    22-language strings
+│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   # shell ของ WebUI ที่ใช้ร่วมกัน (ธีม, สเกล, ฟอนต์)
+│   ├── cs-dropdown.js cs-dropdown.css                       # custom-select ตามธีม
+│   ├── vdlu.js vdlu.css vdlu-i18n/                          # วิดเจ็ตอัปเดตตัวเองของ VDLU
+│   ├── lang/en.js + <code>.json    # สตริง 22 ภาษา
 │   └── assets/logo-icon.svg
-├── bin/<abi>/                  jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [built by CI, 4 ABIs]
-└── vdlu/                       vendored VDLiveUpdate engine (update.sh, vdlu-verify, verify/<abi>, keyring)
-docs/                           these guides (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
+├── bin/<abi>/                  # jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [สร้างโดย CI, 4 ABI]
+└── vdlu/                       # เอนจิน VDLiveUpdate ที่รวมมา (update.sh, vdlu-verify, verify/<abi>, keyring)
+docs/                           # คู่มือเหล่านี้ (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
 .github/
-├── workflows/                  VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
-└── scripts/                    build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, vdlu-pack
-README.md + README.<code>.md    22 languages
+├── workflows/                  # VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
+└── scripts/                    # build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack
+README.md + README.<code>.md    # 22 ภาษา
 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 ```
 

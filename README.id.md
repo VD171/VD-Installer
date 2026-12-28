@@ -120,12 +120,12 @@ pendamping `.sha256`, mengisi `update.json` dan mempublikasikan sebagai `github-
 
 VD Installer menyertakan mesin **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (tertanam di `module/vdlu/`): modul memperbarui dirinya sendiri dengan hanya
 mengambil berkas yang berubah (blob yang dialamatkan berdasarkan konten + sebuah `manifest.json` bertanda
-tangan), alih-alih mengunduh ulang seluruh `.zip`. Profil **diperkuat**: tanda tangan ed25519 wajib dan
+tangan), alih-alih mengunduh ulang seluruh `.zip`. Profil **Hardened**: tanda tangan ed25519 wajib dan
 penurunan versi diblokir, `.zip` lengkap tetap valid sebagai cadangan.
 
 - **Hanya LIVE** (tanpa boot ulang): pembaruan diterapkan pada boot berikutnya melalui `service.sh`, di latar belakang, tanpa efek apa pun ketika tidak ada feed yang dapat dijangkau.
 - **Status** di `/data/adb/vdinstaller/vdlu/`, di luar modul, sehingga bertahan dari flash ulang.
-- **WebUI:** panel **Pembaruan** dengan toast progres dan batal, pembaruan otomatis bersifat opt-in.
+- **WebUI:** panel **Pembaruan** dengan toast progres dan tombol batal, pembaruan otomatis aktif secara bawaan dan dapat dimatikan di sana.
 
 ## Dokumentasi
 
@@ -134,7 +134,7 @@ Panduan berada di [docs/](docs/) dan dicerminkan ke wiki GitHub. Lihat
 
 ## Lihat juga
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: pemalsuan sidik jari perangkat global dan Play Integrity, seluruh perangkat dengan cakupan per-aplikasi dan sebuah WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: pemalsuan sidik jari perangkat global, seluruh perangkat dengan cakupan per-aplikasi dan sebuah WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: pencadangan dan pemulihan penuh aplikasi dan data sebagai root, dikendalikan sepenuhnya dari sebuah WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: sebuah daemon SSH ber-root mandiri (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: layanan Google Anda (RCS, Wallet, atestasi Play Integrity), dibaca di perangkat melalui root.
@@ -167,7 +167,7 @@ jalankan versi yang dimodifikasi, bahkan sebagai layanan, dan Anda harus menyedi
 Android, KernelSU, APatch, Magisk, Google Play dan Play Protect adalah milik pemiliknya masing-masing.
 Proyek ini independen dan tidak berafiliasi dengan atau didukung oleh mereka.
 
-## Tags
+## Tag
 
 `android` `root` `kernelsu` `magisk` `apatch` `webui` `apk-installer` `sideload` `split-apk` `xapk` `vdinstaller`
 

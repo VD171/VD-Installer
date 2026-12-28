@@ -24,10 +24,10 @@
  */
 :root {
   --radius: 12px; --gap: 14px;
-  --accent-2: color-mix(in srgb, var(--accent) 80%, black);
+  --accent-2: var(--accent);
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
+body { margin: 0; overflow-wrap: break-word; }
 header {
   display: flex; align-items: center; gap: 10px; padding: 16px;
   background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5;
@@ -35,9 +35,10 @@ header {
 header img { width: 32px; height: 32px; }
 header .ttl { font-weight: 700; font-size: 18px; }
 header .sub { color: var(--muted); font-size: 12px; }
-nav { display: flex; gap: 4px; padding: 8px 12px 0; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 64px; z-index: 4; }
+nav { display: flex; gap: 4px; padding: 8px 12px 0; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 64px; z-index: 4; overflow-x: auto; scrollbar-width: none; }
+nav::-webkit-scrollbar { display: none; }
 nav button {
-  flex: 1; border: none; background: none; color: var(--muted); font: inherit; font-weight: 600;
+  flex: 1 0 auto; border: none; background: none; color: var(--muted); font: inherit; font-weight: 600;
   padding: 10px 6px; border-bottom: 2px solid transparent; cursor: pointer;
 }
 nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
@@ -56,7 +57,7 @@ main { padding: 16px; max-width: 760px; margin: 0 auto; }
 .mode.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .mode .mt { font-weight: 600; }
 .mode .mh { color: var(--muted); font-size: 12px; margin-top: 4px; }
-label.field { display: block; margin: 10px 0 4px; font-size: 13px; color: var(--muted); }
+.field { display: block; margin: 10px 0 4px; font-size: 13px; color: var(--muted); }
 input[type=text], input[type=number], select {
   width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px;
   background: var(--bg); color: var(--text); font: inherit;
@@ -76,14 +77,20 @@ button.btn[disabled] { opacity: .5; }
 .switch .hint { color: var(--muted); font-size: 12px; }
 .toggle { position: relative; width: 44px; height: 26px; flex: none; }
 .toggle input { opacity: 0; width: 100%; height: 100%; margin: 0; }
-.toggle span { position: absolute; inset: 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; transition: .15s; }
+.toggle span { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; transition: .15s; }
 .toggle span::after { content: ""; position: absolute; width: 20px; height: 20px; left: 2px; top: 2px; background: #fff; border-radius: 50%; transition: .15s; }
 .toggle input:checked + span { background: var(--accent); border-color: var(--accent); }
 .toggle input:checked + span::after { left: 20px; }
 .radio { display: block; padding: 8px 0; }
-.radio input { margin-right: 8px; }
-.notice { border: 1px solid var(--warn); border-radius: var(--radius); padding: 12px; background: color-mix(in srgb, var(--warn) 10%, var(--surface)); font-size: 13px; }
-.notice.danger { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+.radio input { margin-inline-end: 8px; }
+.notice { border: 1px solid var(--warn); border-radius: var(--radius); padding: 12px; background: var(--surface); font-size: 13px; }
+.notice.danger { border-color: var(--danger); }
+/* needs Chrome 111: a plain declaration before it would not act as a fallback, since var() makes it valid until it is computed */
+@supports (background: color-mix(in srgb, red 10%, blue)) {
+  :root { --accent-2: color-mix(in srgb, var(--accent) 80%, black); }
+  .notice { background: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+  .notice.danger { background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+}
 .progress { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 10px 0; }
 .progress > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
 .log { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-family: ui-monospace, monospace; font-size: 12px; white-space: pre-wrap; max-height: 240px; overflow: auto; }
@@ -93,7 +100,7 @@ button.btn[disabled] { opacity: .5; }
 @media (max-width: 480px) { .modes { grid-template-columns: 1fr; } nav { top: 64px; } }
 
 /* browse modal */
-.modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 30; padding: 16px; }
+.modal { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 30; padding: 16px; }
 .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); width: 100%; max-width: 520px; max-height: 82vh; display: flex; flex-direction: column; overflow: hidden; }
 .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); font-weight: 600; }
 .modal-head .btn { padding: 6px 12px; flex: none; }
@@ -142,3 +149,6 @@ ul { line-height: 1.6; }
 #set-theme { width: 100%; }
 /* the shared cs-dropdown.css now styles the .version-select box; the page selectors just want full width */
 .version-select { width: 100%; }
+/* keyboard focus for the custom-role controls (mode selector, list rows, tabs) */
+.mode:focus-visible, .browse-row:focus-visible, nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.flash { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 40; padding: 12px 14px; border-radius: var(--radius); background: var(--surface2); color: var(--fg); border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(0,0,0,.35); font-size: 13px; }

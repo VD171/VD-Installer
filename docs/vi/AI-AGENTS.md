@@ -48,7 +48,7 @@ và đọc đúng một đối tượng JSON trên stdout. Thành công là `{"o
 | `config-get` | - | đối tượng cấu hình |
 | `config-set` | bất kỳ khóa cấu hình nào để hợp nhất | `{saved:true}` |
 | `scan` | `{dir}` | `{dir, items:[{name,type,size}]}` (type = apk \| archive) |
-| `install` | `{mode, path \| dir, ...options}` | `{opid}` (tách rời) |
+| `install` | `{mode, path \| dir, make_system?, sys_priv?, ...options}` | `{opid}` (tách rời) |
 | `uninstall` | `{pkg, keep_data?, target_user?}` | `{opid}` (tách rời) |
 | `progress` | base64 của chuỗi opid (không phải JSON) | đối tượng tiến trình trực tiếp, `done:true` khi hoàn tất |
 | `cancel` | base64 của chuỗi opid | `{cancelled}` |

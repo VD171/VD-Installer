@@ -79,12 +79,12 @@ WebUI (webroot/)                scripts/                         Android
 
 ## Uyumluluk garantisi
 
-- Cihazda POSIX `sh` (`sh -n` geçer, `local` dışında bashism yok, `awk` bağımlılığı yok).
+- Cihazda POSIX `sh` (`sh -n` geçer, `local` dışında bashism yok). İkili manifest okuyucusu (bir uygulamanın AndroidManifest dosyasından okunan paket adı ve izinleri), root yöneticisinin BusyBox'ının sağladığı `awk` aracını kullanır.
 - Kullanılan tek çerçeve araçları `pm` / `dumpsys` / `settings` / `cmd`'dir, hepsi `/system/bin`
   üzerinden.
 - Paketlenmiş ikili dosyalar (`jq`, `abx2xml`/`xml2abx`) yaygın yol için isteğe bağlıdır ve köken
   taşır, ABX dönüştürücü, mevcut olduğu yerlerde cihazın kendi `/system/bin/abx2xml` dosyasını kullanır
-  ve paketlenmiş kopyaya geri döner.
+  aksi halde paketlenmiş kopyaya geri döner.
 
 <!-- doc-footer -->
 

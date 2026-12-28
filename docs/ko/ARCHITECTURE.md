@@ -75,11 +75,11 @@ WebUI (webroot/)                scripts/                         Android
 
 ## 호환성 보장
 
-- 기기의 POSIX `sh`(`sh -n` 통과. `local` 을 넘는 bashism 없음. `awk` 의존성 없음).
+- 기기의 POSIX `sh`(`sh -n` 통과. `local` 을 넘는 bashism 없음). 바이너리 매니페스트 리더(앱의 AndroidManifest에서 패키지 이름과 권한을 읽음)는 루트 관리자의 BusyBox가 제공하는 `awk` 를 사용합니다.
 - `pm` / `dumpsys` / `settings` / `cmd` 가 사용되는 유일한 프레임워크 도구이며, 모두 `/system/bin` 을
   경유합니다.
 - 번들 바이너리(`jq`, `abx2xml`/`xml2abx`)는 일반 경로에서는 선택 사항이며 출처를 지닙니다. ABX
-  컨버터는 존재할 경우 기기 자체의 `/system/bin/abx2xml` 을 사용하고, 번들 복사본으로 폴백합니다.
+  컨버터는 존재할 경우 기기 자체의 `/system/bin/abx2xml` 을 사용하고, 없으면 번들된 복사본으로 폴백합니다.
 
 <!-- doc-footer -->
 

@@ -83,10 +83,10 @@ WebUI (webroot/)                scripts/                         Android
 
 ## Gwarancja kompatybilności
 
-- POSIX `sh` na urządzeniu (`sh -n` przechodzi, brak bashizmów poza `local`, brak zależności od `awk`).
+- POSIX `sh` na urządzeniu (`sh -n` przechodzi, brak bashizmów poza `local`). Czytnik binarnego manifestu (nazwa pakietu i uprawnienia aplikacji, odczytywane z jej AndroidManifest) używa `awk`, dostarczanego przez BusyBox menedżera root.
 - `pm` / `dumpsys` / `settings` / `cmd` to jedyne używane narzędzia frameworka, wszystkie przez
   `/system/bin`.
-- Dołączone binaria (`jq`, `abx2xml`/`xml2abx`) są opcjonalne dla typowej ścieżki i niosą pochodzenie;
+- Dołączone binaria (`jq`, `abx2xml`/`xml2abx`) są opcjonalne dla typowej ścieżki i mają udokumentowane pochodzenie,
   konwerter ABX używa własnego `/system/bin/abx2xml` urządzenia tam, gdzie jest obecny, a w przeciwnym razie korzysta z dołączonej kopii.
 
 <!-- doc-footer -->

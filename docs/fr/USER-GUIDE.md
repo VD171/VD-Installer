@@ -70,41 +70,41 @@ Au flash, l'installateur ne conserve que l'ABI de votre appareil et exécute un 
 
 Quatre onglets :
 
-- **Install**, choisissez un mode, sélectionnez l'APK ou le dossier, installez, suivez la progression en
+- **Installer**, choisissez un mode, sélectionnez l'APK ou le dossier, installez, suivez la progression en
   direct.
 - **Options**, source d'installation, l'interrupteur du vérificateur de Play Protect, les flags
   d'installation et les commandes d'apparence (thème et échelle de l'interface). Tout est enregistré automatiquement.
-- **Updates**, recherchez et appliquez les mises à jour propres au module, avec une bannière lorsqu'un redémarrage est en attente.
-- **About**, version, ce qu'il fait, prérequis, liens et licence.
+- **Mises à jour**, recherchez et appliquez les mises à jour propres au module, avec une bannière lorsqu'un redémarrage est en attente.
+- **À propos**, version, ce qu'il fait, prérequis, liens et licence.
 
 ## 5. Installer des APK
 
-Vous choisissez le mode dans l'onglet **Install**, VDInstaller ne devine jamais.
+Vous choisissez le mode dans l'onglet **Installer**, VDInstaller ne devine jamais.
 
 | Mode | Ce que vous fournissez | Ce qui se passe |
 |---|---|---|
 | **APK unique** | un fichier `.apk` | une session d'installation, une appli. |
-| **Dossier d'APK** (batch) | un dossier de fichiers `.apk` indépendants | chaque APK est installé seul, l'un après l'autre , un batch partiel indique lesquels ont échoué et pourquoi. |
-| **Archive split** | un `.xapk` / `.apkm` / `.apks` / `.zip` | extrait, puis `base.apk` + les splits installés comme une appli en une seule session (l'OBB du XAPK est aussi placé, lorsqu'il est présent). |
-| **Dossier split** | un dossier avec les fichiers `.apk` split épars d'une appli | les splits installés comme une appli en une seule session. |
+| **Dossier d'APK** (batch) | un dossier de fichiers `.apk` indépendants | chaque APK est installé seul, l'un après l'autre, un batch partiel indique lesquels ont échoué et pourquoi. |
+| **Archive divisée** | un `.xapk` / `.apkm` / `.apks` / `.zip` | extrait, puis `base.apk` + les splits installés comme une appli en une seule session (l'OBB du XAPK est aussi placé, lorsqu'il est présent). |
+| **Dossier de splits** | un dossier avec les fichiers `.apk` split épars d'une appli | les splits installés comme une appli en une seule session. |
 
 Une appli "split" est un APK divisé en une base plus des APK de configuration par densité / par ABI / par
 langue, ils doivent être installés **ensemble** en une seule session, ce que font pour vous les modes
 Split.
 
-### 5.1 La boîte de dialogue Browse
+### 5.1 La boîte de dialogue Parcourir
 
-**Browse** ouvre un sélecteur de fichiers qui liste les dossiers et les fichiers installables à un
+**Parcourir** ouvre un sélecteur de fichiers qui liste les dossiers et les fichiers installables à un
 chemin :
 
-- Touchez un **dossier** pour y entrer, **Up** remonte au parent.
-- Dans un mode fichier (APK unique / Archive split), touchez un **fichier** pour le sélectionner.
-- Dans un mode dossier (Dossier d'APK / Dossier split), naviguez dans le dossier et touchez **Use this folder**.
+- Touchez un **dossier** pour y entrer, **Remonter** remonte au parent.
+- Dans un mode fichier (APK unique / Archive divisée), touchez un **fichier** pour le sélectionner.
+- Dans un mode dossier (Dossier d'APK / Dossier de splits), naviguez dans le dossier et touchez **Utiliser ce dossier**.
 
 ### 5.2 Progression, annuler, reprendre
 
 Les installations s'exécutent comme un **processus root détaché**. Une carte de progression affiche la
-phase, **Cancel** l'arrête. Si vous fermez la WebUI en pleine installation, celle-ci continue et
+phase, **Annuler** l'arrête. Si vous fermez la WebUI en pleine installation, celle-ci continue et
 l'interface se rattache par id d'opération quand vous la rouvrez.
 
 ## 6. Options
@@ -116,7 +116,7 @@ Tout ici est enregistré automatiquement et s'applique à la prochaine installat
 Une appli fraîchement chargée latéralement annonce à chaque appli qui la lit (et à l'attestation)
 qu'elle a été chargée latéralement. VDInstaller peut présenter la source comme la Play Store à la place.
 
-- **Afficher la Play Store comme installateur** (activé par défaut), définit `installerPackageName`
+- **Afficher le Play Store comme installateur** (activé par défaut), définit `installerPackageName`
   via `pm install-create -i com.android.vending`. S'applique immédiatement.
 - **Falsifier aussi l'initiateur** (activé par défaut), définit `installInitiator` et `packageSource`
   en éditant `/data/system/packages.xml`. C'est **compatible ABX** (décoder -> éditer -> ré-encoder, avec
@@ -139,29 +139,31 @@ le vérificateur de paquets de Play Protect. Un interrupteur à 3 positions :
 - **Garder tel quel** (par défaut), désactivé uniquement pour l'installation, puis restauré à son état
   **exact** antérieur (supprimé de nouveau s'il n'y avait pas de valeur explicite, car un `0`/`1` là où
   il n'y en avait aucune est en soi un indice sur un appareil furtif).
-- **Toujours activé**, forcez-le activé et conservez-le.
-- **Toujours désactivé**, forcez-le désactivé et conservez-le. La WebUI avertit : le laisser désactivé
-  est un indice de furtivité et désactive une analyse de malware à chaque installation.
+- **Toujours actif**, forcez-le activé et conservez-le.
+- **Toujours inactif**, forcez-le désactivé et conservez-le. La WebUI avertit : le laisser désactivé
+  laisse une trace détectable et désactive une analyse de malware à chaque installation.
 
 Si une exécution précédente ou un autre outil a laissé un réglage résiduel du vérificateur, la vue le
 signale et propose un **Rétablir la valeur d'origine** en un seul appui. C'est votre choix et ce n'est jamais automatique.
 
-### 6.3 Developer Verification
+### 6.3 Vérification Développeur (Developer Verification)
 
 La Developer Verification 2026 d'Android bloque l'installation d'applis de développeurs non enregistrés
 sur les appareils certifiés, mais elle est appliquée par un **service distinct**, pas par Play Protect,
 et une **installation root en est déjà exemptée** (la même exemption dont bénéficient les installations
 ADB). VDInstaller installe vos APK quoi qu'il arrive, donc cet interrupteur est **au mieux possible et
 honnête** : il applique un vrai réglage seulement s'il en existe un et ne prétend jamais actionner un
-interrupteur qui ne fait rien.
+interrupteur qui ne fait rien. Il offre le même choix à trois positions que le vérificateur ci-dessus
+(Garder tel quel / Toujours actif / Toujours inactif). Là où aucun vrai réglage n'existe, le choix
+est sans effet et la WebUI l'indique.
 
 ### 6.4 Flags d'installation
 
 | Flag | Effet |
 |---|---|
-| **Accorder toutes les permissions d'exécution** | accorde chaque permission d'exécution à l'installation (`-g`). |
+| **Accorder toutes les permissions runtime** | accorde chaque permission d'exécution à l'installation (`-g`). |
 | **Autoriser les paquets de test** | installe les paquets marqués test-only (`-t`). |
-| **Contourner le blocage targetSdk bas** | installe des applis avec un `targetSdk` très ancien. |
+| **Contourner le blocage de target SDK bas** | installe des applis avec un `targetSdk` très ancien. |
 | **Utilisateur cible** | l'id d'utilisateur Android pour lequel installer (par défaut `0`). |
 
 ### 6.5 Rester caché
@@ -180,7 +182,7 @@ système (installateur et initiateur vides), de sorte qu'elle ne paraît pas ins
 boutique, appliqué après le prochain redémarrage. Le montage est systemless et réversible, il devient
 actif sur un gestionnaire compatible ou après le prochain redémarrage, et peut être démonté.
 
-Une action **Verify** audite chaque montage, confirmant le contexte SELinux, que la source
+Une action **Vérifier les montages** audite chaque montage, confirmant le contexte SELinux, que la source
 d'installation est absente pour tous les utilisateurs, et qu'une appli privilégiée porte sa liste
 d'autorisations, de sorte que vous pouvez voir que chaque appli montée reste dans le motif d'appli
 système.

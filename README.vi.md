@@ -77,10 +77,10 @@ cần dùng session API bằng tay, và một app vừa cài sẽ tự khai là 
   nút giả.
 - **Không phải "sideloaded":** tùy chọn trình bày nguồn cài đặt là Play Store, cả phần trình cài (lúc
   cài) lẫn phần khởi tạo (qua một chỉnh sửa `packages.xml` có nhận biết ABX).
-- **Cài như một ứng dụng hệ thống:** tùy chọn gắn một ứng dụng vào lớp phủ system hoặc priv-app kiểu
-  systemless (kèm một allowlist quyền đặc quyền được tạo sẵn), thay vì một lần cài đặt người dùng
+- **Cài làm app hệ thống:** tùy chọn gắn một ứng dụng vào lớp phủ system hoặc priv-app kiểu
+  systemless (kèm một allowlist quyền đặc quyền được tạo tự động), thay vì một lần cài đặt người dùng
   thông thường.
-- **Sửa cả một ứng dụng đã cài sẵn:** giả mạo nguồn cài đặt của một ứng dụng bạn đã có, hoặc khôi phục
+- **Sửa cả app đã cài:** giả mạo nguồn cài đặt của một ứng dụng bạn đã có, hoặc khôi phục
   nó từ một ảnh chụp đã lưu.
 - **Tách rời và có thể tiếp tục:** các bản cài chạy như một tiến trình root tách rời, đóng WebUI không
   bao giờ làm gián đoạn chúng, và giao diện gắn kết lại theo operation id.
@@ -110,7 +110,7 @@ hiệu hóa một lần quét mã độc, nên chỉ cài những APK bạn tin 
 bảo mật thiết bị: theo mặc định trình xác minh được khôi phục về đúng trạng thái trước đó, và nó không
 bao giờ động vào thiết lập HMA-OSS của bạn. Báo lỗi theo [SECURITY.md](SECURITY.md).
 
-## Build
+## Xây dựng
 
 Luôn release, không bao giờ debug. `.github/scripts/build_bin.sh` lấy `jq` từ kho apt Termux (cùng
 với bề mặt thư viện chia sẻ của nó) và các trình chuyển đổi `abx2xml` / `xml2abx` độc lập, cho cả bốn
@@ -121,12 +121,12 @@ hành `.sha256`, điền `update.json` và phát hành dưới danh nghĩa `gith
 
 VD Installer đi kèm engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (được nhúng trong `module/vdlu/`): mô-đun tự cập nhật bằng cách chỉ tải về những
 tệp đã thay đổi (các blob định địa chỉ theo nội dung + một `manifest.json` đã ký), thay vì tải lại toàn bộ
-`.zip`. Hồ sơ **được gia cố**: chữ ký ed25519 là bắt buộc và việc hạ cấp bị chặn, `.zip` đầy đủ vẫn hợp lệ
+`.zip`. Hồ sơ **Hardened**: chữ ký ed25519 là bắt buộc và việc hạ cấp bị chặn, `.zip` đầy đủ vẫn hợp lệ
 như một phương án dự phòng.
 
 - **Chỉ LIVE** (không khởi động lại): các bản cập nhật được áp dụng ở lần khởi động kế tiếp qua `service.sh`, chạy nền, không làm gì khi không có feed nào truy cập được.
 - **Trạng thái** trong `/data/adb/vdinstaller/vdlu/`, bên ngoài mô-đun, nên nó sống sót qua một lần flash lại.
-- **WebUI:** một bảng **Cập nhật** với toast tiến trình và nút hủy, tự động cập nhật là tùy chọn (opt-in).
+- **WebUI:** một bảng **Cập nhật** với toast tiến trình và nút hủy, tự động cập nhật được bật theo mặc định và có thể tắt tại đó.
 
 ## Tài liệu
 
@@ -135,7 +135,7 @@ Các hướng dẫn nằm trong [docs/](docs/) và được mirror sang GitHub w
 
 ## Xem thêm
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: giả mạo dấu vân tay thiết bị toàn cục và Play Integrity, trên toàn thiết bị với phạm vi theo từng ứng dụng và một WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: giả mạo dấu vân tay thiết bị toàn cục, trên toàn thiết bị với phạm vi theo từng ứng dụng và một WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: sao lưu và khôi phục toàn bộ ứng dụng và dữ liệu bằng quyền root, điều khiển hoàn toàn từ một WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: một daemon SSH chạy bằng quyền root độc lập (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: các dịch vụ Google của bạn (RCS, Wallet, chứng thực Play Integrity), đọc trên thiết bị qua root.
@@ -168,7 +168,7 @@ chạy một phiên bản đã sửa đổi, kể cả dưới dạng dịch v�
 Android, KernelSU, APatch, Magisk, Google Play và Play Protect thuộc về chủ sở hữu tương ứng của chúng.
 Dự án này độc lập và không liên kết với hoặc được họ chứng thực.
 
-## Tags
+## Thẻ
 
 `android` `root` `kernelsu` `magisk` `apatch` `webui` `apk-installer` `sideload` `split-apk` `xapk` `vdinstaller`
 

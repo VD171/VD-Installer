@@ -30,32 +30,32 @@
 # 파일 구조
 
 ```
-module/                         flashable module root (module.prop at the top of the zip)
-├── module.prop                 id/name/version/author/updateJson
-├── customize.sh                flash hook: per-ABI prune, .sha256 gate, config seed, reboot-free activation
-├── service.sh                  boot: VDLU flashless-update check (detached, no-op without a feed)
-├── uninstall.sh                cleanup of transient state (keeps config)
-├── update.json                 version + zipUrl for the in-app updater
-├── META-INF/.../update-binary  Magisk/KernelSU installer stub
-├── .vd/sha256-gate.sh          vendored flash-time integrity gate (aborts on mismatch)
+module/                         # 플래시 가능한 모듈 루트 (zip 최상단의 module.prop)
+├── module.prop                 # id/name/version/author/updateJson
+├── customize.sh                # 플래시 훅: ABI별 정리, .sha256 게이트, config 시드, 재부팅 없는 활성화
+├── service.sh                  # 부팅 시: VDLU 플래시리스 업데이트 확인 (분리됨, 피드가 없으면 아무 작업도 하지 않음)
+├── uninstall.sh                # 일시적 상태 정리 (config는 유지)
+├── update.json                 # 인앱 업데이터용 버전 + zipUrl
+├── META-INF/.../update-binary  # KernelSU/APatch/Magisk 설치 프로그램 스텁
+├── .vd/sha256-gate.sh          # 내장된 플래시 시점 무결성 게이트 (불일치 시 중단)
 ├── scripts/
-│   ├── common.sh               shared library: ABI/PATH, pm/dumpsys/fw wrappers, JSON+jq, ABX xml_edit
-│   ├── helper.sh               WebUI JSON contract (verbs; long ops detach + opid)
-│   └── worker.sh               detached install engine (4 modes, verifier toggle, install-source spoof, session API)
-├── webroot/                    the WebUI
+│   ├── common.sh               # 공유 라이브러리: ABI/PATH, pm/dumpsys/fw 래퍼, JSON+jq, ABX xml_edit
+│   ├── helper.sh               # WebUI JSON 계약 (verb, 긴 작업은 분리 + opid)
+│   └── worker.sh               # 분리된 설치 엔진 (4가지 모드, verifier 토글, 설치 출처 스푸핑, 세션 API)
+├── webroot/                    # WebUI
 │   ├── index.html scripts.js styles.css config.json i18n.js
-│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   shared WebUI shell (theme, scale, fonts)
-│   ├── cs-dropdown.js cs-dropdown.css                       themed custom-select
-│   ├── vdlu.js vdlu.css vdlu-i18n/                          VDLU self-update widget
-│   ├── lang/en.js + <code>.json    22-language strings
+│   ├── ns.js boot.js shell.js theme.css fonts.css fonts/   # 공유 WebUI 셸 (테마, 배율, 글꼴)
+│   ├── cs-dropdown.js cs-dropdown.css                       # 테마가 적용된 custom-select
+│   ├── vdlu.js vdlu.css vdlu-i18n/                          # VDLU 자체 업데이트 위젯
+│   ├── lang/en.js + <code>.json    # 22개 언어 문자열
 │   └── assets/logo-icon.svg
-├── bin/<abi>/                  jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [built by CI, 4 ABIs]
-└── vdlu/                       vendored VDLiveUpdate engine (update.sh, vdlu-verify, verify/<abi>, keyring)
-docs/                           these guides (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
+├── bin/<abi>/                  # jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [CI가 빌드, ABI 4개]
+└── vdlu/                       # 내장된 VDLiveUpdate 엔진 (update.sh, vdlu-verify, verify/<abi>, keyring)
+docs/                           # 이 가이드들 (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
 .github/
-├── workflows/                  VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
-└── scripts/                    build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, vdlu-pack
-README.md + README.<code>.md    22 languages
+├── workflows/                  # VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
+└── scripts/                    # build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack
+README.md + README.<code>.md    # 22개 언어
 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE
 ```
 

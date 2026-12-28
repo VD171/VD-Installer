@@ -76,10 +76,9 @@ monitu "przyznaj su" i bez terminala.
   Verification z 2026 roku, przełącznik działa w miarę możliwości i tak to opisuje, nigdy nie jest fikcyjny.
 - **Nie "sideloaded":** opcjonalnie przedstawia źródło instalacji jako Play Store, zarówno instalatora
   (w chwili instalacji), jak i inicjatora (poprzez edycję `packages.xml` świadomą ABX).
-- **Zainstaluj jako aplikację systemową:** opcjonalnie montuje aplikację do nakładki system lub priv-app
+- **Zainstaluj jako aplikację systemową:** opcjonalnie montuje aplikację w nakładce system lub priv-app
   typu systemless (z wygenerowaną listą dozwolonych uprawnień uprzywilejowanych), zamiast zwykłej instalacji użytkownika.
-- **Napraw także już zainstalowaną aplikację:** podszywa źródło instalacji aplikacji, którą już masz,
-  lub przywraca je z zapisanego snapshotu.
+- **Napraw także już zainstalowaną aplikację:** podmienia źródło instalacji aplikacji, którą już masz, lub przywraca je z zapisanej migawki.
 - **Odłączalne i wznawialne:** instalacje działają jako odłączony proces root, zamknięcie WebUI nigdy ich
   nie przerywa, a interfejs ponownie się podłącza po identyfikatorze operacji.
 - **Twoja decyzja:** pakiety testowe, przyznanie wszystkich uprawnień czasu działania,
@@ -105,7 +104,7 @@ zachowuje tylko ABI twojego urządzenia i uruchamia obowiązkową bramkę integr
 VDInstaller działa jako root i instaluje wybrane przez ciebie APK, wyłączenie weryfikatora pakietów na czas
 instalacji wyłącza skanowanie w poszukiwaniu złośliwego oprogramowania, więc instaluj tylko zaufane APK.
 Nigdy nie osłabia bezpieczeństwa urządzenia po cichu: weryfikator jest domyślnie przywracany do dokładnie
-poprzedniego stanu i nigdy nie dotyka twojej konfiguracji HMA-OSS. Zgłaszaj problemy według
+poprzedniego stanu, a VDInstaller nigdy nie dotyka twojej konfiguracji HMA-OSS. Zgłaszaj problemy według
 [SECURITY.md](SECURITY.md).
 
 ## Budowanie
@@ -119,12 +118,12 @@ zapisuje towarzyszące `.sha256`, wypełnia `update.json` i publikuje jako `gith
 
 VD Installer zawiera silnik **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (wbudowany w `module/vdlu/`): moduł aktualizuje się, pobierając tylko te
 pliki, które się zmieniły (bloby adresowane treścią + podpisany `manifest.json`), zamiast ponownie pobierać
-cały `.zip`. Profil **wzmocniony**: podpis ed25519 jest obowiązkowy, a downgrade'y są blokowane, pełny
+cały `.zip`. Profil **Hardened**: podpis ed25519 jest obowiązkowy, a downgrade'y są blokowane, pełny
 `.zip` pozostaje ważny jako rozwiązanie zapasowe.
 
 - **Tylko LIVE** (bez restartu): aktualizacje są stosowane przy następnym rozruchu przez `service.sh`, w tle, bez efektu, gdy żaden feed nie jest osiągalny.
 - **Stan** w `/data/adb/vdinstaller/vdlu/`, poza modułem, aby przetrwał ponowne flashowanie.
-- **WebUI:** panel **Aktualizacje** z toastem postępu i anulowaniem, automatyczna aktualizacja jest opcjonalna (opt-in).
+- **WebUI:** panel **Aktualizacje** z toastem postępu i anulowaniem, automatyczna aktualizacja jest domyślnie włączona i można ją tam wyłączyć.
 
 ## Dokumentacja
 
@@ -133,7 +132,7 @@ Przewodniki znajdują się w [docs/](docs/) i są odzwierciedlane na wiki GitHub
 
 ## Zobacz także
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globalne fałszowanie odcisku urządzenia i Play Integrity, dla całego urządzenia z zakresem dla poszczególnych aplikacji i z WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globalne fałszowanie odcisku urządzenia, dla całego urządzenia z zakresem dla poszczególnych aplikacji i z WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: pełna kopia zapasowa i przywracanie aplikacji oraz danych z uprawnieniami root, obsługiwane w całości z poziomu WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: samodzielny demon SSH z uprawnieniami root (Dropbear).
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: twoje usługi Google (RCS, Wallet, atestacje Play Integrity), odczytywane na urządzeniu przez root.

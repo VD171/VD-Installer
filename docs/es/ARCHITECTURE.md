@@ -29,7 +29,7 @@
 
 # Arquitectura
 
-VDInstaller es una WebUI ligera sobre un motor de shell root. Nada en la interfaz tiene privilegios;
+VDInstaller es una WebUI ligera sobre un motor de shell root. Nada en la interfaz tiene privilegios,
 cada acción privilegiada es una llamada de shell que devuelve un objeto JSON.
 
 ```
@@ -81,8 +81,7 @@ WebUI (webroot/)                scripts/                         Android
 
 ## Garantía de compatibilidad
 
-- `sh` POSIX en el dispositivo (`sh -n` pasa, sin bashismos más allá de `local`, sin dependencia de
-  `awk`).
+- `sh` POSIX en el dispositivo (`sh -n` pasa, sin bashismos más allá de `local`). El lector del manifiesto binario (nombre de paquete y permisos de una app, leídos de su AndroidManifest) usa `awk`, proporcionado por el BusyBox del gestor de root.
 - `pm` / `dumpsys` / `settings` / `cmd` son las únicas herramientas del framework usadas, todas a través
   de `/system/bin`.
 - Los binarios incluidos (`jq`, `abx2xml`/`xml2abx`) son opcionales para el camino común y llevan

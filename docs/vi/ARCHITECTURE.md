@@ -77,12 +77,11 @@ WebUI (webroot/)                scripts/                         Android
 
 ## Bảo đảm tương thích
 
-- POSIX `sh` trên thiết bị (`sh -n` qua được, không có bashism nào ngoài `local`, không phụ thuộc
-  `awk`).
+- POSIX `sh` trên thiết bị (`sh -n` qua được, không có bashism nào ngoài `local`). Trình đọc manifest nhị phân (tên gói và quyền của một app, đọc từ AndroidManifest của app đó) dùng `awk` do BusyBox của trình quản lý root cung cấp.
 - `pm` / `dumpsys` / `settings` / `cmd` là các công cụ framework duy nhất được dùng, tất cả qua
   `/system/bin`.
 - Các tệp nhị phân đi kèm (`jq`, `abx2xml`/`xml2abx`) là tùy chọn cho đường đi thông thường và mang
-  theo nguồn gốc, trình chuyển đổi ABX dùng `/system/bin/abx2xml` của chính thiết bị khi có và quay về dùng bản sao đi kèm.
+  theo nguồn gốc, trình chuyển đổi ABX dùng `/system/bin/abx2xml` của chính thiết bị khi có, nếu không thì dùng bản sao đi kèm.
 
 <!-- doc-footer -->
 

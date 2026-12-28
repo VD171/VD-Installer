@@ -21,7 +21,7 @@
 #  E-mail         : vd.priv8@pm.me
 # ======================================================================
 
-# Release. Manual dispatch. Order (STANDARDS 7.1): bump -> build -> package -> PUBLISH the GitHub
+# Release. Manual dispatch. Order: bump -> build -> package -> PUBLISH the GitHub
 # release -> assert bot author -> ONLY THEN commit the bump + artifacts. Publishing before the bump
 # commit avoids leaving main bumped with update.json pointing at a 404 asset on a failed publish.
 # The CI publishes directly as github-actions[bot]; never draft + manual UI publish.
@@ -43,7 +43,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Install build deps
         run: sudo apt-get update && sudo apt-get install -y zip binutils xz-utils zstd
@@ -61,7 +61,7 @@ jobs:
       - name: Verify provenance present
         run: for a in arm64-v8a armeabi-v7a x86 x86_64; do test -f "module/bin/$a/PROVENANCE.json" || { echo "::error::missing PROVENANCE.json for $a"; exit 1; }; done
 
-      - name: Provenance beside every bundled binary (kit guard, STANDARDS 8)
+      - name: Provenance beside every bundled binary (kit guard)
         # Each bin/<abi> and vdlu/verify/<abi> dir must ship a PROVENANCE.json that names its binaries.
         run: sh .github/scripts/provenance-check.sh module
 
@@ -99,7 +99,7 @@ jobs:
           rm -rf stage
           ls -la dist
 
-      - name: Reject orphan .sha256 companions in the zip (kit guard, STANDARDS 8)
+      - name: Reject orphan .sha256 companions in the zip (kit guard)
         # An orphan <file>.sha256 (target pruned) would abort the on-device flash gate.
         run: sh .github/scripts/zip-orphan-check.sh dist/*.zip
 

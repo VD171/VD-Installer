@@ -79,8 +79,7 @@ udělá za tebe, už jako root, bez výzvy "udělit su" a bez terminálu.
   instalace), tak iniciátora (přes úpravu `packages.xml` s ohledem na ABX).
 - **Instalace jako systémová aplikace:** volitelně připojí aplikaci do systemless system nebo priv-app
   overlay (s vygenerovaným allowlistem privilegovaných oprávnění) namísto běžné uživatelské instalace.
-- **Oprava i už nainstalované aplikace:** podvrhne zdroj instalace aplikace, kterou už máte, nebo ji
-  obnoví z uloženého snapshotu.
+- **Oprava i už nainstalované aplikace:** podvrhne zdroj instalace aplikace, kterou už máš, nebo ho obnoví z uloženého snímku.
 - **Odpojené a obnovitelné:** instalace běží jako odpojený root proces, zavření WebUI je nikdy
   nepřeruší a UI se znovu připojí podle ID operace.
 - **Tvoje volba:** testovací balíčky, udělení všech runtime oprávnění, cílový uživatel,
@@ -92,8 +91,7 @@ udělá za tebe, už jako root, bez výzvy "udělit su" a bez terminálu.
 
 Tento projekt vítá přispěvatele z řad AI a agentů. Engine mluví JSONem přes malou bezhlavou smlouvu
 (`scripts/helper.sh <verb> <base64(JSON)>`), zdokumentovanou v
-[docs/AI-AGENTS.md](docs/AI-AGENTS.md), takže agent dokáže řídit každou akci, kterou zvládne WebUI -
-WebUI prosím nescrapujte. Patche od AI podléhají stejné laťce recenze jako kterékoli jiné.
+[docs/AI-AGENTS.md](docs/AI-AGENTS.md), takže agent dokáže řídit každou akci, kterou zvládne WebUI, WebUI prosím nescrapujte. Patche od AI podléhají stejné laťce recenze jako kterékoli jiné.
 
 ## Instalace
 
@@ -108,7 +106,7 @@ deaktivuje sken malwaru, takže instaluj jen APK, kterým důvěřuješ. Nikdy n
 zařízení potichu: ověřovač se ve výchozím nastavení obnoví do přesně předchozího stavu a tvého nastavení
 HMA-OSS se nikdy nedotkne. Problémy hlas podle [SECURITY.md](SECURITY.md).
 
-## Build
+## Sestavení
 
 Vždy release, nikdy debug. `.github/scripts/build_bin.sh` stáhne `jq` z apt repozitáře Termuxu (s jeho
 uzávěrem sdílených knihoven) a samostatné konvertory `abx2xml` / `xml2abx`, pro všechny čtyři ABI,
@@ -119,12 +117,12 @@ vyplní `update.json` a publikuje jako `github-actions[bot]`.
 
 VD Installer obsahuje **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** engine (vestavěný v `module/vdlu/`): modul se aktualizuje tak, že stahuje jen
 soubory, které se změnily (obsahově adresované bloby + podepsaný `manifest.json`), místo opětovného stažení
-celého `.zip`. **Zpevněný** profil: podpis ed25519 je povinný a downgrady jsou blokovány, úplný `.zip`
+celého `.zip`. Profil **Hardened**: podpis ed25519 je povinný a downgrady jsou blokovány, úplný `.zip`
 zůstává platný jako záloha.
 
 - **Pouze LIVE** (bez restartu): aktualizace se použijí při příštím startu přes `service.sh`, na pozadí, bez efektu, když není dostupný žádný feed.
 - **Stav** v `/data/adb/vdinstaller/vdlu/`, mimo modul, takže přežije přeflashování.
-- **WebUI:** panel **Aktualizace** s toastem průběhu a zrušením, automatická aktualizace je volitelná (opt-in).
+- **WebUI:** panel **Aktualizace** s toastem průběhu a zrušením, automatická aktualizace je ve výchozím stavu zapnutá a dá se tam vypnout.
 
 ## Dokumentace
 
@@ -133,10 +131,10 @@ Návody jsou v [docs/](docs/) a zrcadlí se do GitHub wiki. Pro bezhlavou smlouv
 
 ## Viz také
 
-- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globální falšování otisku zařízení a Play Integrity, pro celé zařízení s rozsahem pro jednotlivé aplikace a s WebUI.
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: globální falšování otisku zařízení, pro celé zařízení s rozsahem pro jednotlivé aplikace a s WebUI.
 - **[VDBackup](https://github.com/VD171/VD-Backup)**: úplné zálohování a obnovení aplikací a dat pomocí root, ovládané výhradně z WebUI.
 - **[VDdropbear](https://github.com/VD171/VD-dropbear)**: samostatný rootovaný SSH démon (Dropbear).
-- **[VDGoogle](https://github.com/VD171/VD-Google)**: tvoje služby Google (RCS, Wallet, atestace Play Integrity), čtené v zařízení přes root.
+- **[VDGoogle](https://github.com/VD171/VD-Google)**: vaše služby Google (RCS, Wallet, atestace Play Integrity), čtené v zařízení přes root.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: ladicí nástroj metod zařízení, který čte každou položku všemi metodami, jež ji umí přečíst, a porovnává je vedle sebe.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: přírůstkový engine pro samoaktualizaci bez flashování, vložený do modulů KernelSU, APatch a Magisk.
 - **[VDModules](https://github.com/VD171/VD-Modules)**: domov a katalog ekosystému Androidu od VD171.

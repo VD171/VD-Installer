@@ -94,6 +94,7 @@ All notable changes to VDInstaller are documented here. This file is English onl
 - User guides: section 5.1 names the install modes and the Browse button exactly as the WebUI shows them, in the 21 translations.
 - Translations: wrong or awkward wording fixed in Arabic (progress phases, "already mounted"), Czech, German, Korean, Russian, Ukrainian and Chinese.
 - Documentation and translations: corrected wrong or literal wording in the 21 translated guides and READMEs, and the guides now use the same labels the WebUI shows.
+- The updater itself is only replaced by installing the zip, so install this version that way once.
 - The automatic update at boot now waits for the network. It used to try once, before the connection was up, and give up until the next boot, so it could never find an update. Existing installs get the new setting too, and a missing update source is put back.
 - With the update at boot turned off, an update you started yourself is now finished on the next reboot. It kept asking for a reboot forever.
 - A file changed between an update and the reboot no longer undoes the whole update, and an update damaged by a power loss is recovered.

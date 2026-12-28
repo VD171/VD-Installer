@@ -53,7 +53,7 @@ module/                         # root van de flashbare module (module.prop in d
 └── vdlu/                       # meegeleverde VDLiveUpdate-engine (update.sh, vdlu-verify, verify/<abi>, keyring)
 docs/                           # deze gidsen (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)
 .github/
-├── workflows/                  # VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml
+├── workflows/                  # VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml, refresh-release-notes.yml
 └── scripts/                    # build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack
 README.md + README.<code>.md    # 22 talen
 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md LICENSE

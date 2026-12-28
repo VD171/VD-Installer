@@ -18,7 +18,7 @@
   "jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [built by CI, 4 ABIs]": "jq + abx2xml/xml2abx (+ lib/) + PROVENANCE.json   [gebaut von CI, 4 ABIs]",
   "vendored VDLiveUpdate engine (update.sh, vdlu-verify, verify/<abi>, keyring)": "mitgelieferte VDLiveUpdate-Engine (update.sh, vdlu-verify, verify/<abi>, keyring)",
   "these guides (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)": "diese Anleitungen (AI-AGENTS, ARCHITECTURE, BINARIES, FILE-STRUCTURE, USER-GUIDE)",
-  "VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml": "VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml",
+  "VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml, refresh-release-notes.yml": "VD-Installer.yml (release), ci.yml, wiki-sync.yml, bin-refresh.yml, refresh-release-notes.yml",
   "build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack": "build_bin.sh, version.sh, gen-sha256.sh, gen-doc-nav.py, gen_wiki.sh, webui-flow-test.py, vdlu-pack",
   "22 languages": "22 Sprachen"
 }

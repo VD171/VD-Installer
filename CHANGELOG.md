@@ -99,7 +99,6 @@ All notable changes to VDInstaller are documented here. This file is English onl
 - With the update at boot turned off, an update you started yourself is now finished on the next reboot. It kept asking for a reboot forever.
 - A file changed between an update and the reboot no longer undoes the whole update, and an update damaged by a power loss is recovered.
 - The updater empties its download cache after each update, refuses a file list entry without a checksum or a path instead of skipping it, and keeps its boot log small.
-- The update signature check works under the root manager's own shell at boot. It refused every valid update there.
 - The self-updater always ends with a clear result: a failure shows its reason, an interrupted update resumes cleanly, and a cancel no longer affects the next update.
 - Updates tab: accurate completion state, clearer status messages, screen-reader state on the switches, and safer input handling.
 
